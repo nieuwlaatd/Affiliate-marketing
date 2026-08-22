@@ -308,10 +308,15 @@ body {
 .prose-bbfm li { margin-bottom: 0.4rem; }
 .prose-bbfm ol { list-style: decimal; }
 .prose-bbfm ul { list-style: disc; }
+.prose-bbfm .table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
 .prose-bbfm table {
   width: 100%;
+  min-width: 34rem;
   border-collapse: collapse;
-  margin: 1.5rem 0;
   font-size: 0.875rem;
 }
 .prose-bbfm thead th {

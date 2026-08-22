@@ -27,7 +27,9 @@ export function markdownToHtml(md: string): string {
           return `<tr>${cells}</tr>`;
         })
         .join('');
-      return `<table><thead><tr>${thCells}</tr></thead><tbody>${bodyRows}</tbody></table>`;
+      // Wrapper zodat brede tabellen binnen hun eigen container scrollen in
+      // plaats van de hele pagina horizontaal te laten schuiven op mobiel.
+      return `<div class="table-wrap"><table><thead><tr>${thCells}</tr></thead><tbody>${bodyRows}</tbody></table></div>`;
     }
   );
 

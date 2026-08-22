@@ -359,18 +359,63 @@ If a full charge gives noticeably less range than it used to, or the battery won
   },
   {
     slug: 'best-ebikes-for-heavy-riders',
-    title: 'Best Electric Bikes for Heavy Riders (300+ lbs) in 2026',
-    description: 'Most e-bikes cap out at 275 lbs. See real payload data and safety specs, plus 4 tested picks (up to 440 lb capacity) for riders 250 lbs and up.',
+    title: 'E-Bike Payload Capacity for Heavy Riders: Every Major Brand Compared (2026)',
+    description: 'Published payload ratings from 12 US e-bike brands, side by side. Brands define the number differently, so a 400 lb rating from one is not a 400 lb rating from another. Here is how to read it.',
     category: 'Buying Advice',
     publishedAt: '2026-05-29',
-    updatedAt: '2026-07-19',
-    readingTime: 12,
+    updatedAt: '2026-08-22',
+    readingTime: 14,
     coverAlt: 'Sturdy electric bike with reinforced frame on a city street',
     relatedSlugs: ['how-to-choose-an-electric-bike', 'ebike-battery-range-guide'],
     content: `
-Most e-bike spec sheets list a "max payload" of 250 to 275 lbs, including the rider. If you weigh more than that, your options shrink fast, and picking the wrong bike can mean bent rims, snapped spokes, and voided warranties.
+If you weigh 250 lbs or more, the first number you look for on a spec sheet is payload capacity. The problem is that this number does not mean the same thing from one brand to the next, and almost no one tells you that.
 
-This guide covers what actually matters when you need an electric bike for heavy riders, with specific picks from our tested catalog that genuinely handle 300 lbs or more.
+Lectric rates the XPedition 2.0 at 450 lbs. Read further into their own weight distribution guidance and there is a separate limit: the rider may weigh at most 330 lbs, with the remainder allocated to the front basket (30 lbs) and rear rack (300 lbs). Himiway publishes a single "total payload capacity" figure for each model and defines it nowhere. Ride1Up is the most explicit of the major brands: they state that the payload figure covers the rider plus clothing, riding gear, cargo and anything towed.
+
+So a 400 lb rating from one brand and a 400 lb rating from another are not the same promise. This guide gives you the published figures for every major US brand side by side, tells you what each brand actually means by them, and shows you how much of that number is really available to you.
+
+## What we did and did not do
+
+These are published manufacturer figures, collected from each brand's own product pages, spec sheets and support documentation, and cross-checked against a second source where one existed. We have not weighed these bikes, ridden them at load, or verified any manufacturer's claim independently. Where a brand publishes a number without defining it, we say so rather than guessing what it covers.
+
+That distinction matters here more than on most buying guides. A payload rating is a structural safety claim, and you should know whether you are reading a tested figure or a marketing figure.
+
+## Payload capacity across the US market
+
+Sorted by published capacity. "Rider cap" is a separate maximum rider weight where the brand publishes one.
+
+| Bike | Published payload | Separate rider cap? | Notes |
+|---|---|---|---|
+| Velotric Nomad 2X | 560 lbs | Not published | Highest published figure of any mainstream US model; 120 lb rear rack |
+| Lectric XPedition 2.0 | 450 lbs | **Yes, 330 lbs** | Frame and fork tested to DIN 79010; 30 lb front basket, 300 lb rear rack |
+| ENGWE LE20, ENGWE M1 | 441 lbs | Not published | |
+| Eunorau FLASH, FLASH LITE, FLASH LITE ST, G30, MAX-CARGO 2.0 | 440 lbs | Not published | |
+| Aventon Aventure.2 | 400 lbs | Not published | 55 lb rear rack limit |
+| Himiway Zebra, Big Dog, Cobra, Cobra Pro | 400 lbs | Not published | Brand publishes no definition of the figure |
+| VTUVIA Gemini, SN100, Reindeer 1.0/2.0 | 400 lbs | Not published | |
+| Eunorau FAT-HD, FAT-AWD | 375 lbs | Not published | |
+| Ride1Up Revv 1 | 360 lbs | Not published | Passenger kit rated separately at 130 lbs |
+| Himiway Cruiser, Step Thru | 350 lbs | Not published | |
+| Ride1Up Café Cruiser, Rift | 350 lbs | Not published | Payload explicitly includes gear and towed load |
+| DUOTTS S26 AWD, F20, F26, E26 | 330 lbs | Not published | |
+| Ride1Up Core-5, Turris, 700 Series, LMT'D, Portola, Prodigy | 300 lbs | Not published | |
+| **Rad Power RadRover 6 Plus** | **275 lbs** | Not published | The best-known US brand has one of the lowest limits in this table |
+| Ride1Up CF Racer 1 | 225 lbs | Not published | Lightweight carbon frame, not suitable for heavy riders |
+
+Two things stand out. First, the most recognizable brand in American e-bikes, Rad Power, rates its flagship fat-tire bike at 275 lbs. If you weigh 250 lbs and add a backpack, you are at the limit of the bike most people would name first. Second, only Lectric publishes a separate rider cap, which means that for every other bike in this table you are trusting a single number that may or may not assume you are also carrying cargo.
+
+## How to read your real number
+
+Take the published payload and subtract everything that is not you:
+
+- **Clothing, helmet and shoes:** 5 to 8 lbs
+- **Backpack or pannier with a laptop, lock and water:** 15 to 25 lbs
+- **A heavy chain lock alone:** 4 to 10 lbs
+- **Child seat plus child:** 60 lbs and up
+
+A 330 lb rating with a commuter's typical load leaves roughly 290 to 300 lbs for the rider. If you are near that figure, move up a tier rather than riding at the ceiling every day. Structural ratings are limits, not targets, and fatigue damage from riding at the limit accumulates invisibly until a spoke or a weld gives.
+
+If the brand has not published a separate rider cap, email their support and ask two questions in writing: what the maximum rider weight is, and whether exceeding the payload figure voids the frame warranty. Keep the reply. Brands answer this inconsistently, and a written answer is what you will need if a frame cracks.
 
 ## Why weight capacity matters (more than you think)
 
@@ -393,11 +438,15 @@ The listed max payload is not just a suggestion. It affects:
 | Motor | 750W rear hub or mid-drive with 65+ Nm torque for hill climbing |
 | Battery | 14+ Ah (672+ Wh) to compensate for increased energy consumption |
 
-## Our top picks for heavy riders
+## Bikes worth shortlisting
 
-### Best overall: Eunorau FLASH LITE ST
+Two of the highest-rated bikes in the table above are ones we earn nothing from, and you should look at them first if they fit your budget. The **Velotric Nomad 2X** publishes the highest capacity of any mainstream US model at 560 lbs. The **Lectric XPedition 2.0** is the only bike here that tells you plainly what its rider limit is, which is worth something on its own if you are close to any ceiling.
 
-The [Eunorau FLASH LITE ST](/e-bikes/eunorau/eunorau-flash-lite-st) is the standout choice if you need an e-bike rated for heavy riders. It carries a verified **440 lb payload capacity** -- among the highest in any non-cargo e-bike. A 750W rear hub motor delivers 92 Nm of torque, enough for flat-to-moderate hills. The step-through frame makes mounting and dismounting easier at higher body weights, without sacrificing the payload rating of a step-over design. Price: around $1,899.
+The bikes below are ones we cover in our catalog and do earn a commission on. We have listed the tradeoffs, including the ones that count against them.
+
+### Highest capacity we cover: Eunorau FLASH LITE ST
+
+The [Eunorau FLASH LITE ST](/e-bikes/eunorau/eunorau-flash-lite-st) carries a manufacturer-rated **440 lb payload capacity**, among the highest in any non-cargo e-bike, though Eunorau does not publish a separate rider cap. A 750W rear hub motor delivers 92 Nm of torque, enough for flat-to-moderate hills. The step-through frame makes mounting and dismounting easier at higher body weights, without sacrificing the payload rating of a step-over design. Price: around $1,899.
 
 ### Best high-capacity cargo option: Eunorau G30
 
@@ -436,7 +485,9 @@ The solution is simple: choose a bike with a larger battery. Our [battery range 
 
 ## A note on warranty
 
-Some brands void the warranty if you exceed the stated weight limit. Others are more flexible. Before buying, email the brand and ask specifically about their weight policy. Get the answer in writing. All five bikes listed above are explicitly rated for their stated capacities by the manufacturer.
+Some brands void the warranty if you exceed the stated weight limit. Others are more flexible. Before buying, email the brand and ask specifically about their weight policy, and get the answer in writing.
+
+One brand in our table gives you something better than a policy. Lectric states that the XPedition 2.0 frame and fork were tested to its 450 lb figure under DIN 79010, a published European standard for cycle testing. That is a verifiable claim about a physical test. Every other figure in the table, including the ones on bikes we earn a commission on, is a manufacturer assertion with no test standard attached. It may well be accurate. You simply cannot check it, and you should know which kind of number you are relying on.
 
 ## Frequently asked questions
 
@@ -458,7 +509,15 @@ Generally yes. The wider tire (4"+) distributes your weight over a larger contac
 
 **What is the maximum weight an e-bike can hold?**
 
-Standard e-bikes cap out around 300-330 lbs. Heavy-duty models like the Eunorau FLASH LITE ST and G30 reach 440 lbs. Cargo e-bikes designed for commercial use can go higher. If you need capacity above 440 lbs, look at three-wheeled cargo e-trikes, which distribute load across more contact points.
+Standard e-bikes cap out around 300 to 330 lbs. Heavy-duty models reach 440 lbs, and the highest published figure on a mainstream US model is the Velotric Nomad 2X at 560 lbs. Above that, look at three-wheeled cargo e-trikes, which distribute load across more contact points.
+
+**Does payload capacity mean the same thing on every brand?**
+
+No, and this is the single most common mistake when shopping at these weights. Ride1Up states that its figure covers the rider plus clothing, gear, cargo and anything towed. Lectric publishes a 450 lb payload for the XPedition 2.0 but caps the rider at 330 lbs within it. Himiway publishes a number with no definition attached at all. Always subtract your gear from the published figure, and ask the brand in writing whether they enforce a separate rider limit.
+
+**Which brands publish the most trustworthy numbers?**
+
+Lectric and Ride1Up are the most transparent of the major brands: Lectric names a test standard (DIN 79010) and a separate rider cap, and Ride1Up maintains a support page listing capacity per model along with rack and passenger limits. That transparency is not the same as a higher rating, but it tells you the number was thought about rather than chosen.
 
 **Does being heavy significantly affect e-bike range?**
 
