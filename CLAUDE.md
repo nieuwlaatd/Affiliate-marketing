@@ -20,6 +20,33 @@ EBike key fields: brand, model, slug, price, priceCategory, motorType, frameType
 - Styling -> Tailwind classes in the component TSX
 - New page -> `app/` per App Router conventions (Next 16 docs)
 
+## SEO status (2026-08-22) -- READ BEFORE ADDING PAGES
+
+Google traffic went to zero on 2026-08-18: a site-level algorithmic suppression
+(no manual action; pages stay indexed but are not shown). Bing and DuckDuckGo are
+unaffected. Cause is the content model, not a technical fault: 205 of 250 URLs were
+templated database output.
+
+Lifetime impressions/clicks per page type (2026-05-01..2026-08-17), which is why:
+
+| type | URLs | impressions | clicks |
+|---|---|---|---|
+| bike detail | 88 | 2107 | 27 |
+| best/category | 12 | 1391 | 1 |
+| blog posts | 12 | 1143 | 9 |
+| state pages | 54 | 52 | **0** |
+| vs-pages | 51 | 18 | **0** |
+
+Therefore, standing rules until this reverses:
+
+- **Do not generate templated pages in bulk.** No new `/vs/*`, no new `/best-ebikes/*`,
+  no programmatic page matrices. Both scheduled tasks (`gsc-seo-optimizer`,
+  `weekly-catalog-sync`) are disabled on purpose. Do not re-enable them.
+- `/vs/*` and `/best-ebikes/*` are `noindex, follow` and are excluded from the sitemap.
+  Do not add them back.
+- New content must be something the catalog cannot generate: first-hand testing,
+  original measurement, named authorship. One such page beats fifty generated ones.
+
 ## Rules
 
 - Content in English (US market); code comments/docs may be Dutch

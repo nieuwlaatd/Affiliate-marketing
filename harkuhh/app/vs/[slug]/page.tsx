@@ -186,6 +186,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description,
     alternates: { canonical: `/vs/${slug}` },
     openGraph: { title, description, type: 'website' },
+    // Noindex sinds 2026-08-22: de 51 vs-pagina's leverden over hun hele
+    // levensduur 18 vertoningen en 0 klikken op, en Google indexeerde de
+    // meeste niet eens ("Discovered - currently not indexed"). Ze maakten
+    // 20% van de site uit en drukten daarmee het kwaliteitsoordeel over de
+    // site als geheel. follow blijft aan zodat de interne links blijven tellen.
+    robots: { index: false, follow: true },
   };
 }
 

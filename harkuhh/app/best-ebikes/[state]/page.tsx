@@ -25,6 +25,11 @@ export async function generateMetadata({
     description: state.metaDescription,
     alternates: { canonical: `/best-ebikes/${state.slug}` },
     openGraph: { title, description: state.metaDescription, type: 'website' },
+    // Noindex sinds 2026-08-22: de 54 state-pagina's leverden over hun hele
+    // levensduur 52 vertoningen en 0 klikken op, verdeeld over 1 URL. Ze zijn
+    // gegenereerd uit dezelfde catalogus met alleen een andere staatsnaam en
+    // droegen zo bij aan het scaled-content-profiel van de site.
+    robots: { index: false, follow: true },
   };
 }
 
