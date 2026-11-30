@@ -16,4 +16,4 @@ Alle varianten en de merkgids staan op het canvas: https://claude.ai/artifact/Kj
 - De tekst is omgezet naar paden (Bricolage Grotesque, 800, breedte 75, opsz 54). Er is dus geen lettertype nodig.
 - Kleuren: Center line `#FFC20E`, Asphalt `#1D2125`, Concrete `#EFEEEA`.
 - Vrije ruimte: minimaal de hoogte van de letter B aan elke kant. Lockup minimaal 96 px breed; daaronder alleen de ruit.
-- Nog niet gekoppeld aan de site (favicon, header, Open Graph). Dat hoort bij de site-code en gebeurt apart.
+- Op de site (2026-11-30): `harkuhh/components/shell/Wordmark.tsx` (ruit inline, tekst als live letter), `harkuhh/app/icon.svg` (= bbfm-favicon.svg), `harkuhh/app/apple-icon.png` (180 px, uit bbfm-avatar.svg) en `harkuhh/app/opengraph-image.png` (bron: `brand/og/`).

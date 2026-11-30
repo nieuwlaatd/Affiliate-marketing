@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/lib/og';
 import { NOINDEX_POSTS } from '@/lib/seo-index';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -31,6 +32,7 @@ export async function generateMetadata({
       type: 'article',
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt ?? post.publishedAt,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }
