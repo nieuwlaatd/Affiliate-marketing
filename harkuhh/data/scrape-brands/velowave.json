@@ -1,0 +1,9 @@
+{
+  "brand": "Velowave",
+  "base": "https://velowave.com",
+  "affiliateNetwork": "awin",
+  "brandCountry": "US",
+  "shipsToUs": true,
+  "warrantyYears": 2,
+  "excludeRe": "(accessor|part|spare|battery|charger|rack|fender|basket|bag|lock|light|tire only|inner tube|kit|bundle|gift|warranty|insurance|protection|classic)"
+}

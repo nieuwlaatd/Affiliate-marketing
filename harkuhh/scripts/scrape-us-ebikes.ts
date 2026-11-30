@@ -18,7 +18,7 @@
  */
 
 import { load } from 'cheerio';
-import { writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { writeFileSync, existsSync, readFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -28,20 +28,33 @@ import { join } from 'node:path';
  * Edit data/curated-overrides.json to correct or extend.
  */
 type Override = { titleIncludes: string; brand: string } & Partial<ParsedBike>;
-function loadOverrides(): Override[] {
-  const p = join('data', 'curated-overrides.json');
-  if (!existsSync(p)) return [];
+function readJson<T>(p: string, fallback: T): T {
   try {
-    return JSON.parse(readFileSync(p, 'utf8')) as Override[];
+    return JSON.parse(readFileSync(p, 'utf8')) as T;
   } catch {
-    return [];
+    return fallback;
   }
+}
+
+/** JSON files in a folder (one per brand), so parallel brand work never edits the same file. */
+function jsonFilesIn(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => join(dir, f));
+}
+
+function loadOverrides(): Override[] {
+  const out: Override[] = [];
+  const p = join('data', 'curated-overrides.json');
+  if (existsSync(p)) out.push(...readJson<Override[]>(p, []));
+  // Per-brand overrides: data/curated-overrides/<brand>.json
+  for (const f of jsonFilesIn(join('data', 'curated-overrides'))) out.push(...readJson<Override[]>(f, []));
+  return out;
 }
 
 interface BrandConfig {
   brand: string;
   base: string; // storefront origin, no trailing slash
-  affiliateNetwork: 'goaffpro' | 'direct';
+  affiliateNetwork: string; // goaffpro | direct | awin | impact | rakuten | avantlink
   brandCountry: string;
   shipsToUs: boolean;
   warrantyYears: number;
@@ -78,6 +91,26 @@ const BRANDS: BrandConfig[] = [
     excludeRe: /(part|spare|accessor|charger|battery only|helmet|lock|bag|rack|ship-to-uk|eu version)/i,
   },
 ];
+
+/**
+ * Extra brands, one file each: data/scrape-brands/<brand>.json with the
+ * BrandConfig fields and `excludeRe` as a regex string (case-insensitive).
+ */
+for (const f of jsonFilesIn(join('data', 'scrape-brands'))) {
+  const c = readJson<(Omit<BrandConfig, 'excludeRe'> & { excludeRe: string }) | null>(f, null);
+  if (c?.brand && c.base) BRANDS.push({ ...c, excludeRe: new RegExp(c.excludeRe || '$^', 'i') });
+}
+
+const brandFileSlug = (brand: string) => brand.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** `--brand Fiido` (repeatable, or comma-separated): only these brands. */
+function argValues(flag: string): string[] {
+  const out: string[] = [];
+  process.argv.forEach((a, i) => {
+    if (a === flag && process.argv[i + 1]) out.push(...process.argv[i + 1].split(','));
+  });
+  return out.map((s) => s.trim()).filter(Boolean);
+}
 
 type ShopifyProduct = {
   id: number;
@@ -438,8 +471,29 @@ function toSql(bikes: ParsedBike[]): string {
 }
 
 async function main() {
+  try {
+    process.loadEnvFile('.env.local');
+  } catch {
+    /* env may come from the shell instead */
+  }
+
+  // --push-file data/scraped/<brand>.json: push a reviewed (or hand-built)
+  // file as-is, without scraping again.
+  const pushFiles = argValues('--push-file');
+  if (pushFiles.length) {
+    for (const f of pushFiles) await pushToSupabase(readJson<ParsedBike[]>(f, []), f);
+    return;
+  }
+
+  const only = argValues('--brand').map((b) => b.toLowerCase());
+  const selected = only.length ? BRANDS.filter((b) => only.includes(b.brand.toLowerCase())) : BRANDS;
+  if (only.length && selected.length !== only.length) {
+    const found = selected.map((b) => b.brand.toLowerCase());
+    console.log(`Unknown brand(s): ${only.filter((b) => !found.includes(b)).join(', ')}. Add data/scrape-brands/<brand>.json first.`);
+  }
+
   const all: ParsedBike[] = [];
-  for (const cfg of BRANDS) {
+  for (const cfg of selected) {
     process.stdout.write(`Scraping ${cfg.brand}... `);
     let products: ShopifyProduct[] = [];
     try {
@@ -500,11 +554,31 @@ async function main() {
   all.length = 0;
   all.push(...deduped);
 
-  writeFileSync(join('data', 'us-ebikes.json'), JSON.stringify(all, null, 2));
-  writeFileSync('supabase-seed-us-ebikes.sql', toSql(all));
-  console.log(`\nWrote data/us-ebikes.json and supabase-seed-us-ebikes.sql (${all.length} bikes).`);
+  if (only.length) {
+    // Per brand: data/scraped/<brand>.json, so the full catalog file and
+    // other brands' output are never overwritten.
+    mkdirSync(join('data', 'scraped'), { recursive: true });
+    for (const cfg of selected) {
+      const p = join('data', 'scraped', `${brandFileSlug(cfg.brand)}.json`);
+      const bikes = all.filter((b) => b.brand === cfg.brand);
+      writeFileSync(p, JSON.stringify(bikes, null, 2));
+      console.log(`Wrote ${p} (${bikes.length} bikes). Review it, then push with --push-file ${p.replace(/\\/g, '/')}`);
+    }
+  } else {
+    writeFileSync(join('data', 'us-ebikes.json'), JSON.stringify(all, null, 2));
+    writeFileSync('supabase-seed-us-ebikes.sql', toSql(all));
+    console.log(`\nWrote data/us-ebikes.json and supabase-seed-us-ebikes.sql (${all.length} bikes).`);
+  }
 
-  if (process.argv.includes('--push')) {
+  if (process.argv.includes('--push')) await pushToSupabase(all, 'scrape');
+}
+
+async function pushToSupabase(all: ParsedBike[], source: string) {
+  {
+    if (!all.length) {
+      console.log(`${source}: no bikes to push.`);
+      return;
+    }
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
     if (!url || !key) {

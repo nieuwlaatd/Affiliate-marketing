@@ -131,7 +131,7 @@ export default function BikeCard({ bike, compact = false, userHeight, activeFilt
             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-[var(--muted)]">
               <span>{motorTypeLabels[bike.motorType]}</span>
               <span>~{bike.rangePractical} mi</span>
-              <span>{bike.weight} lbs</span>
+              {bike.weight > 0 && <span>{bike.weight} lbs</span>}
               {bike.maxSpeedMph && <span>{bike.maxSpeedMph} mph</span>}
             </div>
             <div className="flex flex-wrap gap-1.5 mt-3">

@@ -276,8 +276,8 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
                 <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Frame type</dt><dd className="font-medium text-[var(--foreground)]">{frameLabels[bike.frameType]}</dd></div>
                 <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Material</dt><dd className="font-medium text-[var(--foreground)]">{bike.frameMaterial}</dd></div>
                 <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Wheel size</dt><dd className="font-medium text-[var(--foreground)]">{bike.wheelSize}&quot;</dd></div>
-                <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Weight</dt><dd className="font-medium text-[var(--foreground)]">{bike.weight} lbs</dd></div>
-                <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Max. payload</dt><dd className="font-medium text-[var(--foreground)]">{bike.maxWeight} lbs</dd></div>
+                <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Weight</dt><dd className="font-medium text-[var(--foreground)]">{bike.weight > 0 ? `${bike.weight} lbs` : 'Not published'}</dd></div>
+                <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Max. payload</dt><dd className="font-medium text-[var(--foreground)]">{bike.maxWeight ? `${bike.maxWeight} lbs` : 'Not published'}</dd></div>
                 {bike.hasSuspension && <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Suspension</dt><dd className="font-medium text-[var(--foreground)] capitalize">{bike.hasSuspension}</dd></div>}
               </dl>
             </div>

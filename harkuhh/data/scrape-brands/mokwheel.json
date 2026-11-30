@@ -1,0 +1,9 @@
+{
+  "brand": "Mokwheel",
+  "base": "https://www.mokwheel.com",
+  "affiliateNetwork": "direct",
+  "brandCountry": "US",
+  "shipsToUs": true,
+  "warrantyYears": 2,
+  "excludeRe": "(accessor|battery|inverter|solar|charger|rack|fender|basket|bag|lock|pack|bundle|gift|warranty|e-trike|granite|trike|kids|asphalt-xl)"
+}

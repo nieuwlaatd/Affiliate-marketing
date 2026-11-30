@@ -71,6 +71,7 @@ export type AffiliateNetwork =
   | 'impact'
   | 'avantlink'
   | 'rakuten'
+  | 'awin'
   | 'goaffpro'
   | 'direct';
 

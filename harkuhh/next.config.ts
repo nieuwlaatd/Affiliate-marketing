@@ -34,6 +34,24 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'vtuviaebike.com',
+      },
+      // Catalogusuitbreiding 2026-11-30: merken die niet via cdn.shopify.com hosten.
+      // Hun fietsen gaan pas naar Supabase als deze config in productie staat.
+      {
+        protocol: 'https',
+        hostname: 'ride1up.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.ternbicycles.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'resources.specialized.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'media.trekbikes.com',
       }
     ],
   },

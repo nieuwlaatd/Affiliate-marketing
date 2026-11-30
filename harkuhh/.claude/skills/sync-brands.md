@@ -21,7 +21,18 @@ Filter for rows where:
 
 If the `website` field is empty but `affiliate_link` contains a domain, extract the website from it.
 
-If no new rows are found, report "No new brands to process" and stop.
+Also collect rows where `status` is "Approved": the owner was accepted into the program and filled in the code or link. For those, do NOT scrape again; only turn on tracking (see "Approved rows" below).
+
+If no new or approved rows are found, report "No new brands to process" and stop.
+
+## Approved rows (tracking only)
+
+Columns M-O (Prioriteit, Aanmeldlink, Wat invullen) are for the owner; ignore them here.
+
+- **Direct / GoAffPro / UpPromote / TUNE**: add the code to `AFFILIATE_IDS` and an entry to `AFFILIATE_TAGS` in `lib/ebike-data.ts`, using the parameter the example link in `Affiliate Link` shows (usually `ref`). Each shop has its own code; never reuse another brand's.
+- **Awin**: the Publisher ID sits on the `Awin` row (`Affiliate Code`); put it in `AFFILIATE_IDS.awinPublisherId`. Then, from the repo root, run `py -m affiliate_tools sync`, `py -m affiliate_tools links --source supabase` and `py -m affiliate_tools export-site`, and copy `affiliate_tools/output/site_affiliate_map.json` to `harkuhh/data/`. API tokens live in `affiliate_tools/.env`, never in the Excel.
+- **Impact / Rakuten**: same `affiliate_tools` commands (credentials in `affiliate_tools/.env`); no entry in `AFFILIATE_TAGS`.
+- Check one tagged link per brand by rendering a bike page, then set Status to "Active" and fill `Last Updated`.
 
 ## Step 2: Process Each New Brand
 

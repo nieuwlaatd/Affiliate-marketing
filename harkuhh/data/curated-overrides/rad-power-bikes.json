@@ -1,0 +1,93 @@
+[
+  {
+    "titleIncludes": "radster-trail-electric-off-road-bike",
+    "brand": "Rad Power Bikes",
+    "model": "Radster Trail",
+    "motorType": "rear-hub", "motorBrand": "Rad", "motorWatts": 750, "torque": 100,
+    "batteryCapacity": 15, "rangeManufacturer": 65, "rangePractical": 49, "chargeTime": 7.5, "batteryRemovable": true,
+    "maxSpeedMph": 28, "bikeClass": "class-3", "hasThrottle": true, "hasSuspension": "front",
+    "frameType": "sport", "frameMaterial": "Aluminum", "wheelSize": 27.5, "weight": 77.5, "maxWeight": 370,
+    "gearType": "derailleur", "gearCount": 8, "gearBrand": "Shimano",
+    "suitableFor": ["off-road", "recreation", "sport"],
+    "description": "The Radster Trail is Rad's off-road model, built around a 750W geared rear hub with 100 Nm of torque and 27.5 x 3 inch mid-fat Kenda tires. An 80 mm hydraulic fork, an 8-speed Shimano drivetrain and a 15Ah semi-integrated battery rated for up to 65 miles round it out. It ships as Class 2 and can be switched up to Class 3 (28 mph), and a passcode locks the controls when parked. Payload is 370 lb with a 290 lb rider limit.",
+    "highlights": ["750W geared hub, 100 Nm torque", "15Ah battery, up to 65 mi range", "Class 1 to 3 switchable, up to 28 mph", "80 mm hydraulic suspension fork"]
+  },
+  {
+    "titleIncludes": "radster-road-electric-commuter-bike",
+    "brand": "Rad Power Bikes",
+    "model": "Radster Road",
+    "motorType": "rear-hub", "motorBrand": "Rad", "motorWatts": 750, "torque": 100,
+    "batteryCapacity": 15, "rangeManufacturer": 65, "rangePractical": 49, "chargeTime": 7.5, "batteryRemovable": true,
+    "maxSpeedMph": 28, "bikeClass": "class-3", "hasThrottle": true, "hasSuspension": "front",
+    "frameType": "step-over", "frameMaterial": "Aluminum", "wheelSize": 29, "weight": 74.5, "maxWeight": 320,
+    "gearType": "derailleur", "gearCount": 8, "gearBrand": "Shimano",
+    "suitableFor": ["commuting", "recreation"],
+    "description": "The Radster Road is the pavement version of the Radster: 29 x 2.2 inch Kenda Kwick tires, an 80 mm suspension fork and a mid-step frame on the same 750W, 100 Nm geared hub motor. The 15Ah semi-integrated battery is rated for up to 65 miles. Riders can pick Class 1, 2 or 3 in the display, from 20 mph up to 28 mph pedal assist, and the controls lock with a passcode. Payload is 320 lb.",
+    "highlights": ["750W geared hub, 100 Nm torque", "15Ah battery, up to 65 mi range", "Class 1 to 3 switchable, up to 28 mph", "29 inch commuter tires"]
+  },
+  {
+    "titleIncludes": "radrunner-electric-cargo-utility-bike",
+    "brand": "Rad Power Bikes",
+    "model": "RadRunner",
+    "motorType": "rear-hub", "motorBrand": "Rad", "motorWatts": 750, "torque": 65,
+    "batteryCapacity": 13, "rangeManufacturer": 55, "rangePractical": 41, "chargeTime": 6.5, "batteryRemovable": true,
+    "maxSpeedMph": 20, "bikeClass": "class-2", "hasThrottle": true, "hasSuspension": "none",
+    "frameType": "step-through", "frameMaterial": "Aluminum", "wheelSize": 20, "weight": 65, "maxWeight": 320,
+    "gearType": "derailleur", "gearCount": 1, "gearBrand": "Generic",
+    "suitableFor": ["cargo", "commuting", "recreation"],
+    "description": "The RadRunner is Rad's entry-level utility bike: a low step-through frame, 20 x 3.3 inch all-terrain tires and a long rear rack that takes a passenger seat or cargo. It keeps things simple with a single-speed drivetrain, a 750W rear hub with 65 Nm of torque and a half-twist throttle, and stops with hydraulic disc brakes. The 13Ah external battery is rated for up to 55 miles. Payload is 320 lb.",
+    "highlights": ["750W rear hub, 65 Nm torque", "13Ah battery, up to 55 mi range", "Class 2, throttle to 20 mph", "320 lb payload, passenger-ready rack"]
+  },
+  {
+    "titleIncludes": "radrunner-plus-electric-cargo-utility-bike",
+    "brand": "Rad Power Bikes",
+    "model": "RadRunner Plus",
+    "motorType": "rear-hub", "motorBrand": "Rad", "motorWatts": 750, "torque": 70,
+    "batteryCapacity": 13, "rangeManufacturer": 55, "rangePractical": 41, "chargeTime": 6.5, "batteryRemovable": true,
+    "maxSpeedMph": 20, "bikeClass": "class-2", "hasThrottle": true, "hasSuspension": "front",
+    "frameType": "step-through", "frameMaterial": "Aluminum", "wheelSize": 20, "weight": 75, "maxWeight": 350,
+    "gearType": "derailleur", "gearCount": 7, "gearBrand": "Shimano",
+    "suitableFor": ["cargo", "commuting", "recreation"],
+    "description": "The RadRunner Plus adds a 65 mm suspension fork, a 7-speed Shimano drivetrain and a padded passenger setup to the RadRunner formula. The 750W rear hub makes 70 Nm of torque, the 13Ah battery is rated for up to 55 miles, and an optional Range Extender pushes that further. Hydraulic disc brakes and passcode-protected controls come standard. Payload is 350 lb.",
+    "highlights": ["750W rear hub, 70 Nm torque", "13Ah battery, up to 55 mi range", "7-speed Shimano, front suspension", "350 lb payload"]
+  },
+  {
+    "titleIncludes": "radrunner-max-electric-cargo-utility-bike",
+    "brand": "Rad Power Bikes",
+    "model": "RadRunner Max",
+    "motorType": "rear-hub", "motorBrand": "Rad", "motorWatts": 750, "torque": 90,
+    "batteryCapacity": 14, "rangeManufacturer": 61, "rangePractical": 46, "chargeTime": 7, "batteryRemovable": true,
+    "maxSpeedMph": 28, "bikeClass": "class-3", "hasThrottle": true, "hasSuspension": "front",
+    "frameType": "step-through", "frameMaterial": "Aluminum", "wheelSize": 20, "weight": 82, "maxWeight": 420,
+    "gearType": "derailleur", "gearCount": 8, "gearBrand": "Shimano",
+    "suitableFor": ["cargo", "commuting", "recreation"],
+    "description": "The RadRunner Max is the top RadRunner: a torque-sensing 750W rear hub with 90 Nm, 20 x 3.5 inch tires, an 80 mm thru-axle fork and an 8-speed Shimano trigger shifter. It can be set from Class 1 to Class 3 (28 mph) and adds rear radar detection. The 14Ah semi-integrated battery is rated for up to 61 miles, and payload goes up to 420 lb, the highest in Rad's current lineup.",
+    "highlights": ["750W rear hub, 90 Nm, torque sensor", "14Ah battery, up to 61 mi range", "Class 1 to 3, up to 28 mph", "420 lb payload"]
+  },
+  {
+    "titleIncludes": "radexpand-plus-electric-folding-bike",
+    "brand": "Rad Power Bikes",
+    "model": "RadExpand 5 Plus",
+    "motorType": "rear-hub", "motorBrand": "Rad", "motorWatts": 750, "torque": 64,
+    "batteryCapacity": 15, "rangeManufacturer": 60, "rangePractical": 45, "chargeTime": 7.5, "batteryRemovable": true,
+    "maxSpeedMph": 20, "bikeClass": "class-2", "hasThrottle": true, "hasSuspension": "front",
+    "frameType": "step-through", "frameMaterial": "Aluminum", "wheelSize": 20, "weight": 72.5, "maxWeight": 315,
+    "gearType": "derailleur", "gearCount": 7, "gearBrand": "Shimano",
+    "suitableFor": ["commuting", "recreation"],
+    "description": "The RadExpand 5 Plus is Rad's folding fat-tire bike, with 20 x 4 inch CST tires, a 50 mm hydraulic fork and a step-through frame that folds for RVs, boats and small apartments. A torque sensor drives the 750W geared hub (64 Nm), and the 15Ah battery is rated for up to 60 miles. It switches between Class 1 and Class 2, both capped at 20 mph. Payload is 315 lb with a 225 lb rider limit.",
+    "highlights": ["Folding frame, 20 x 4 inch tires", "750W geared hub with torque sensor", "15Ah battery, up to 60 mi range", "50 mm hydraulic suspension fork"]
+  },
+  {
+    "titleIncludes": "radwagon-electric-cargo-bike",
+    "brand": "Rad Power Bikes",
+    "model": "RadWagon 5",
+    "motorType": "rear-hub", "motorBrand": "Rad", "motorWatts": 750, "torque": 90,
+    "batteryCapacity": 15, "rangeManufacturer": 60, "rangePractical": 45, "chargeTime": 7.5, "batteryRemovable": true,
+    "maxSpeedMph": 28, "bikeClass": "class-3", "hasThrottle": true, "hasSuspension": "front",
+    "frameType": "step-over", "frameMaterial": "Aluminum", "wheelSize": 20, "weight": 86, "maxWeight": 375,
+    "gearType": "derailleur", "gearCount": 7, "gearBrand": "Shimano",
+    "suitableFor": ["cargo", "commuting", "recreation"],
+    "description": "The RadWagon 5 is Rad's longtail family cargo bike, with a shorter frame than earlier RadWagons, 20 x 3.3 inch Kenda tires and the first front suspension fork on a RadWagon. The 750W geared hub makes 90 Nm, the 15Ah battery is rated for up to 60 miles, and the bike switches from Class 1 to Class 3. Rad sizes it for riders from 4'11\" to 6'3\", with a 375 lb total payload and 120 lb on the rear rack.",
+    "highlights": ["Longtail cargo, 375 lb payload", "750W geared hub, 90 Nm torque", "15Ah battery, up to 60 mi range", "Fits riders 4'11\" to 6'3\""]
+  }
+]

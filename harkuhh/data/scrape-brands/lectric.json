@@ -1,0 +1,9 @@
+{
+  "brand": "Lectric",
+  "base": "https://lectricebikes.com",
+  "affiliateNetwork": "impact",
+  "brandCountry": "US",
+  "shipsToUs": true,
+  "warrantyYears": 1,
+  "excludeRe": "(accessor|spare|part|battery|charger|helmet|lock|bag|basket|rack|pannier|fender|light|mirror|phone|mount|seat|saddle|grip|tire|tube|cover|kids|scooter|bundle|gift ?card|insurance|protection|warranty|shipping|refurb|open[- ]box|apparel|shirt|hat|sticker|tool|pump|kit|stand|trailer|display|controller|upgrade|conversion)"
+}

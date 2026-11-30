@@ -1,0 +1,9 @@
+{
+  "brand": "Rad Power Bikes",
+  "base": "https://www.radpowerbikes.com",
+  "affiliateNetwork": "impact",
+  "brandCountry": "US",
+  "shipsToUs": true,
+  "warrantyYears": 1,
+  "excludeRe": "(radwagon-electric-cargo-utility|gift card|battery|charger|tire|tube|headlight|taillight|basket|rack|caboose|console|running board|deck|kickstand|saddle|seat|fender|helmet|lock|trailer|bag|service|subscription|pickup|velofix|partner|extender|kit|spare|part)"
+}

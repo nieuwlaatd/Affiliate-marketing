@@ -1,0 +1,9 @@
+{
+  "brand": "Super73",
+  "base": "https://super73.com",
+  "affiliateNetwork": "impact",
+  "brandCountry": "US",
+  "shipsToUs": true,
+  "warrantyYears": 0,
+  "excludeRe": "(accessor|spare|part|battery|charger|helmet|lock|bag|basket|rack|pannier|fender|light|mirror|phone|mount|seat|saddle|grip|tire|tube|cover|kids|scooter|bundle|gift ?card|insurance|protection|warranty|shipping|eu version|uk version|refurb|open[- ]box|apparel|shirt|hat|hoodie|tee|sticker|tool|pump|kit|stand|trailer|display|controller|wheel|bar|peg|plate|decal)"
+}

@@ -1,0 +1,9 @@
+{
+  "brand": "Aventon",
+  "base": "https://www.aventon.com",
+  "affiliateNetwork": "avantlink",
+  "brandCountry": "US",
+  "shipsToUs": true,
+  "warrantyYears": 2,
+  "excludeRe": "(accessor|spare|part|battery|charger|helmet|lock|bag|basket|rack|pannier|fender|light|mirror|phone|mount|seat|saddle|grip|tire|tube|cover|kids|scooter|bundle|gift ?card|insurance|protection|warranty|shipping|eu version|uk version|canada|refurb|open[- ]box|demo|apparel|shirt|hat|sticker|tool|pump|kit|stand|trailer|display|controller|motor only)"
+}
