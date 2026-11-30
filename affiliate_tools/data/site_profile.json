@@ -1,0 +1,29 @@
+{
+  "_comment": "Basis voor de vooringevulde aanvraagtekst. Vul eerlijk in: onjuiste verkeerscijfers in een aanvraag zijn zelf een reden voor afwijzing of ban. Geen em-dashes in de teksten.",
+  "site_name": "BestBikeForMe",
+  "site_url": "https://bestbikeforme.com",
+  "market": "United States",
+  "audience": "US adults researching their first or next e-bike: commuters, heavier riders, older riders and budget buyers who want a clear comparison before they buy.",
+  "content": [
+    "Spec-checked bike pages with practical range, weight and payload notes",
+    "A buyer quiz that narrows the catalog to a short list",
+    "Side-by-side comparisons of a rider's own shortlist",
+    "Buying guides written around real rider questions"
+  ],
+  "promotion_methods": [
+    "Editorial content and buying guides on our own site",
+    "Product comparison tables",
+    "Organic search (no paid search on brand terms)"
+  ],
+  "not_used": [
+    "Coupon or cashback sites",
+    "Paid search bidding on your trademark",
+    "Incentivized or toolbar traffic",
+    "Email spam or unsolicited messages"
+  ],
+  "monthly_visitors": null,
+  "traffic_note": "We are an early-stage site and our traffic is still small. We would rather tell you that upfront than overstate it.",
+  "disclosure": "Every page carries an FTC affiliate disclosure.",
+  "contact_name": "Dylan",
+  "contact_email_env": "CONTACT_EMAIL"
+}

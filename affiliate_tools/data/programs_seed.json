@@ -1,0 +1,558 @@
+{
+  "_comment": "Onderzochte programma's (2026-11-30). 'evidence': official = eigen pagina merk/netwerk, third_party = directory/blog, unverified = niet gevonden. Cijfers wijzigen; controleer in het netwerk voor je aanvraagt. advertiser_id alleen ingevuld als die publiek zichtbaar was (Awin merchant-profile). 'match' = trefwoorden zoals AFFILIATE_TAGS in harkuhh/lib/ebike-data.ts. priority: 1 = nu aanvragen (lage drempel), 2 = na eerste eigen content/verkeer, 3 = selectief, wachten tot er aantoonbaar verkeer is.",
+  "programs": [
+    {
+      "key": "engwe",
+      "brand": "ENGWE",
+      "category": "ebike",
+      "network": "direct",
+      "status": "joined",
+      "param": "ref",
+      "code_source": "harkuhh/lib/ebike-data.ts",
+      "match": [
+        "engwe"
+      ],
+      "evidence": "official",
+      "notes": "Actief."
+    },
+    {
+      "key": "walfisk",
+      "brand": "Walfisk",
+      "category": "ebike",
+      "network": "direct",
+      "status": "joined",
+      "param": "ref",
+      "code_source": "harkuhh/lib/ebike-data.ts",
+      "match": [
+        "walfiske",
+        "walfiskebike"
+      ],
+      "evidence": "official",
+      "notes": "Actief."
+    },
+    {
+      "key": "eunorau",
+      "brand": "Eunorau",
+      "category": "ebike",
+      "network": "direct",
+      "platform": "GoAffPro",
+      "status": "joined",
+      "param": "ref",
+      "code_source": "harkuhh/lib/ebike-data.ts",
+      "match": [
+        "eunorau"
+      ],
+      "evidence": "official",
+      "notes": "Actief (GoAffPro)."
+    },
+    {
+      "key": "duotts",
+      "brand": "DUOTTS",
+      "category": "ebike",
+      "network": "direct",
+      "status": "joined",
+      "param": "ref",
+      "code_source": "harkuhh/lib/ebike-data.ts",
+      "match": [
+        "duotts"
+      ],
+      "evidence": "official",
+      "notes": "Actief."
+    },
+    {
+      "key": "samebike",
+      "brand": "SAMEBIKE",
+      "category": "ebike",
+      "network": "direct",
+      "status": "joined",
+      "param": "ref",
+      "code_source": "harkuhh/lib/ebike-data.ts",
+      "match": [
+        "samebike",
+        "same-bike"
+      ],
+      "evidence": "official",
+      "notes": "Actief."
+    },
+    {
+      "key": "dyu",
+      "brand": "DYU",
+      "category": "ebike",
+      "network": "direct",
+      "status": "joined",
+      "param": "ref",
+      "code_source": "harkuhh/lib/ebike-data.ts",
+      "match": [
+        "dyu",
+        "dyucycle"
+      ],
+      "evidence": "official",
+      "notes": "Actief."
+    },
+    {
+      "key": "vtuvia",
+      "brand": "VTUVIA",
+      "category": "ebike",
+      "network": "direct",
+      "status": "joined",
+      "param": "ref",
+      "code_source": "harkuhh/lib/ebike-data.ts",
+      "match": [
+        "vtuvia",
+        "vtuviaebike"
+      ],
+      "evidence": "official",
+      "notes": "Actief."
+    },
+    {
+      "key": "velotric",
+      "brand": "Velotric",
+      "category": "ebike",
+      "network": "impact",
+      "status": "notjoined",
+      "commission": "7%",
+      "cookie_days": 30,
+      "signup_url": "https://www.velotricbike.com/pages/affiliate",
+      "match": [
+        "velotric",
+        "velotricbike"
+      ],
+      "evidence": "official",
+      "source": "https://www.velotricbike.com/pages/affiliate",
+      "notes": "Eerst Impact-account, dan via Impact aanvragen.",
+      "priority": 2
+    },
+    {
+      "key": "specialized",
+      "brand": "Specialized",
+      "category": "ebike",
+      "network": "rakuten",
+      "status": "notjoined",
+      "commission": "3-12%",
+      "cookie_days": 30,
+      "signup_url": "https://www.specialized.com/us/en/specialized-affiliate-program",
+      "match": [
+        "specialized"
+      ],
+      "evidence": "official",
+      "source": "https://www.specialized.com/us/en/specialized-affiliate-program",
+      "notes": "Premium merk; verwacht strenge selectie.",
+      "priority": 3
+    },
+    {
+      "key": "trek",
+      "brand": "Trek / Electra",
+      "category": "ebike",
+      "network": "avantlink",
+      "status": "notjoined",
+      "commission": "4% fietsen, 5% aftermarket (AU-pagina)",
+      "signup_url": "https://www.trekbikes.com/us/en_US/affiliate/",
+      "match": [
+        "trek",
+        "trekbikes",
+        "electra"
+      ],
+      "evidence": "official",
+      "source": "https://www.trekbikes.com/au/en_AU/affiliate/ ; https://electra.trekbikes.com/us/en_US/electra-affiliate-marketing",
+      "notes": "Vereist bestaand AvantLink-account.",
+      "priority": 3
+    },
+    {
+      "key": "aventon",
+      "brand": "Aventon",
+      "category": "ebike",
+      "network": "verify",
+      "status": "notjoined",
+      "commission": "4%",
+      "cookie_days": 30,
+      "signup_url": "https://www.aventon.com/pages/affiliate-program",
+      "match": [
+        "aventon"
+      ],
+      "evidence": "official",
+      "source": "https://www.aventon.com/pages/affiliate-program",
+      "notes": "Commissie/cookie van eigen pagina. Netwerk onduidelijk: oudere bronnen AvantLink, ook FlexOffers-listing. Site-code gaat uit van AvantLink: controleer via de aanmeldlink.",
+      "priority": 2
+    },
+    {
+      "key": "rad",
+      "brand": "Rad Power Bikes",
+      "category": "ebike",
+      "network": "impact",
+      "status": "notjoined",
+      "commission": "ca. 4% (FlexOffers-listing)",
+      "cookie_days": 30,
+      "match": [
+        "radpowerbikes",
+        "rad power",
+        "radpower"
+      ],
+      "evidence": "third_party",
+      "source": "https://www.affilitizer.com/programs/radpowerbikes.com",
+      "notes": "Controleer of het programma (en het bedrijf) nog actief is.",
+      "priority": 2
+    },
+    {
+      "key": "lectric",
+      "brand": "Lectric eBikes",
+      "category": "ebike",
+      "network": "verify",
+      "status": "notjoined",
+      "commission": "3% (directory)",
+      "match": [
+        "lectric",
+        "lectricebikes"
+      ],
+      "evidence": "third_party",
+      "source": "https://linkclicky.com/affiliate-program/lectric-ebikes/",
+      "notes": "Directory noemt Impact; site-code gaat uit van ShareASale (bestaat niet meer). Eigen aanmeldpagina niet gevonden.",
+      "priority": 2
+    },
+    {
+      "key": "super73",
+      "brand": "Super73",
+      "category": "ebike",
+      "network": "impact",
+      "status": "notjoined",
+      "cookie_days": 30,
+      "match": [
+        "super73"
+      ],
+      "evidence": "third_party",
+      "source": "https://affi.io/m/super73",
+      "notes": "Commissie onbekend; check Impact marketplace.",
+      "priority": 2
+    },
+    {
+      "key": "ride1up",
+      "brand": "Ride1Up",
+      "category": "ebike",
+      "network": "direct",
+      "platform": "TUNE",
+      "status": "notjoined",
+      "commission": "5% (8% ambassadors)",
+      "signup_url": "https://support.ride1up.com/support/solutions/articles/65000183654-ride1up-partner-program",
+      "param": "",
+      "match": [
+        "ride1up"
+      ],
+      "evidence": "official",
+      "source": "https://support.ride1up.com/support/solutions/articles/65000173179",
+      "notes": "Eigen partnerprogramma op TUNE; links via 'Referral URL Generator'. Uitbetaling PayPal vanaf $500.",
+      "priority": 1
+    },
+    {
+      "key": "himiway",
+      "brand": "Himiway",
+      "category": "ebike",
+      "network": "awin",
+      "advertiser_id": "128329",
+      "status": "notjoined",
+      "cookie_days": 30,
+      "match": [
+        "himiway"
+      ],
+      "evidence": "official",
+      "source": "https://ui.awin.com/merchant-profile/128329",
+      "notes": "Ook op Impact/FlexOffers gelist; kies één netwerk.",
+      "priority": 1
+    },
+    {
+      "key": "tenways",
+      "brand": "Tenways (US)",
+      "category": "ebike",
+      "network": "awin",
+      "advertiser_id": "27143",
+      "status": "notjoined",
+      "commission": "tot 6%",
+      "cookie_days": 30,
+      "match": [
+        "tenways"
+      ],
+      "evidence": "official",
+      "source": "https://ui.awin.com/merchant-profile/27143/commission-groups",
+      "notes": "",
+      "priority": 1
+    },
+    {
+      "key": "fiido",
+      "brand": "Fiido",
+      "category": "ebike",
+      "network": "awin",
+      "advertiser_id": "85523",
+      "status": "notjoined",
+      "commission": "4-12%",
+      "cookie_days": 30,
+      "match": [
+        "fiido"
+      ],
+      "evidence": "official",
+      "source": "https://ui.awin.com/merchant-profile/85523",
+      "notes": "",
+      "priority": 1
+    },
+    {
+      "key": "heybike",
+      "brand": "Heybike",
+      "category": "ebike",
+      "network": "awin",
+      "advertiser_id": "59713",
+      "status": "notjoined",
+      "cookie_days": 30,
+      "signup_url": "https://heybike.com/pages/heybike-affiliate-program",
+      "match": [
+        "heybike"
+      ],
+      "evidence": "official",
+      "source": "https://ui.awin.com/merchant-profile-terms/59713",
+      "notes": "Site-code gaat uit van GoAffPro; Awin-listing gevonden. Geen ongeautoriseerde kortingscodes promoten.",
+      "priority": 1
+    },
+    {
+      "key": "velowave",
+      "brand": "Velowave",
+      "category": "ebike",
+      "network": "awin",
+      "advertiser_id": "99989",
+      "status": "notjoined",
+      "match": [
+        "velowave"
+      ],
+      "evidence": "official",
+      "source": "https://ui.awin.com/merchant-profile/99989",
+      "notes": "Ook UpPromote-portaal (af.uppromote.com/velowavebike/register). Site-code gaat uit van ShareASale.",
+      "priority": 1
+    },
+    {
+      "key": "mokwheel",
+      "brand": "Mokwheel",
+      "category": "ebike",
+      "network": "direct",
+      "status": "notjoined",
+      "commission": "8%",
+      "cookie_days": 30,
+      "signup_url": "https://www.mokwheel.com/pages/affiliate-program",
+      "match": [
+        "mokwheel"
+      ],
+      "evidence": "official",
+      "source": "https://www.mokwheel.com/pages/affiliate-program",
+      "notes": "",
+      "priority": 1
+    },
+    {
+      "key": "tern",
+      "brand": "Tern",
+      "category": "ebike",
+      "network": "avantlink",
+      "status": "notjoined",
+      "signup_url": "https://store.ternbicycles.com/pages/affiliate-program",
+      "match": [
+        "tern",
+        "ternbicycles"
+      ],
+      "evidence": "official",
+      "source": "https://store.ternbicycles.com/pages/affiliate-program",
+      "notes": "Cargo/compact; past bij premium-segment.",
+      "priority": 3
+    },
+    {
+      "key": "cowboy",
+      "brand": "Cowboy (US)",
+      "category": "ebike",
+      "network": "direct",
+      "status": "notjoined",
+      "signup_url": "https://us.cowboy.com/pages/affiliate",
+      "match": [
+        "cowboy"
+      ],
+      "evidence": "official",
+      "source": "https://us.cowboy.com/pages/affiliate",
+      "notes": "Controleer US-beschikbaarheid.",
+      "priority": 1
+    },
+    {
+      "key": "burley",
+      "brand": "Burley",
+      "category": "accessory",
+      "network": "avantlink",
+      "status": "notjoined",
+      "commission": "7%",
+      "cookie_days": 30,
+      "signup_url": "https://www.burley.com/affiliates",
+      "match": [
+        "burley"
+      ],
+      "evidence": "official",
+      "source": "https://www.burley.com/affiliates",
+      "notes": "Fietskarren, kinderzitjes.",
+      "priority": 3
+    },
+    {
+      "key": "knog",
+      "brand": "Knog",
+      "category": "accessory",
+      "network": "avantlink",
+      "status": "notjoined",
+      "signup_url": "https://us.knog.com/pages/affiliate-program",
+      "match": [
+        "knog"
+      ],
+      "evidence": "official",
+      "source": "https://us.knog.com/pages/affiliate-program",
+      "notes": "Verlichting en sloten.",
+      "priority": 3
+    },
+    {
+      "key": "thousand",
+      "brand": "Thousand (helmets)",
+      "category": "accessory",
+      "network": "avantlink",
+      "status": "notjoined",
+      "commission": "5-10% (directories wijken af)",
+      "cookie_days": 30,
+      "match": [
+        "explorethousand",
+        "thousand"
+      ],
+      "evidence": "third_party",
+      "source": "https://getlasso.co/affiliate/thousand-helmets/",
+      "notes": "",
+      "priority": 3
+    },
+    {
+      "key": "arkel",
+      "brand": "Arkel",
+      "category": "accessory",
+      "network": "direct",
+      "status": "notjoined",
+      "signup_url": "https://arkel.ca/pages/affiliate-program",
+      "match": [
+        "arkel"
+      ],
+      "evidence": "official",
+      "source": "https://arkel.ca/pages/affiliate-program",
+      "notes": "Fietstassen.",
+      "priority": 1
+    },
+    {
+      "key": "rei",
+      "brand": "REI",
+      "category": "retailer",
+      "network": "avantlink",
+      "status": "notjoined",
+      "commission": "ca. 5%",
+      "cookie_days": 15,
+      "match": [
+        "rei.com"
+      ],
+      "evidence": "third_party",
+      "source": "https://affilimate.com/programs/rei-affiliate-program/",
+      "notes": "Multi-merk retailer, verkoopt e-bikes en accessoires.",
+      "priority": 3
+    },
+    {
+      "key": "competitivecyclist",
+      "brand": "Competitive Cyclist",
+      "category": "retailer",
+      "network": "verify",
+      "status": "notjoined",
+      "signup_url": "https://www.competitivecyclist.com/info/affiliate-program",
+      "match": [
+        "competitivecyclist"
+      ],
+      "evidence": "official",
+      "source": "https://www.competitivecyclist.com/info/affiliate-program",
+      "notes": "Netwerk niet geverifieerd.",
+      "priority": 3
+    },
+    {
+      "key": "evo",
+      "brand": "evo",
+      "category": "retailer",
+      "network": "verify",
+      "status": "notjoined",
+      "signup_url": "https://www.evo.com/en-ca/evo-affiliate-program",
+      "match": [
+        "evo.com"
+      ],
+      "evidence": "official",
+      "source": "https://www.evo.com/en-ca/evo-affiliate-program",
+      "notes": "Netwerk niet geverifieerd.",
+      "priority": 3
+    },
+    {
+      "key": "amazon",
+      "brand": "Amazon Associates",
+      "category": "retailer",
+      "network": "amazon",
+      "status": "notjoined",
+      "commission": "per categorie, mei 2026 verlaagd",
+      "cookie_days": 1,
+      "signup_url": "https://affiliate-program.amazon.com/",
+      "match": [
+        "amazon."
+      ],
+      "evidence": "official",
+      "source": "https://affiliate-program.amazon.com/welcome/compensation",
+      "notes": "Account vervalt zonder kwalificerende verkopen binnen de startperiode; vangnet voor accessoires.",
+      "priority": 3
+    },
+    {
+      "key": "ebay",
+      "brand": "eBay Partner Network",
+      "category": "retailer",
+      "network": "direct",
+      "status": "notjoined",
+      "signup_url": "https://partnernetwork.ebay.com/",
+      "param": "campid",
+      "match": [
+        "ebay."
+      ],
+      "evidence": "official",
+      "source": "https://developer.ebay.com/api-docs/buy/static/ref-epn-link.html",
+      "notes": "Tracking via campid; refurbished/tweedehands.",
+      "priority": 2
+    },
+    {
+      "key": "velosurance",
+      "brand": "Velosurance",
+      "category": "insurance",
+      "network": "outreach",
+      "status": "notjoined",
+      "match": [
+        "velosurance"
+      ],
+      "evidence": "unverified",
+      "source": "https://bicycleretailer.com/announcements/2026/06/16/pedego-selects-velosurance-bike-insurance-partner",
+      "notes": "Geen publiek affiliateprogramma gevonden; partnerschap per e-mail voorstellen.",
+      "priority": 3
+    },
+    {
+      "key": "sovrn",
+      "brand": "Sovrn Commerce",
+      "category": "subnetwork",
+      "network": "sovrn",
+      "status": "notjoined",
+      "signup_url": "https://commerce.sovrn.com/",
+      "match": [],
+      "evidence": "third_party",
+      "source": "https://strackr.com/docs/sovrn-commerce",
+      "notes": "Vangnet voor merken zonder eigen deal; lagere marge. Kies Sovrn of Skimlinks, niet beide op dezelfde links.",
+      "priority": 3
+    },
+    {
+      "key": "skimlinks",
+      "brand": "Skimlinks",
+      "category": "subnetwork",
+      "network": "skimlinks",
+      "status": "notjoined",
+      "signup_url": "https://skimlinks.com/",
+      "match": [],
+      "evidence": "official",
+      "source": "https://support.skimlinks.com/hc/en-us/articles/223835548-Why-was-my-Publisher-application-denied",
+      "notes": "Wijst nieuwe sites zonder publiek/verkeer af.",
+      "priority": 3
+    }
+  ]
+}
