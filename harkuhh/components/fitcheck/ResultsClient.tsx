@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { EBike } from '@/lib/types';
 import { useRide } from '@/lib/ride-context';
 import { DISTANCES, isComplete, type RideProfile, type StateRule } from '@/lib/ride';
@@ -18,6 +18,17 @@ export default function ResultsClient({ bikes, states }: { bikes: EBike[]; state
   const { ride, ready, setRide } = useRide();
   const result = useMemo(() => matchBikes(bikes, ride, states), [bikes, ride, states]);
   const lastTracked = useRef('');
+  // Komt de bezoeker net uit de Fit Check? Dan rijdt het fietsje van halte 3 naar de finish (peak-end).
+  const [arriveFrom] = useState<number | undefined>(() => {
+    try {
+      return typeof window !== 'undefined' && sessionStorage.getItem('bbfm-ride-to-results') ? 2 : undefined;
+    } catch {
+      return undefined;
+    }
+  });
+  useEffect(() => {
+    try { sessionStorage.removeItem('bbfm-ride-to-results'); } catch {}
+  }, []);
 
   useEffect(() => {
     if (!ready || !isComplete(ride)) return;
@@ -51,7 +62,7 @@ export default function ResultsClient({ bikes, states }: { bikes: EBike[]; state
 
   return (
     <div className="mx-auto flex max-w-[1060px] flex-col gap-6 px-4 py-8 sm:px-8">
-      <RouteProgress step={3} />
+      <RouteProgress step={3} arriveFrom={arriveFrom} />
 
       <div className="flex flex-col gap-2.5">
         <h1 className="font-display text-[clamp(48px,6vw,80px)]">
@@ -120,9 +131,14 @@ export default function ResultsClient({ bikes, states }: { bikes: EBike[]; state
         </div>
       )}
 
-      {result.matches.map((m, i) => (
-        <ResultCard key={m.bike.slug} match={m} rank={i + 1} distance={ride.distance} stateName={states.find((s) => s.abbr === ride.state)?.name} />
-      ))}
+      {/* Kopieen van 1 element: 70ms uit elkaar (3 items). Bij verfijnen komen alleen nieuwe fietsen binnen. */}
+      {result.matches.length > 0 && (
+        <div className="stagger flex flex-col gap-6" style={{ '--stagger-gap': 'var(--stagger-few)' } as React.CSSProperties}>
+          {result.matches.map((m, i) => (
+            <ResultCard key={m.bike.slug} match={m} rank={i + 1} distance={ride.distance} stateName={states.find((s) => s.abbr === ride.state)?.name} />
+          ))}
+        </div>
+      )}
 
       {result.cheapestNote && (
         <section className="flex flex-wrap items-center gap-5 rounded-[16px] bg-[var(--card-bg)] p-6">

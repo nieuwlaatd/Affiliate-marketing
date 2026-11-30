@@ -1,41 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+import { Icon } from "./Icon";
+
+// Bron van waarheid is de .dark-klasse op <html> (gezet door public/theme.js voor de eerste paint).
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+const getSnapshot = () => document.documentElement.classList.contains("dark");
+const getServerSnapshot = () => false;
 
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    if (stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-      setDark(true);
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
+  const dark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   function toggle() {
     const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
+    const root = document.documentElement;
+    // Transitions uit voor de wissel, zodat elke kleur in hetzelfde frame landt.
+    root.classList.add("theme-changing");
+    root.classList.toggle("dark", next);
+    void window.getComputedStyle(document.body).color;
+    setTimeout(() => root.classList.remove("theme-changing"), 1);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {}
   }
 
   return (
     <button
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] transition-colors hover:bg-[var(--surface)]"
+      aria-pressed={dark}
+      className="press tap-target flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-[var(--foreground)] hover:bg-[var(--surface)]"
     >
-      {dark ? (
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-      ) : (
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-        </svg>
-      )}
+      {/* Icon swap: beide iconen in 1 cel, de knop verandert nooit van maat. */}
+      <span className="icon-swap" data-on={dark || undefined}>
+        <Icon name="moon" size={18} className="swap-off" />
+        <Icon name="sun" size={18} className="swap-on" />
+      </span>
     </button>
   );
 }

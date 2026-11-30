@@ -29,8 +29,8 @@ export default function BrowseFilters({ brands, variant }: { brands: string[]; v
     : 'min-h-11 w-full rounded-[10px] border-2 border-[var(--border)] bg-[var(--card-bg)] px-3 text-[15px] text-[var(--foreground)]';
   const chip = (on: boolean) =>
     dark
-      ? `min-h-9 rounded-full px-3 text-[13px] font-semibold ${on ? 'bg-[var(--signal)] text-[#1D2125]' : 'bg-[var(--asphalt-raised)] text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]'}`
-      : `min-h-10 rounded-full border-2 border-[var(--asphalt)] px-3.5 text-sm font-semibold ${on ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)]'}`;
+      ? `press min-h-9 rounded-full px-3 text-[13px] font-semibold ${on ? 'bg-[var(--signal)] text-[#1D2125]' : 'bg-[var(--asphalt-raised)] text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]'}`
+      : `press min-h-10 rounded-full border-2 border-[var(--asphalt)] px-3.5 text-sm font-semibold ${on ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)]'}`;
   const n = activeFilterCount(f);
 
   return (

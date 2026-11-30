@@ -11,6 +11,8 @@ import { useRide } from '@/lib/ride-context';
 import { activeFilterCount, applyBrowse, parseBrowse } from '@/lib/browse';
 import BrowseFilters from './BrowseFilters';
 import BrowseCard from './BrowseCard';
+import RollingNumber from '@/components/RollingNumber';
+import { Icon } from '@/components/Icon';
 
 const PAGE = 24;
 const noop = () => () => {};
@@ -41,8 +43,8 @@ export default function BrowseClient({ bikes, states, brands }: { bikes: EBike[]
 
       <div className="flex flex-col gap-2.5">
         <h1 className="font-display text-[clamp(48px,6vw,80px)]">Browse bikes</h1>
-        <p className="max-w-[680px] text-[17px] leading-relaxed">
-          {items.length} of {bikes.filter((b) => b.available !== false).length} bikes
+        <p className="max-w-[680px] text-[17px] leading-relaxed" aria-live="polite">
+          <RollingNumber value={items.length} /> of {bikes.filter((b) => b.available !== false).length} bikes
           {usingRide ? <> match your ride ({rideBits.join(' · ')}).</> : '.'} Every card shows the same checks as the Fit Check.
           {!usingRide && ready && answeredCount(ride) === 0 && (
             <> <Link href="/fit-check" className="link-signal font-semibold">Add your size and budget</Link> to see only bikes that fit you.</>
@@ -55,15 +57,19 @@ export default function BrowseClient({ bikes, states, brands }: { bikes: EBike[]
           type="button"
           aria-expanded={showFilters}
           onClick={() => setShowFilters((s) => !s)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 font-semibold"
+          aria-controls="browse-filters"
+          className="press inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 font-semibold"
         >
+          <Icon name="filter" size={18} />
           Filters{n > 0 ? ` (${n})` : ''}
         </button>
-        {showFilters && (
-          <div className="mt-3">
-            <BrowseFilters brands={brands} variant="inline" />
+        <div id="browse-filters" className="expander" data-open={showFilters || undefined} inert={!showFilters}>
+          <div>
+            <div className="pt-3">
+              <BrowseFilters brands={brands} variant="inline" />
+            </div>
           </div>
-        )}
+        </div>
       </div>
 
       {items.length === 0 ? (
@@ -82,7 +88,7 @@ export default function BrowseClient({ bikes, states, brands }: { bikes: EBike[]
         <button
           type="button"
           onClick={() => setLimit((l) => l + PAGE)}
-          className="inline-flex min-h-12 items-center self-center rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-6 font-semibold"
+          className="press inline-flex min-h-12 items-center self-center rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-6 font-semibold"
         >
           Show more ({items.length - limit} left)
         </button>

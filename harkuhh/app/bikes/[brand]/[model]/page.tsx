@@ -9,6 +9,7 @@ import { STATES } from '@/lib/state-data';
 import type { StateRule } from '@/lib/ride';
 import AffiliateLink from '@/components/AffiliateLink';
 import SaveButton from '@/components/SaveButton';
+import { RouteBike } from '@/components/Icon';
 import { getAllBikes, getBikeBySlug, getSimilarBikes } from '@/lib/ebike-data';
 
 const motorLabels: Record<string, string> = { 'mid-drive': 'Mid-drive', 'front-hub': 'Front hub', 'rear-hub': 'Rear hub' };
@@ -130,10 +131,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
                 priority
               />
             ) : (
-               <svg className="w-24 h-24 text-[var(--muted)] opacity-30" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm5.8-10l2.4 2.4-2.8 2.8c-.5.5-.8 1.1-.8 1.8V20h2v-3.5l2.8-2.8 2.3 2.3.5 3h2l-1.3-6.5-2.8-2.8 2-3.5-1.7-1L12 8l-3 1v4h2V9.7l1.8-.7z" />
-                <path d="M19 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z" />
-              </svg>
+               <span className="opacity-40"><RouteBike width={132} height={88} /></span>
             )}
           </div>
 

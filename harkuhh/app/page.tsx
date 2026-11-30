@@ -1,3 +1,6 @@
+import Ticker from '@/components/Ticker';
+import { Icon } from '@/components/Icon';
+import CheckIcon from '@/components/fitcheck/CheckIcon';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BUDGETS } from '@/lib/ride';
@@ -51,7 +54,7 @@ export default function HomePage() {
                 <Link
                   key={b.id}
                   href={`/fit-check?budget=${b.id}`}
-                  className={`inline-flex min-h-12 items-center rounded-full border-2 border-[var(--asphalt)] bg-white px-5 text-[15px] font-semibold text-[#1D2125] hover:bg-[#1D2125] hover:text-[#EFEEEA] ${b.id === 'unsure' ? 'border-dashed' : ''}`}
+                  className={`press inline-flex min-h-12 items-center rounded-full border-2 border-[var(--asphalt)] bg-white px-5 text-[15px] font-semibold text-[#1D2125] hover:bg-[#1D2125] hover:text-[#EFEEEA] ${b.id === 'unsure' ? 'border-dashed' : ''}`}
                 >
                   {b.id === 'unsure' ? "Not sure, show me what's worth it" : b.label}
                 </Link>
@@ -75,23 +78,15 @@ export default function HomePage() {
           </svg>
           <div className="flex min-w-[250px] flex-col gap-2.5 self-end rounded-[14px] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-card)]">
             <span className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Why it fits you</span>
-            <span className="flex items-center gap-2 text-[15px]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--highway)" strokeWidth="3" aria-hidden="true"><path d="M5 12l4 4L19 7" /></svg>Carries you and your gear, with room to spare</span>
-            <span className="flex items-center gap-2 text-[15px]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--highway)" strokeWidth="3" aria-hidden="true"><path d="M5 12l4 4L19 7" /></svg>Real range covers your ride twice</span>
-            <span className="flex items-center gap-2 text-[15px]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--heads-up)" strokeWidth="2.5" aria-hidden="true"><path d="M12 3l9 17H3z" /><path d="M12 10v4M12 17v.5" /></svg>Only a 1-year warranty</span>
+            <span className="flex items-center gap-2 text-[15px]"><CheckIcon status="ok" size={18} />Carries you and your gear, with room to spare</span>
+            <span className="flex items-center gap-2 text-[15px]"><CheckIcon status="ok" size={18} />Real range covers your ride twice</span>
+            <span className="flex items-center gap-2 text-[15px]"><CheckIcon status="warn" size={18} />Only a 1-year warranty</span>
           </div>
         </section>
       </div>
 
       {/* TICKER: what we check, drifting by like scenery */}
-      <div aria-label="What we check on every bike" className="overflow-hidden rounded-full bg-[var(--asphalt)] py-4 text-[var(--signal)]">
-        <div className="ticker-track font-display text-[22px]">
-          {[...CHECKS, ...CHECKS].map((c, i) => (
-            <span key={i} aria-hidden={i >= CHECKS.length ? true : undefined} className="flex items-center gap-11">
-              {c}<span aria-hidden="true">·</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      <Ticker items={CHECKS} label="What we check on every bike" />
 
       {/* REGRET */}
       <section className="flex flex-col gap-4">
@@ -111,7 +106,7 @@ export default function HomePage() {
         </div>
         <Link href="/fit-check" className="cta-primary inline-flex min-h-[52px] items-center gap-2.5 self-start rounded-full bg-[var(--cta)] px-6 text-base font-bold text-[var(--cta-ink)]">
           Check my fit in 60 seconds
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          <Icon name="arrow-right" />
         </Link>
       </section>
 
@@ -141,8 +136,8 @@ export default function HomePage() {
           We don&apos;t test-ride every bike, and we don&apos;t pretend to. We check payload, height range, battery certification, warranty and the rules in your state, and every check shows where it comes from. When we haven&apos;t verified something yet, we say so. Commissions never change the order.
         </p>
         <div className="flex flex-wrap gap-2.5">
-          <Link href="/how-we-check" className="inline-flex min-h-12 items-center rounded-full bg-[var(--signal)] px-5 font-semibold text-[#1D2125]">How we check</Link>
-          <Link href="/about" className="inline-flex min-h-12 items-center rounded-full border-2 border-[var(--on-asphalt)] px-5 font-semibold text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]">About us</Link>
+          <Link href="/how-we-check" className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--signal)] px-5 font-semibold text-[#1D2125]">How we check</Link>
+          <Link href="/about" className="press inline-flex min-h-12 items-center rounded-full border-2 border-[var(--on-asphalt)] px-5 font-semibold text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]">About us</Link>
         </div>
       </section>
     </div>

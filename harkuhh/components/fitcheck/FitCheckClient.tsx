@@ -6,12 +6,13 @@ import { useRide } from '@/lib/ride-context';
 import { BUDGETS, USES, type BudgetId, type UseId } from '@/lib/ride';
 import { trackFitCheckAnswered, trackFitCheckStarted } from '@/lib/analytics';
 import RouteProgress from './RouteProgress';
+import { Icon } from '@/components/Icon';
 
 const STEP_KEYS = ['budget', 'use', 'you'] as const;
 type StepKey = (typeof STEP_KEYS)[number];
 
 const optionClass = (on: boolean) =>
-  `flex min-h-16 flex-col items-start gap-1 rounded-[14px] border-2 border-[var(--asphalt)] px-5 py-4 text-left transition-transform hover:-translate-y-0.5 motion-reduce:transform-none ${
+  `option flex min-h-16 flex-col items-start gap-1 rounded-[14px] border-2 border-[var(--asphalt)] px-5 py-4 text-left ${
     on ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] text-[var(--foreground)]'
   }`;
 
@@ -36,7 +37,16 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
   const { ride, setRide } = useRide();
   const fromHome = BUDGETS.some((b) => b.id === initialBudget);
   const asked = STEP_KEYS.indexOf(initialStep as StepKey);
-  const [step, setStep] = useState(asked >= 0 ? asked : fromHome ? 1 : 0);
+  const [step, setStepRaw] = useState(asked >= 0 ? asked : fromHome ? 1 : 0);
+  // Richting voor de entree: vooruit schuift in van rechts (rijden), terug van links.
+  const [dir, setDir] = useState<'fwd' | 'back' | null>(null);
+  const setStep = (next: number) => {
+    setDir(next > step ? 'fwd' : 'back');
+    setStepRaw(next);
+  };
+  const [weightError, setWeightError] = useState<string | null>(null);
+  const [shaking, setShaking] = useState(false);
+  const weightInput = useRef<HTMLInputElement>(null);
   const [unitMetric, setUnitMetric] = useState(false);
   const [ft, setFt] = useState(ride.heightIn ? String(Math.floor(ride.heightIn / 12)) : '5');
   const [inch, setInch] = useState(ride.heightIn ? String(ride.heightIn % 12) : '9');
@@ -72,8 +82,15 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
   const weightOk = weightLb >= 60 && weightLb <= 600;
   const need = weightOk ? Math.round(weightLb * 1.1) : null;
 
+  // Valideren bij submit, nooit tijdens het typen. Fout: veld schudt, krijgt focus, melding ernaast.
   const finish = () => {
-    if (!weightOk) return;
+    if (!weightOk) {
+      setWeightError(unitMetric ? 'Enter a weight between 27 and 272 kg, for example 95.' : 'Enter a weight between 60 and 600 lbs, for example 210.');
+      setShaking(true);
+      weightInput.current?.focus();
+      return;
+    }
+    try { sessionStorage.setItem('bbfm-ride-to-results', '1'); } catch {}
     setRide({ heightIn, weightLb });
     trackFitCheckAnswered({ step: 'you', value: weightLb });
     router.push('/fit-check/results');
@@ -83,6 +100,7 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
     <div className="mx-auto flex max-w-[980px] flex-col gap-8 px-4 py-8 sm:px-8">
       <RouteProgress step={step} />
 
+      <div key={step} className={dir === 'fwd' ? 'step-in' : dir === 'back' ? 'step-in-back' : undefined}>
       {step === 0 && (
         <section className="flex flex-col gap-5" aria-labelledby="q-budget">
           <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">Question 1 of 3</span>
@@ -147,26 +165,40 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
                   </label>
                 </div>
               )}
-              <button type="button" onClick={() => setUnitMetric((m) => !m)} className="min-h-11 self-start text-sm text-[var(--muted)] underline">
+              <button type="button" onClick={() => {
+                  setUnitMetric((m) => !m);
+                  setWeightError(null);
+                }} className="min-h-11 self-start text-sm text-[var(--muted)] underline">
                 {unitMetric ? 'Use feet and pounds' : 'Use cm and kg'}
               </button>
             </fieldset>
 
             <div className="flex flex-col gap-3 rounded-[16px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] p-5">
               <label htmlFor="fc-weight" className="text-[17px] font-bold">Your weight, plus what you carry</label>
-              <div className="flex items-center gap-2.5">
+              <div className={`flex items-center gap-2.5 ${shaking ? 'shake' : ''}`} onAnimationEnd={() => setShaking(false)}>
                 <input
                   id="fc-weight"
+                  ref={weightInput}
+                  aria-invalid={weightError ? true : undefined}
+                  aria-describedby={weightError ? 'fc-weight-error' : undefined}
                   type="number"
                   inputMode="numeric"
                   placeholder={unitMetric ? '95' : '210'}
                   value={weight}
-                  onChange={(e) => setWeight(e.target.value)}
+                  onChange={(e) => {
+                    setWeight(e.target.value);
+                    if (weightError) setWeightError(null);
+                  }}
                   onKeyDown={(e) => { if (e.key === 'Enter') finish(); }}
-                  className="min-h-[52px] w-36 rounded-[10px] border-2 border-[var(--border)] bg-[var(--background)] px-3.5 text-xl text-[var(--foreground)]"
+                  className={`min-h-[52px] w-36 rounded-[10px] border-2 bg-[var(--background)] px-3.5 text-xl text-[var(--foreground)] ${weightError ? 'border-[var(--heads-up)]' : 'border-[var(--border)]'}`}
                 />
                 <span className="text-lg font-semibold">{unitMetric ? 'kg' : 'lbs'}</span>
               </div>
+              {weightError && (
+                <span id="fc-weight-error" role="alert" className="text-[15px] font-bold text-[var(--heads-up)]">
+                  {weightError}
+                </span>
+              )}
               <span className="text-sm leading-relaxed text-[var(--muted)]">Include a backpack, groceries or a child seat. We add a 10% safety margin.</span>
               <span aria-live="polite" className={need ? 'text-base font-bold text-[var(--highway)]' : 'text-[15px] text-[var(--muted)]'}>
                 {need ? `You need a bike rated for at least ${need} lbs.` : 'Enter your weight to see the payload you need.'}
@@ -177,11 +209,11 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
             <button
               type="button"
               onClick={finish}
-              disabled={!weightOk}
+              disabled={!weight}
               className="cta-primary inline-flex min-h-14 items-center gap-2.5 rounded-full bg-[var(--cta)] px-7 text-[17px] font-bold text-[var(--cta-ink)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Show my 3 bikes
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              <Icon name="arrow-right" />
             </button>
             <button type="button" onClick={() => setStep(1)} className="min-h-11 text-[15px] font-semibold text-[var(--muted)] hover:text-[var(--foreground)]">
               Back
@@ -189,6 +221,8 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
           </div>
         </section>
       )}
+
+      </div>
 
       <p className="text-sm text-[var(--muted)]">No account and no email needed to see your bikes. Commissions never change the order.</p>
     </div>

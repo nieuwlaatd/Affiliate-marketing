@@ -8,7 +8,16 @@
    only for heads-up. See NIEUWE-SITE-STRUCTUUR.md section 11.
    Legacy token names (bordeaux, gold) are kept so existing pages restyle
    without edits: bordeaux = asphalt surfaces, gold = center-line yellow.
+   Brand guidelines: harkuhh/DESIGN.md, live: /brand. Motion: section 8.
    ============================================ */
+
+/* Merkcurves: overschrijven Tailwind ease-out / ease-in-out app-breed */
+@theme {
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease;
+}
 
 @theme inline {
   --color-asphalt: #1D2125;
@@ -165,65 +174,253 @@ body {
   background-repeat: no-repeat;
 }
 
-/* Ticker: scenery drifting by */
+/* ============================================
+   MOTION SYSTEM (DESIGN.md, sectie 8)
+   Bron: charles-ux-animation, binnen de merkregel
+   "knoppen tillen 2px op, bij reduced motion staat
+   alles stil". Elke duur en curve komt uit deze
+   tokens; nooit losse getallen in componenten.
+   ============================================ */
+:root {
+  --dur-press: 150ms;        /* press, hover, kleur */
+  --dur-hover: 150ms;
+  --dur-pop-in: 160ms;       /* dropdown, popover */
+  --dur-pop-out: 120ms;
+  --dur-toast-in: 240ms;     /* toast, zwevende balk */
+  --dur-toast-out: 170ms;
+  --dur-modal-in: 220ms;
+  --dur-modal-out: 160ms;
+  --dur-drawer-in: 280ms;
+  --dur-drawer-out: 200ms;
+  --dur-resize-in: 250ms;    /* expander, in-place verplaatsen */
+  --dur-resize-out: 190ms;
+  --dur-swap: 250ms;         /* icon swap */
+  --dur-arrive: 350ms;       /* iets verschijnt na een actie */
+  --dur-step: 340ms;         /* Fit Check-vraag schuift in */
+  --dur-ride: 400ms;         /* fietsje rijdt naar de volgende halte */
+  --dur-roll: 340ms;         /* number roll */
+  --dur-shake: 360ms;        /* fout bij submit */
+  --dur-ticker: 38s;         /* landschap dat voorbij trekt */
+
+  --stagger-items: 50ms;     /* kopieen van 1 element, max 6 */
+  --stagger-few: 70ms;       /* 3 of 4 items (de 3 resultaten) */
+  --stagger-sections: 90ms;  /* kop, tekst, acties */
+
+  --press-scale: 0.97;
+  --lift: -2px;              /* merkregel: knoppen tillen 2px op */
+  --lift-shadow: 0 4px 12px rgb(29 33 37 / 0.25);
+  --ease-roll: cubic-bezier(0.33, 1, 0.68, 1);
+}
+.dark { --lift-shadow: 0 4px 12px rgb(0 0 0 / 0.45); }
+
+/* Standaard: alleen interactieve elementen krijgen een kleurovergang.
+   In @layer base, zodat elke Tailwind-utility of blokklasse wint. */
+@layer base {
+  :where(a, button, summary, select, input, textarea, [role="button"], [role="switch"]) {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, outline-color;
+    transition-duration: var(--dur-hover);
+    transition-timing-function: ease;
+  }
+}
+
+/* Themawissel: elke kleur landt in hetzelfde frame (ThemeToggle zet deze klasse kort). */
+.theme-changing,
+.theme-changing *,
+.theme-changing *::before,
+.theme-changing *::after {
+  transition: none !important;
+}
+
+/* Ticker: landschap dat voorbij trekt. Lineair (de beweging is de tijd zelf),
+   pauzeert buiten beeld (components/Ticker.tsx) en onder de cursor, zodat je hem kunt lezen. */
 @keyframes bbfm-ride { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.ticker-track { display: flex; gap: 44px; width: max-content; animation: bbfm-ride 38s linear infinite; }
+.ticker-track { display: flex; gap: 44px; width: max-content; animation: bbfm-ride var(--dur-ticker) linear infinite; }
+.ticker[data-paused] .ticker-track,
+.ticker:hover .ticker-track { animation-play-state: paused; }
 
-/* Fit Check bike riding along the route */
-.route-bike { transition: left 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
-.route-done { transition: width 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
-
-* {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+/* Fit Check-route: de weg wordt onthuld met clip-path (de streepjes rekken nooit uit),
+   het fietsje rijdt met translate. Zet style="--pct: 0..100" op de route (een @container). */
+.route-done {
+  clip-path: inset(0 calc(100% - var(--pct, 0) * 1%) 0 0 round 6px);
+  transition: clip-path var(--dur-ride) var(--ease-in-out);
 }
-
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--background); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-
-/* ── Funnel motion ───────────────────────────── */
-@keyframes hk-slide-in-right {
-  from { opacity: 0; transform: translate3d(40px, 0, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@keyframes hk-rise {
-  from { opacity: 0; transform: translate3d(0, 16px, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-.hk-slide-in {
-  animation: hk-slide-in-right 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.hk-rise {
-  animation: hk-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-/* ── Quiz option hover ──────────────────────── */
-.quiz-option {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-.quiz-option:hover {
-  filter: brightness(1.15);
-  transform: translateY(-1px);
+.route-bike {
+  /* cqw: procent van de weg (de @container), niet van het fietsje zelf */
+  translate: calc(var(--pct, 0) * 1cqw) 0;
+  transition: translate var(--dur-ride) var(--ease-in-out);
 }
 
-/* ── CTA lift on hover ──────────────────────── */
-.cta-primary {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  border: 2px solid var(--asphalt);
-}
-.cta-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(29 33 37 / 0.25);
-}
-.dark .cta-primary:hover {
-  box-shadow: 0 4px 12px oklch(0 0 0 / 0.4);
+@layer components {
+  /* ── Press: knoppen, chips, icon buttons (smaller dan 200px) ── */
+  .press {
+    transition-property: scale, color, background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-out);
+  }
+  .press:active:not(:disabled):not([aria-disabled="true"]):not([data-dense]) {
+    scale: var(--press-scale);
+  }
+
+  /* ── Primaire CTA: geel verkeersbord met asfaltrand. Tilt 2px (alleen echte pointer), drukt in. ── */
+  .cta-primary {
+    position: relative;
+    border: 2px solid var(--asphalt);
+    transition-property: translate, scale, box-shadow, background-color, color, opacity;
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-out);
+  }
+  /* Hit-area loopt 4px door onder de knop, zodat de lift niet onder de cursor vandaan schuift. */
+  .cta-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -4px 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cta-primary:hover:not(:disabled) {
+      translate: 0 var(--lift);
+      box-shadow: var(--lift-shadow);
+    }
+  }
+  .cta-primary:active:not(:disabled) {
+    translate: 0 0;
+    scale: var(--press-scale);
+  }
+
+  /* ── Keuzekaart (Fit Check-optie): breed vlak, dus tillen + vlak op press, geen schaal ── */
+  .option {
+    position: relative;
+    transition-property: translate, background-color, color, box-shadow;
+    transition-duration: var(--dur-press);
+    transition-timing-function: var(--ease-out);
+  }
+  .option::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -4px 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .option:hover:not([aria-pressed="true"]) {
+      translate: 0 var(--lift);
+      box-shadow: var(--lift-shadow);
+    }
+  }
+  .option:active { translate: 0 0; box-shadow: none; }
+  .option:active:not([aria-pressed="true"]) { background-color: var(--surface); }
+
+  /* ── Grotere tap-area voor kleine knoppen (44px), zonder de visual te vergroten ── */
+  .tap-target { position: relative; }
+  .tap-target::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    translate: -50% -50%;
+  }
+
+  /* ── Icon swap: beide iconen in 1 cel, cross-fade door 2px blur, schaal 0.3 → 1 ── */
+  .icon-swap { display: inline-grid; place-items: center; }
+  .icon-swap > * {
+    grid-area: 1 / 1;
+    transition-property: opacity, scale, filter;
+    transition-duration: var(--dur-swap);
+    transition-timing-function: var(--ease-out);
+  }
+  .icon-swap:not([data-on]) > .swap-on,
+  .icon-swap[data-on] > .swap-off {
+    opacity: 0;
+    scale: 0.3;
+    filter: blur(2px);
+  }
+
+  /* ── Expander: grid-rows 0fr → 1fr, de enige toegestane layout-animatie ── */
+  .expander {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition-property: grid-template-rows, opacity;
+    transition-duration: var(--dur-resize-out);
+    transition-timing-function: var(--ease-in-out);
+  }
+  .expander[data-open] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition-duration: var(--dur-resize-in);
+  }
+  .expander > * { min-height: 0; overflow: hidden; }
+  .chevron { transition: rotate var(--dur-resize-in) var(--ease-in-out); }
+  [aria-expanded="true"] > .chevron,
+  [aria-expanded="true"] .chevron { rotate: 180deg; }
 }
 
+/* ── Entrees (keyframes: alleen voor one-shots die niets onderbreekt) ── */
+@keyframes bb-arrive { from { opacity: 0; translate: 0 8px; filter: blur(2px); } }
+@keyframes bb-step-fwd { from { opacity: 0; translate: 24px 0; filter: blur(2px); } }
+@keyframes bb-step-back { from { opacity: 0; translate: -24px 0; filter: blur(2px); } }
+@keyframes bb-toast-in { from { opacity: 0; translate: 0 16px; } }
+@keyframes bb-fade-in { from { opacity: 0; } }
+@keyframes bb-fade-out { to { opacity: 0; } }
+@keyframes bb-roll-in-up { from { opacity: 0; translate: 0 0.6em; filter: blur(0.1em); } }
+@keyframes bb-roll-in-down { from { opacity: 0; translate: 0 -0.6em; filter: blur(0.1em); } }
+@keyframes bb-roll-out-up { 70% { opacity: 0; } to { opacity: 0; translate: 0 -0.6em; filter: blur(0.1em); } }
+@keyframes bb-roll-out-down { 70% { opacity: 0; } to { opacity: 0; translate: 0 0.6em; filter: blur(0.1em); } }
+@keyframes bb-shake {
+  0%, 100% { translate: 0 0; }
+  16% { translate: -10px 0; }
+  33% { translate: 10px 0; }
+  50% { translate: -6px 0; }
+  66% { translate: 6px 0; }
+  83% { translate: -3px 0; }
+}
+
+/* Een sectie die verschijnt na een actie. style="--order: 0|1|2" voor kop, tekst, acties. */
+.arrive {
+  animation: bb-arrive var(--dur-arrive) var(--ease-out) both;
+  animation-delay: calc(var(--order, 0) * var(--stagger-sections));
+}
+/* Kopieen van 1 element: 50ms uit elkaar (3 of 4 items: style="--stagger-gap: var(--stagger-few)"), alleen de eerste 6. */
+.stagger > * { animation: bb-arrive var(--dur-arrive) var(--ease-out) both; }
+.stagger > :nth-child(2) { animation-delay: calc(1 * var(--stagger-gap, var(--stagger-items))); }
+.stagger > :nth-child(3) { animation-delay: calc(2 * var(--stagger-gap, var(--stagger-items))); }
+.stagger > :nth-child(4) { animation-delay: calc(3 * var(--stagger-gap, var(--stagger-items))); }
+.stagger > :nth-child(5) { animation-delay: calc(4 * var(--stagger-gap, var(--stagger-items))); }
+.stagger > :nth-child(n + 6) { animation-delay: calc(5 * var(--stagger-gap, var(--stagger-items))); }
+/* Fit Check-vraag: vooruit schuift in van rechts (rijden), terug van links */
+.step-in { animation: bb-step-fwd var(--dur-step) var(--ease-out) both; }
+.step-in-back { animation: bb-step-back var(--dur-step) var(--ease-out) both; }
+/* Toast of zwevende balk: stijgt 16px vanaf de schermrand */
+.toast-in { animation: bb-toast-in var(--dur-toast-in) var(--ease-out) both; }
+/* Fout bij submit: veld schudt, krijgt focus, melding ernaast */
+.shake { animation: bb-shake var(--dur-shake) var(--ease-out); }
+
+/* Number roll (components/RollingNumber.tsx) */
+.rolling-number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rolling-number .cell { position: relative; display: inline-block; }
+.rolling-number .glyph { display: inline-block; }
+.rolling-number .glyph-out { position: absolute; left: 0; top: 0; pointer-events: none; }
+.rolling-number .in-up { animation: bb-roll-in-up var(--dur-roll) var(--ease-roll) both; }
+.rolling-number .in-down { animation: bb-roll-in-down var(--dur-roll) var(--ease-roll) both; }
+.rolling-number .out-up { animation: bb-roll-out-up var(--dur-roll) var(--ease-roll) both; }
+.rolling-number .out-down { animation: bb-roll-out-down var(--dur-roll) var(--ease-roll) both; }
+
+/* ── Reduced motion (merkregel: alles staat stil). Niets beweegt, schaalt of draait;
+      de ticker stopt. Een staat die wisselt mag nog kort cross-faden. ── */
 @media (prefers-reduced-motion: reduce) {
-  .hk-slide-in, .hk-rise, .ticker-track { animation: none; }
-  .route-bike, .route-done { transition: none; }
-  .cta-primary:hover, .quiz-option:hover { transform: none; box-shadow: none; filter: none; }
-  * { transition: none !important; }
+  html { scroll-behavior: auto; }
+  .ticker-track { animation: none; }
+  .route-done, .route-bike { transition: none; }
+  .arrive, .stagger > *, .step-in, .step-in-back, .toast-in { animation-name: bb-fade-in; }
+  .rolling-number .in-up, .rolling-number .in-down { animation: bb-fade-in 150ms ease both; }
+  .rolling-number .out-up, .rolling-number .out-down { animation: bb-fade-out 150ms ease both; }
+  .shake { animation: none; }
+  .press:active:not(:disabled), .cta-primary:active:not(:disabled) { scale: none; }
+  .cta-primary:hover:not(:disabled), .option:hover { translate: none; box-shadow: none; }
+  .icon-swap > * { scale: none !important; filter: none !important; }
+  .expander { transition-property: opacity; }
+  .chevron { transition: none; }
+  .harkuhh-slider::-webkit-slider-thumb, .harkuhh-slider::-moz-range-thumb { transition: none; }
+  .harkuhh-checkbox::before { scale: 1; filter: none; }
 }
 
 /* Custom slider (range) */
@@ -247,11 +444,7 @@ body {
   border-radius: 50%;
   cursor: pointer;
   box-shadow: 0 2px 6px rgb(29 33 37 / 0.25);
-  transition: transform 0.1s ease-in-out, background-color 0.2s ease;
-}
-.harkuhh-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
-  background: var(--accent-hover);
+  transition: scale var(--dur-press) var(--ease-out), background-color var(--dur-hover) ease;
 }
 .harkuhh-slider::-moz-range-thumb {
   width: 18px;
@@ -261,14 +454,16 @@ body {
   border-radius: 50%;
   cursor: pointer;
   box-shadow: 0 2px 6px rgb(29 33 37 / 0.25);
-  transition: transform 0.1s ease-in-out, background-color 0.2s ease;
+  transition: scale var(--dur-press) var(--ease-out), background-color var(--dur-hover) ease;
 }
-.harkuhh-slider::-moz-range-thumb:hover {
-  transform: scale(1.1);
-  background: var(--accent-hover);
+@media (hover: hover) and (pointer: fine) {
+  .harkuhh-slider::-webkit-slider-thumb:hover { scale: 1.1; background: var(--accent-hover); }
+  .harkuhh-slider::-moz-range-thumb:hover { scale: 1.1; background: var(--accent-hover); }
 }
+.harkuhh-slider:active::-webkit-slider-thumb { scale: 1.2; }
+.harkuhh-slider:active::-moz-range-thumb { scale: 1.2; }
 
-/* Custom Checkbox */
+/* Custom Checkbox: het vinkje swapt in (schaal 0.3 → 1 door 2px blur), nooit vanaf 0 */
 .harkuhh-checkbox {
   -webkit-appearance: none;
   appearance: none;
@@ -282,25 +477,33 @@ body {
   display: grid;
   place-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition-property: background-color, border-color, scale;
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
 }
 .harkuhh-checkbox::before {
   content: "";
   width: 10px;
   height: 10px;
   clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-  transform: scale(0);
-  transform-origin: bottom left;
-  transition: 120ms transform ease-in-out;
+  opacity: 0;
+  scale: 0.3;
+  filter: blur(2px);
+  transition-property: opacity, scale, filter;
+  transition-duration: var(--dur-swap);
+  transition-timing-function: var(--ease-out);
   background-color: var(--cta-ink);
 }
 .harkuhh-checkbox:checked {
   background-color: var(--accent);
   border-color: var(--accent);
 }
-.harkuhh-checkbox:checked::before { transform: scale(1); }
-.harkuhh-checkbox:hover { border-color: var(--accent); }
-.harkuhh-checkbox:focus {
+.harkuhh-checkbox:checked::before { opacity: 1; scale: 1; filter: none; background-color: var(--card-bg); }
+.harkuhh-checkbox:active { scale: 0.92; }
+@media (hover: hover) and (pointer: fine) {
+  .harkuhh-checkbox:hover { border-color: var(--accent); }
+}
+.harkuhh-checkbox:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -319,7 +522,7 @@ body {
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 16px;
-  transition: all 0.2s ease;
+  transition: border-color var(--dur-hover) ease, box-shadow var(--dur-hover) ease;
 }
 .harkuhh-select:hover { border-color: var(--accent); }
 .harkuhh-select:focus {
@@ -336,13 +539,14 @@ body {
   padding: 10px 16px;
   font-size: 14px;
   color: var(--foreground);
-  transition: all 0.2s ease;
+  transition: border-color var(--dur-hover) ease, box-shadow var(--dur-hover) ease;
 }
 .harkuhh-input:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
+.harkuhh-input[aria-invalid="true"] { border-color: var(--heads-up); }
 
 /* Leaflet tooltip overrides */
 .store-tooltip {

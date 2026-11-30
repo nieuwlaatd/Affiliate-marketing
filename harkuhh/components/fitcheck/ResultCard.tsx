@@ -6,6 +6,7 @@ import { toSavedBike } from '@/lib/saved';
 import type { Match } from '@/lib/fit';
 import CheckIcon from './CheckIcon';
 import DealerNearYou from '@/components/DealerNearYou';
+import { Icon } from '@/components/Icon';
 
 const ROAD_SCALE = 80; // miles shown on the range road
 
@@ -89,12 +90,12 @@ export default function ResultCard({ match, rank, distance, stateName }: { match
             className="cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--cta)] px-5 text-[15px] font-bold text-[var(--cta-ink)]"
           >
             Check price at {bike.brand}
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+            <Icon name="external" size={18} />
           </AffiliateLink>
           <SaveButton bike={toSavedBike(bike)} source={`fitcheck_rank_${rank}`} />
           <Link
             href={`/bikes/${brandSlug}/${bike.slug}`}
-            className="inline-flex min-h-12 items-center rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 text-[15px] font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]"
+            className="press inline-flex min-h-12 items-center rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 text-[15px] font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]"
           >
             Full profile
           </Link>

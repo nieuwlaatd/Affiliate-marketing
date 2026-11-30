@@ -55,7 +55,7 @@ export default function BrowseCard({ item }: { item: BrowseItem }) {
               addToShortlist({ slug: bike.slug, brand: bike.brand, model: bike.model, image: bike.images?.[0] });
               trackBikeAddedToComparison({ brand: bike.brand, model: bike.model, slug: bike.slug });
             }}
-            className={`inline-flex min-h-10 items-center rounded-full border-2 border-[var(--asphalt)] px-4 text-sm font-semibold disabled:opacity-40 ${inCompare ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : ''}`}
+            className={`press inline-flex min-h-10 items-center rounded-full border-2 border-[var(--asphalt)] px-4 text-sm font-semibold disabled:opacity-40 ${inCompare ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : ''}`}
             title={compareFull ? 'You can compare up to 3 bikes' : undefined}
           >
             {inCompare ? 'In compare' : 'Compare'}

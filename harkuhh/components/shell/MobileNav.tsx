@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRide } from '@/lib/ride-context';
 import { budgetOf, formatHeight, useOf } from '@/lib/ride';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -9,12 +9,21 @@ import Wordmark from './Wordmark';
 import RideSummary from './RideSummary';
 import RailSaved from './RailSaved';
 import { PRIMARY_NAV } from './nav';
+import { Icon } from '@/components/Icon';
 
 /** Phone and tablet: the left rail becomes a top bar, a ride strip and a menu panel. */
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const { ride, ready } = useRide();
   const close = () => setOpen(false);
+
+  // Esc sluit de bovenste laag.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const chips = [
     budgetOf(ride.budget)?.label,
@@ -35,11 +44,12 @@ export default function MobileNav() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="grid h-11 w-11 place-items-center rounded-full bg-[var(--asphalt-raised)]"
+          className="press grid h-11 w-11 place-items-center rounded-full bg-[var(--asphalt-raised)]"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
+          <span className="icon-swap" data-on={open || undefined}>
+            <Icon name="menu" className="swap-off" />
+            <Icon name="close" className="swap-on" />
+          </span>
         </button>
       </div>
 
@@ -60,8 +70,9 @@ export default function MobileNav() {
         </Link>
       )}
 
-      {open && (
-        <div id="mobile-menu" className="flex max-h-[calc(100vh-68px)] flex-col gap-6 overflow-y-auto px-4 pb-6">
+      <div id="mobile-menu" className="expander" data-open={open || undefined} inert={!open}>
+        <div>
+        <div className="flex max-h-[calc(100vh-68px)] flex-col gap-6 overflow-y-auto px-4 pb-6">
           <nav aria-label="Primary" className="flex flex-col gap-1">
             {PRIMARY_NAV.map((item) => (
               <Link
@@ -88,7 +99,8 @@ export default function MobileNav() {
             <ThemeToggle />
           </div>
         </div>
-      )}
+        </div>
+      </div>
     </header>
   );
 }

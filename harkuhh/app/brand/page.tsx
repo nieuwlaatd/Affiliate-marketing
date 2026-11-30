@@ -1,0 +1,339 @@
+import type { Metadata } from 'next';
+import Wordmark, { SignMark } from '@/components/shell/Wordmark';
+import { Icon, ICON_NAMES, RouteBike } from '@/components/Icon';
+import CheckIcon from '@/components/fitcheck/CheckIcon';
+import Ticker from '@/components/Ticker';
+import {
+  PillsDemo,
+  OptionDemo,
+  RouteDemo,
+  SaveDemo,
+  ExpanderDemo,
+  FormDemo,
+  RollDemo,
+  EntranceDemo,
+  CompareBarDemo,
+} from './BrandDemos';
+
+// Interne stijlgids: nooit indexeren, staat niet in sitemap.ts. Bron: harkuhh/DESIGN.md.
+export const metadata: Metadata = {
+  title: 'Brand guidelines',
+  description: 'Internal living style guide for BestBikeForMe: Asphalt and Signal.',
+  robots: { index: false, follow: false },
+};
+
+const COLORS: { name: string; hex: string; token: string; role: string; dark?: boolean }[] = [
+  { name: 'Concrete', hex: '#EFEEEA', token: '--concrete', role: 'Page ground' },
+  { name: 'Lane white', hex: '#FFFFFF', token: '--card-bg', role: 'Cards' },
+  { name: 'Steel', hex: '#DDE1E4', token: '--steel', role: 'Surfaces, inputs' },
+  { name: 'Asphalt', hex: '#1D2125', token: '--asphalt', role: 'Text, the rail, roads', dark: true },
+  { name: 'Center line', hex: '#FFC20E', token: '--signal', role: 'Action, route, active' },
+  { name: 'Highway green', hex: '#0B6E4F', token: '--highway', role: 'Checked, only', dark: true },
+  { name: 'Signal orange', hex: '#C2410C', token: '--heads-up', role: 'Heads-up, only', dark: true },
+  { name: 'Gravel', hex: '#5B636B', token: '--gravel', role: 'Muted text', dark: true },
+];
+
+const PAIRS: [string, string, string, string, string][] = [
+  ['14:1', 'Asphalt on concrete', 'All text', '#EFEEEA', '#1D2125'],
+  ['10:1', 'Asphalt on yellow', 'Buttons, plates', '#FFC20E', '#1D2125'],
+  ['10:1', 'Yellow on asphalt', 'Labels on dark', '#1D2125', '#FFC20E'],
+  ['5.3:1', 'Gravel on concrete', 'Muted text', '#EFEEEA', '#5B636B'],
+  ['6.3:1', 'Green on white', 'Checked', '#FFFFFF', '#0B6E4F'],
+  ['5.2:1', 'Orange on white', 'Heads-up', '#FFFFFF', '#C2410C'],
+  ['1.4:1', 'Yellow on concrete', 'Never as text', '#EFEEEA', '#FFC20E'],
+];
+
+const MOTION_TOKENS: [string, string, string][] = [
+  ['--ease-out', 'cubic-bezier(0.32, 0.72, 0, 1)', 'Enter, leave, answer input'],
+  ['--ease-in-out', 'cubic-bezier(0.77, 0, 0.175, 1)', 'Move or resize on screen'],
+  ['--dur-press', '150ms', 'Press, hover, color'],
+  ['--lift', '-2px', 'The brand lift (pointer only)'],
+  ['--dur-toast-in / out', '240 / 170ms', 'Compare bar, toast'],
+  ['--dur-resize-in / out', '250 / 190ms', 'Expander, menu'],
+  ['--dur-swap', '250ms', 'Icon swap'],
+  ['--dur-step', '340ms', 'Fit Check question'],
+  ['--dur-ride', '400ms', 'Bike rides to the next stop'],
+  ['--dur-arrive', '350ms', 'Appears after an action'],
+  ['--dur-roll', '340ms', 'Number roll'],
+  ['--stagger-items / few / sections', '50 / 70 / 90ms', 'Lists / your 3 bikes / heading, copy, actions'],
+  ['--press-scale', '0.97', 'Press, never below 0.95'],
+  ['--dur-ticker', '38s, linear', 'Scenery loop'],
+];
+
+const NAV = [
+  ['logo', 'Logo'],
+  ['color', 'Color'],
+  ['type', 'Type'],
+  ['voice', 'Voice'],
+  ['icons', 'Icons'],
+  ['blocks', 'Blocks'],
+  ['motion', 'Motion'],
+  ['checklist', 'Checklist'],
+];
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">{children}</span>;
+}
+
+function Section({ id, mile, title, intro, children }: { id: string; mile: string; title: string; intro: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="flex scroll-mt-24 flex-col gap-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2 className="font-display text-[clamp(40px,4.5vw,56px)]">{title}</h2>
+        <Eyebrow>{mile}</Eyebrow>
+      </div>
+      <p className="max-w-[720px] text-[17px] leading-relaxed">{intro}</p>
+      {children}
+    </section>
+  );
+}
+
+function Spec({ title, recipe, children }: { title: string; recipe: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-4 rounded-[18px] bg-[var(--card-bg)] p-6">
+      <div className="flex flex-col gap-1">
+        <h3 className="text-[17px] font-bold">{title}</h3>
+        <code className="text-[13px] leading-relaxed text-[var(--muted)]">{recipe}</code>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export default function BrandPage() {
+  return (
+    <div className="mx-auto flex max-w-[1180px] flex-col gap-14 px-4 py-6 sm:px-8 sm:py-8">
+      {/* Hero */}
+      <section className="flex flex-col gap-6 rounded-[20px] bg-[var(--signal)] p-7 text-[var(--asphalt)] sm:p-10">
+        <Eyebrow>Brand guide · Asphalt and Signal · November 2026</Eyebrow>
+        <h1 className="font-display text-[clamp(52px,7vw,96px)]">
+          Brand guidelines, <span className="rounded-[10px] bg-[var(--asphalt)] px-[0.12em] text-[var(--signal)]">live.</span>
+        </h1>
+        <p className="max-w-[640px] text-lg leading-relaxed">
+          Every color, icon, block and motion the site uses, rendered with the real components. The written version is{' '}
+          <code>harkuhh/DESIGN.md</code>. Change both in the same commit.
+        </p>
+        <nav aria-label="Sections" className="flex flex-wrap gap-2.5">
+          {NAV.map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="press inline-flex min-h-11 items-center rounded-full border-2 border-[var(--asphalt)] bg-white px-4 text-[15px] font-semibold text-[#1D2125] hover:bg-[#1D2125] hover:text-[#EFEEEA]"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </section>
+
+      <Section id="logo" mile="Mile 0 · Logo" title="Logo B: Road Sign" intro="A bike on a yellow diamond, the wordmark in caps on two lines. Clear space is the height of the B on every side. Below 96 px wide, use the sign on its own.">
+        <div className="grid gap-4 md:grid-cols-3">
+          <div className="flex min-h-[180px] items-center justify-center rounded-[18px] bg-[var(--concrete)] p-6 text-[#1D2125] ring-2 ring-[var(--border)]">
+            <Wordmark size="lg" />
+          </div>
+          <div className="flex min-h-[180px] items-center justify-center rounded-[18px] bg-[#1D2125] p-6 text-[#EFEEEA]">
+            <Wordmark size="lg" />
+          </div>
+          <div className="flex min-h-[180px] items-center justify-center gap-6 rounded-[18px] bg-[var(--card-bg)] p-6">
+            <SignMark size={64} />
+            <SignMark size={32} />
+            <SignMark size={16} />
+          </div>
+        </div>
+        <p className="text-sm text-[var(--muted)]">Files: <code>brand/logo/</code> (full color, dark, mono for yellow, stacked, mark, favicon, avatar). Never stretch, slant, outline or recolor it.</p>
+      </Section>
+
+      <Section id="color" mile="Mile 1 · Color" title="Color" intro="The road itself. Yellow is a fill, a line or a sign, with asphalt on it. Green means checked, orange means heads-up, gray means unknown. Nothing else.">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {COLORS.map((c) => (
+            <div key={c.name} className="flex flex-col gap-1.5 rounded-[16px] bg-[var(--card-bg)] p-3">
+              <span className="h-20 rounded-[12px] ring-1 ring-[var(--border)]" style={{ backgroundColor: c.hex }} />
+              <strong className="text-[15px]">{c.name}</strong>
+              <span className="text-[13px] text-[var(--muted)]">{c.hex} · <code>{c.token}</code></span>
+              <span className="text-[13px]">{c.role}</span>
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {PAIRS.map(([ratio, name, use, bg, fg]) => (
+            <div key={name} className="flex flex-col gap-1.5 rounded-[16px] bg-[var(--card-bg)] p-3 text-[13px]">
+              <span className="font-display grid h-16 place-items-center rounded-[12px] text-[30px] ring-1 ring-[var(--border)]" style={{ backgroundColor: bg, color: fg }}>
+                {ratio}
+              </span>
+              <strong className="text-[15px]">{name}</strong>
+              <span className={use === 'Never as text' ? 'font-bold text-[var(--heads-up)]' : 'text-[var(--muted)]'}>{use}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="type" mile="Mile 2 · Type" title="Type" intro="Bricolage Grotesque for headlines, prices and numbers, like road signage. DM Sans for everything people read, at least 16 px.">
+        <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+          <div className="flex flex-col gap-4 rounded-[18px] bg-[var(--card-bg)] p-6">
+            <span className="font-display text-[clamp(56px,7vw,96px)]">Fits your ride.</span>
+            <code className="text-[13px] text-[var(--muted)]">font-display · width 75 · 800 · caps · line height 0.9 · tracking -1%</code>
+            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+              {[
+                ['H1', 96],
+                ['H2', 56],
+                ['H3', 32],
+              ].map(([l, s]) => (
+                <span key={l} className="font-display" style={{ fontSize: `${Number(s) / 2}px` }}>
+                  {l} {s}
+                </span>
+              ))}
+              <span className="font-display text-[38px] tabular-nums">$1,899</span>
+            </div>
+          </div>
+          <div className="flex flex-col gap-4 rounded-[18px] bg-[var(--card-bg)] p-6">
+            <p className="text-lg leading-relaxed">
+              Tell us your budget, how you ride and your size. Get 3 bikes that fit, checked for payload, battery safety, warranty and your state&apos;s rules.
+            </p>
+            <code className="text-[13px] text-[var(--muted)]">DM Sans · 400, 600, 700 · body 18 / small 16 · line height 1.5</code>
+            <Eyebrow>Label · 13 px · 700 · caps · tracking 8%</Eyebrow>
+            <p className="text-base">
+              Links in text: <a href="#type" className="link-signal font-semibold">asphalt with a yellow underline</a>.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="voice" mile="Mile 3 · Voice" title="Voice" intro="Honest, plain, a little dry. Like a friend who reads spec sheets.">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col gap-3 rounded-[18px] bg-[var(--card-bg)] p-6">
+            <Eyebrow>Say</Eyebrow>
+            {['We checked the spec sheet.', 'Not verified yet.', 'Cheap is fine. Cheap and wrong for you is not.', 'Commission never changes the order.'].map((t) => (
+              <span key={t} className="flex items-start gap-2.5 text-base"><CheckIcon status="ok" size={18} />{t}</span>
+            ))}
+          </div>
+          <div className="flex flex-col gap-3 rounded-[18px] bg-[var(--asphalt)] p-6 text-[var(--on-asphalt)]">
+            <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--on-asphalt-muted)]">Don&apos;t</span>
+            {['"We tested it."', 'Star ratings and "Review" titles', 'Em dashes', 'Orange for sales or hype', 'Yellow text on a light background'].map((t) => (
+              <span key={t} className="flex items-start gap-2.5 text-base"><Icon name="close" size={18} style={{ color: 'var(--signal)' }} />{t}</span>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section id="icons" mile="Mile 4 · Icons" title="Icons" intro="All icons come from components/Icon.tsx: 24 px grid, currentColor, crisp strokes like road signs. Checks always through CheckIcon.">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-8">
+          {ICON_NAMES.map((name) => (
+            <div key={name} className="flex flex-col items-center gap-2 rounded-[14px] bg-[var(--card-bg)] p-4">
+              <Icon name={name} size={24} />
+              <code className="text-[11px] text-[var(--muted)]">{name}</code>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-[18px] bg-[var(--card-bg)] p-6 text-[15px]">
+          <span className="flex items-center gap-2"><CheckIcon status="ok" /> <strong>Checked</strong> with source and date</span>
+          <span className="flex items-center gap-2"><CheckIcon status="warn" /> <strong>Worth knowing</strong> before you buy</span>
+          <span className="flex items-center gap-2"><CheckIcon status="unknown" /> <strong>Not verified yet</strong>, shown honestly</span>
+          <span className="flex items-center gap-2"><RouteBike /> <code className="text-[13px] text-[var(--muted)]">RouteBike</code></span>
+        </div>
+      </Section>
+
+      <Section id="blocks" mile="Mile 5 · Blocks" title="Blocks" intro="Build pages from these. Each shows its recipe, and every one here is interactive.">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Spec title="Pills: CTA, secondary, choice" recipe="cta-primary · press rounded-full border-2 · choice: aria-pressed, selected = asphalt">
+            <PillsDemo />
+          </Spec>
+          <Spec title="Option card (Fit Check)" recipe="option rounded-[14px] border-2 border-[var(--asphalt)], selected = asphalt">
+            <OptionDemo />
+          </Spec>
+          <div className="lg:col-span-2">
+            <Spec title="Route progress" recipe="<RouteProgress step={0..3} arriveFrom? />: clip-path road, translate bike, 400ms ease-in-out">
+              <RouteDemo />
+            </Spec>
+          </div>
+          <Spec title="Save toggle" recipe="<SaveButton>: press + icon-swap, bookmark fills yellow">
+            <SaveDemo />
+          </Spec>
+          <Spec title="Expander" recipe="aria-expanded + chevron · expander[data-open] + inert">
+            <ExpanderDemo />
+          </Spec>
+          <Spec title="Form field with error" recipe="2px steel border · aria-invalid · role=alert beside it · shake on submit">
+            <FormDemo />
+          </Spec>
+          <Spec title="Rolling number" recipe="<RollingNumber value={n} />">
+            <RollDemo />
+          </Spec>
+          <Spec title="Heads-up box and asphalt panel" recipe="border-2 border-[var(--heads-up)] · rounded-[20px] bg-[var(--asphalt)]">
+            <p className="rounded-[14px] border-2 border-[var(--heads-up)] bg-[var(--card-bg)] p-4 text-[15px] leading-relaxed">
+              <strong>Buying for a teen?</strong> Many fast &quot;e-bikes&quot; sold to teens are legally electric motorcycles.
+            </p>
+            <div className="flex flex-col gap-2 rounded-[20px] bg-[var(--asphalt)] p-6 text-[var(--on-asphalt)]">
+              <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--on-asphalt-muted)]">How we pick</span>
+              <span className="font-display text-[36px]">We check what most reviews skip</span>
+            </div>
+          </Spec>
+          <Spec title="Compare bar" recipe="fixed outer (centering) + toast-in inner, count rolls">
+            <CompareBarDemo />
+          </Spec>
+        </div>
+        <Ticker items={['Payload checked', 'Battery certification', 'Real-world range', 'Legal in your state']} label="Ticker example" />
+      </Section>
+
+      <Section id="motion" mile="Mile 6 · Motion" title="Motion" intro="Buttons lift 2 px. Everything stands still for reduced motion. Within that: should it move, does it answer at once, where should the eye go, how should it move, can people hit it, can they finish.">
+        <div className="overflow-x-auto rounded-[18px] bg-[var(--card-bg)]">
+          <table className="w-full min-w-[34rem] text-[15px]">
+            <thead>
+              <tr className="bg-[var(--asphalt)] text-left text-[var(--on-asphalt)]">
+                <th className="px-4 py-3 font-bold">Token</th>
+                <th className="px-4 py-3 font-bold">Value</th>
+                <th className="px-4 py-3 font-bold">Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MOTION_TOKENS.map(([t, v, u]) => (
+                <tr key={t} className="border-b border-[var(--border)] last:border-0">
+                  <td className="px-4 py-2.5"><code className="text-[13px] font-bold">{t}</code></td>
+                  <td className="px-4 py-2.5 tabular-nums text-[var(--muted)]">{v}</td>
+                  <td className="px-4 py-2.5">{u}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Spec title="Arriving after an action" recipe="arrive + --order (90ms) · stagger + --stagger-gap (70ms for 3)">
+            <EntranceDemo />
+          </Spec>
+          <div className="flex flex-col gap-3 rounded-[18px] bg-[var(--card-bg)] p-6 text-[15px]">
+            <h3 className="text-[17px] font-bold">Never</h3>
+            {[
+              'transition: all, or animating width, height, top, left',
+              'Entrances on first page load',
+              'Animating keyboard actions or things used all day',
+              'Scale from 0, bounce, pulsing badges',
+              'Hover motion on touch screens',
+              'Shake on blur, or on anything but a failed submit',
+              'Motion that ignores reduced motion',
+            ].map((r) => (
+              <span key={r} className="flex items-start gap-2.5"><CheckIcon status="warn" size={18} />{r}</span>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section id="checklist" mile="Finish" title="New-page checklist" intro="Run this before a new page ships.">
+        <ol className="grid gap-3 sm:grid-cols-2">
+          {[
+            'Built from the blocks above. A new variant goes into DESIGN.md and this page first.',
+            'Exactly one yellow CTA per view. Green and orange only for check status.',
+            'Display type for headlines and numbers only. Body DM Sans, 16 px or more.',
+            'Icons only from components/Icon.tsx; checks through CheckIcon.',
+            'Motion only from the motion classes; walk the six questions.',
+            'Every state designed: empty, loading, error, success.',
+            'Tested: keyboard only, phone width, dark mode, reduced motion.',
+            'Voice: plain, no em dashes, no "Review", sources shown, commission disclosed.',
+          ].map((item, i) => (
+            <li key={item} className="flex gap-3 rounded-[16px] bg-[var(--card-bg)] p-4 text-[15px]">
+              <span className="font-display grid h-9 w-9 flex-none place-items-center rounded-full bg-[var(--asphalt)] text-[18px] text-[var(--signal)]">{i + 1}</span>
+              {item}
+            </li>
+          ))}
+        </ol>
+      </Section>
+    </div>
+  );
+}

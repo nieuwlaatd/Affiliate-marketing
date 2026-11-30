@@ -2,6 +2,7 @@
 
 import { useSaved, type SavedBike } from '@/lib/saved';
 import { trackBikeSaved } from '@/lib/analytics';
+import { Icon } from '@/components/Icon';
 
 /** "Save" toggle for a bike. Saved bikes show in the left rail and on /saved. */
 export default function SaveButton({ bike, source, className = '' }: { bike: SavedBike; source: string; className?: string }) {
@@ -16,13 +17,14 @@ export default function SaveButton({ bike, source, className = '' }: { bike: Sav
         const nowSaved = toggle({ ...bike, savedAt: new Date().toISOString() });
         trackBikeSaved({ slug: bike.slug, brand: bike.brand, saved: nowSaved, source });
       }}
-      className={`inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] px-5 text-[15px] font-semibold ${
+      className={`press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] px-5 text-[15px] font-semibold ${
         saved ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] text-[var(--foreground)] hover:bg-[var(--surface)]'
       } ${className}`}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill={saved ? 'var(--signal)' : 'none'} stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
-      </svg>
+      <span className="icon-swap" data-on={saved || undefined}>
+        <Icon name="bookmark" size={18} className="swap-off" />
+        <Icon name="bookmark" size={18} className="swap-on" fill="var(--signal)" />
+      </span>
       {saved ? 'Saved' : 'Save'}
     </button>
   );

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRide } from '@/lib/ride-context';
 import { answeredCount, budgetOf, formatHeight, isComplete, useOf } from '@/lib/ride';
 import { RIDE_EDIT } from './nav';
+import RollingNumber from '@/components/RollingNumber';
 
 /** "Your ride" in the left rail: the Fit Check answers, which act as filters. */
 export default function RideSummary({ onNavigate }: { onNavigate?: () => void }) {
@@ -20,7 +21,7 @@ export default function RideSummary({ onNavigate }: { onNavigate?: () => void })
     <section aria-label="Your ride" className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between px-1">
         <h2 className="font-display text-[22px] text-[var(--signal)]">Your ride</h2>
-        <span className="text-xs text-[var(--on-asphalt-muted)]">{ready ? `${answeredCount(ride)} of 4 set` : ''}</span>
+        <span className="text-xs text-[var(--on-asphalt-muted)]">{ready ? <><RollingNumber value={answeredCount(ride)} /> of 4 set</> : ''}</span>
       </div>
       {rows.map((r) => (
         <Link

@@ -1,0 +1,238 @@
+'use client';
+
+/* Interactieve demo's voor /brand. Zelfde klassen en componenten als de site. */
+import { useRef, useState } from 'react';
+import { Icon } from '@/components/Icon';
+import RouteProgress from '@/components/fitcheck/RouteProgress';
+import RollingNumber from '@/components/RollingNumber';
+
+const secondary =
+  'press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 text-[15px] font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]';
+
+export function PillsDemo() {
+  const budgets = ['Under $1,000', '$1,000 to $1,500', '$1,500 to $2,500'];
+  const [picked, setPicked] = useState(budgets[1]);
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap gap-2.5">
+        <button type="button" className="cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--cta)] px-6 font-bold text-[var(--cta-ink)]">
+          Show my 3 bikes <Icon name="arrow-right" />
+        </button>
+        <button type="button" className={secondary}>Full profile</button>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {budgets.map((b) => (
+          <button
+            key={b}
+            type="button"
+            aria-pressed={picked === b}
+            onClick={() => setPicked(b)}
+            className={`press min-h-10 rounded-full border-2 border-[var(--asphalt)] px-3.5 text-sm font-semibold ${
+              picked === b ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)]'
+            }`}
+          >
+            {b}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function OptionDemo() {
+  const opts = [
+    { id: 'commute', label: 'Getting to work', hint: 'Daily, rain or shine' },
+    { id: 'weekend', label: 'Weekend rides', hint: 'For the joy of it' },
+  ];
+  const [on, setOn] = useState<string | null>(null);
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {opts.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          aria-pressed={on === o.id}
+          onClick={() => setOn(on === o.id ? null : o.id)}
+          className={`option flex min-h-16 flex-col items-start gap-1 rounded-[14px] border-2 border-[var(--asphalt)] px-5 py-4 text-left ${
+            on === o.id ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] text-[var(--foreground)]'
+          }`}
+        >
+          <span className="text-lg font-bold">{o.label}</span>
+          <span className="text-sm opacity-80">{o.hint}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function RouteDemo() {
+  const [step, setStep] = useState(1);
+  return (
+    <div className="flex flex-col gap-3">
+      <RouteProgress step={step} />
+      <div className="flex flex-wrap gap-2">
+        {[0, 1, 2, 3].map((s) => (
+          <button key={s} type="button" aria-pressed={step === s} onClick={() => setStep(s)} className={`press min-h-10 rounded-full border-2 border-[var(--asphalt)] px-3.5 text-sm font-semibold ${step === s ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)]'}`}>
+            {s === 3 ? 'Finish' : `Stop ${s + 1}`}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Zelfde opmaak als SaveButton, maar met lokale state, zodat de demo je echte lijst niet aanraakt. */
+export function SaveDemo() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-pressed={saved}
+      onClick={() => setSaved((s) => !s)}
+      className={`press inline-flex min-h-12 items-center gap-2 self-start rounded-full border-2 border-[var(--asphalt)] px-5 text-[15px] font-semibold ${
+        saved ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] text-[var(--foreground)] hover:bg-[var(--surface)]'
+      }`}
+    >
+      <span className="icon-swap" data-on={saved || undefined}>
+        <Icon name="bookmark" size={18} className="swap-off" />
+        <Icon name="bookmark" size={18} className="swap-on" fill="var(--signal)" />
+      </span>
+      {saved ? 'Saved' : 'Save'}
+    </button>
+  );
+}
+
+export function ExpanderDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="rounded-[14px] bg-[var(--surface)] px-4">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex min-h-12 w-full items-center justify-between text-left font-semibold">
+        Filters
+        <Icon name="chevron-down" size={18} className="chevron" />
+      </button>
+      <div className="expander" data-open={open || undefined} inert={!open}>
+        <div>
+          <div className="flex flex-col gap-2 pb-4 text-[15px]">
+            {['Step-through', 'Throttle', 'Removable battery'].map((m) => (
+              <label key={m} className="flex min-h-11 items-center gap-2.5">
+                <input type="checkbox" className="harkuhh-checkbox" defaultChecked={m === 'Throttle'} />
+                {m}
+              </label>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function FormDemo() {
+  const [value, setValue] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [shaking, setShaking] = useState(false);
+  const ref = useRef<HTMLInputElement>(null);
+  const submit = () => {
+    const n = Number(value);
+    if (!value || !Number.isFinite(n) || n < 60 || n > 600) {
+      setError('Enter a weight between 60 and 600 lbs, for example 210.');
+      setShaking(true);
+      ref.current?.focus();
+      return;
+    }
+    setError(null);
+  };
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor="brand-weight" className="text-[17px] font-bold">Your weight, plus what you carry</label>
+      <div className="flex flex-wrap items-center gap-2.5">
+        <div className={shaking ? 'shake' : ''} onAnimationEnd={() => setShaking(false)}>
+          <input
+            ref={ref}
+            id="brand-weight"
+            inputMode="numeric"
+            value={value}
+            placeholder="Try 30, then 210"
+            onChange={(e) => {
+              setValue(e.target.value);
+              if (error) setError(null);
+            }}
+            onKeyDown={(e) => e.key === 'Enter' && submit()}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'brand-weight-error' : undefined}
+            className={`min-h-[52px] w-44 rounded-[10px] border-2 bg-[var(--background)] px-3.5 text-lg ${error ? 'border-[var(--heads-up)]' : 'border-[var(--border)]'}`}
+          />
+        </div>
+        <button type="button" onClick={submit} className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--cta)] px-5 font-bold text-[var(--cta-ink)]">
+          Continue
+        </button>
+      </div>
+      {error && (
+        <span id="brand-weight-error" role="alert" className="text-[15px] font-bold text-[var(--heads-up)]">
+          {error}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function RollDemo() {
+  const [n, setN] = useState(98);
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <p className="font-display text-[48px]" aria-live="polite">
+        <RollingNumber value={n} /> <span className="text-[22px]">bikes</span>
+      </p>
+      <div className="flex gap-2">
+        {[-1, 1, 27].map((d) => (
+          <button key={d} type="button" onClick={() => setN((x) => Math.max(0, x + d))} className="press min-h-10 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-3.5 text-sm font-bold tabular-nums">
+            {d > 0 ? `+${d}` : d}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function EntranceDemo() {
+  const [run, setRun] = useState(0);
+  return (
+    <div className="flex flex-col gap-3">
+      <button type="button" onClick={() => setRun((r) => r + 1)} className={`${secondary} self-start`}>
+        <Icon name="reset" size={18} /> Replay
+      </button>
+      <div key={run} className="flex flex-col gap-2">
+        <span className="arrive font-display text-[36px]">3 bikes that fit your ride</span>
+        <div className="stagger flex flex-col gap-2" style={{ '--stagger-gap': 'var(--stagger-few)' } as React.CSSProperties}>
+          {['#1 Best fit for you', '#2 Good fit', '#3 Check before you buy'].map((x, i) => (
+            <span key={x} className={`rounded-[12px] border-2 border-[var(--asphalt)] px-4 py-3 font-semibold ${i === 0 ? 'bg-[var(--signal)] text-[#1D2125]' : 'bg-[var(--card-bg)]'}`}>
+              {x}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CompareBarDemo() {
+  const [show, setShow] = useState(false);
+  const [count, setCount] = useState(1);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex gap-2">
+        <button type="button" onClick={() => setShow((s) => !s)} className={secondary}>{show ? 'Hide bar' : 'Show bar'}</button>
+        <button type="button" onClick={() => setCount((c) => Math.min(3, c + 1))} className={secondary}>Add bike</button>
+      </div>
+      <div className="relative h-24">
+        {show && (
+          <div className="toast-in absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-4 shadow-2xl">
+            <span className="text-sm font-bold">
+              <RollingNumber value={count} /> {count === 1 ? 'bike' : 'bikes'}
+            </span>
+            <span className="cta-primary rounded-full bg-[var(--cta)] px-5 py-2.5 text-sm font-bold text-[var(--cta-ink)]">Compare</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
