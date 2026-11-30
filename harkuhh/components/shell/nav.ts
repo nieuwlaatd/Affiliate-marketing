@@ -1,7 +1,7 @@
 export const PRIMARY_NAV = [
   { href: '/fit-check', label: 'Find my e-bike', primary: true },
-  { href: '/e-bikes/overzicht', label: 'Browse bikes' },
-  { href: '/e-bikes/vergelijk', label: 'Compare' },
+  { href: '/bikes', label: 'Browse bikes' },
+  { href: '/compare', label: 'Compare' },
   { href: '/blog', label: 'Guides' },
   { href: '/how-we-check', label: 'How we check' },
 ];

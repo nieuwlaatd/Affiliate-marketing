@@ -48,8 +48,8 @@ export default function Footer() {
             <h3 className="text-sm font-semibold text-[var(--foreground)]">Tools</h3>
             <nav className="mt-3 flex flex-col gap-2">
               <Link href="/fit-check" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Fit Check</Link>
-              <Link href="/e-bikes/overzicht" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">All E-Bikes</Link>
-              <Link href="/e-bikes/vergelijk" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Compare E-Bikes</Link>
+              <Link href="/bikes" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">All E-Bikes</Link>
+              <Link href="/compare" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Compare E-Bikes</Link>
               <Link href="/stores" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Find a Dealer</Link>
             </nav>
           </div>

@@ -60,7 +60,7 @@ function shell(inner: string, unsubscribeUrl: string): string {
 }
 
 function bikeRow(b: PriceRow, line: string): string {
-  const link = `${SITE_URL}/e-bikes/${b.brandSlug}/${encodeURIComponent(b.slug)}`;
+  const link = `${SITE_URL}/bikes/${b.brandSlug}/${encodeURIComponent(b.slug)}`;
   return `<tr><td style="padding:12px 0;border-bottom:1px solid #DDE1E4;">
     <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5B636B;">${escapeHtml(b.brand)}</div>
     <a href="${link}" style="font-size:18px;font-weight:700;color:#1D2125;text-decoration:none;">${escapeHtml(b.model)}</a>

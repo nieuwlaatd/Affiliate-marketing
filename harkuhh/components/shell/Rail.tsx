@@ -61,6 +61,9 @@ export default function Rail() {
         })}
       </nav>
 
+      {/* Page-specific filters (Browse) are portalled in here, so menu and filters stay on the left. */}
+      <div id="rail-slot" className="empty:hidden" />
+
       <RideSummary />
 
       <div className="mt-auto flex flex-col gap-4">

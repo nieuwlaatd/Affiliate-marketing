@@ -362,3 +362,14 @@ Footer: About · Affiliate disclosure · Privacy · Terms · Disclaimer · Find 
 2. `/e-bikes` uit de sitemap halen (het is een redirect).
 3. `/stores` op noindex zetten.
 4. De tekst op `/affiliate-disclosure` en de privacypagina bijwerken (prijsalerts).
+
+### 13.5 Gedaan (2026-11-30)
+
+- **URL's in gewoon Engels:** `/bikes` (was `/e-bikes/overzicht`), `/compare` (was `/e-bikes/vergelijk`) en `/bikes/[brand]/[model]` (was `/e-bikes/[brand]/[model]`). Alle oude paden, inclusief `/fietsen`, geven een 308 naar de nieuwe. Interne links, de sitemap en de links in blogteksten zijn bijgewerkt.
+- **"Harkuhh" is weg uit alles wat gebruikers zien.** De e-mailafzender komt nu uit `BREVO_SENDER_EMAIL` (standaard `hello@bestbikeforme.com`, dat adres moet in Brevo geverifieerd zijn). De oude templates met een nep-afmeldlink zijn verwijderd. De mapnaam `harkuhh/` en een paar interne CSS-klassen blijven: die ziet niemand.
+- **Browse op `/bikes`:**
+  - "Your ride" is de basisfilter, met een schakelaar "Match my ride".
+  - De filters (sorteren, max prijs, frame, klasse, throttle, motor, range, gewicht, merk) staan in de linkerbalk. Ze worden via een portal in `#rail-slot` gezet en lopen via de URL. Op mobiel staan ze in een uitklappaneel.
+  - Elke kaart toont de checks, "Save" en "Compare". De oude KeuzehulpBar en de 660 regels van de overzichtspagina zijn verwijderd.
+- **Fietsprofielen:** bovenaan staat "How it fits your ride", met dezelfde checks als de Fit Check. Dit vervangt het oude FilterMatchBlock.
+- **Kleine fixes uit 13.4:** alle vier gedaan. De privacyverklaring noemt nu PostHog en Vercel Analytics; er stond eerst dat er geen analytics waren.

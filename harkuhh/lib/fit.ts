@@ -116,7 +116,7 @@ export function computeChecks(bike: EBike, ride: RideProfile, state?: StateRule)
   return [payloadCheck(bike, ride), heightCheck(bike, ride), batteryCheck(bike), warrantyCheck(bike), legalCheck(bike, ride, state), weightCheck(bike, ride)];
 }
 
-function useScore(bike: EBike, ride: RideProfile): number {
+function purposeScore(bike: EBike, ride: RideProfile): number {
   const s = bike.suitableFor ?? [];
   const has = (u: string) => s.includes(u as never);
   switch (ride.use) {
@@ -139,6 +139,15 @@ function rangeScore(bike: EBike, ride: RideProfile): number {
 }
 
 const CHECK_WEIGHT: Record<CheckStatus, number> = { ok: 0.6, warn: -1.2, unknown: 0 };
+
+/** Fit score for one bike: catalog score + fit to the use + range + checks. Shared by the Fit Check and Browse. */
+export function scoreBike(bike: EBike, ride: RideProfile, state?: StateRule): { score: number; checks: Check[] } {
+  const checks = computeChecks(bike, ride, state);
+  const checkScore = checks.reduce((sum, c) => sum + CHECK_WEIGHT[c.status], 0);
+  const throttlePenalty = ride.throttle === 'no' && bike.hasThrottle ? -0.5 : 0;
+  const score = (bike.scoreOverall || 5) + purposeScore(bike, ride) + rangeScore(bike, ride) + checkScore + throttlePenalty;
+  return { score, checks };
+}
 
 function whyLine(bike: EBike, ride: RideProfile, checks: Check[], state?: StateRule): string {
   const parts: string[] = [];
@@ -178,10 +187,7 @@ export function matchBikes(bikes: EBike[], ride: RideProfile, states: StateRule[
   });
 
   const scored: Match[] = passed.map((bike) => {
-    const checks = computeChecks(bike, ride, state);
-    const checkScore = checks.reduce((sum, c) => sum + CHECK_WEIGHT[c.status], 0);
-    const throttlePenalty = ride.throttle === 'no' && bike.hasThrottle ? -0.5 : 0;
-    const score = (bike.scoreOverall || 5) + useScore(bike, ride) + rangeScore(bike, ride) + checkScore + throttlePenalty;
+    const { score, checks } = scoreBike(bike, ride, state);
     return { bike, score, checks, why: whyLine(bike, ride, checks, state) };
   });
   scored.sort((a, b) => b.score - a.score);

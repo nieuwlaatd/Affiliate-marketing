@@ -129,7 +129,7 @@ export default function AboutPage() {
             <Link href="/fit-check" className="cta-primary inline-flex px-6 py-2.5 font-bold rounded-lg" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
               Take the quiz →
             </Link>
-            <Link href="/e-bikes/overzicht" className="inline-flex px-6 py-2.5 font-bold rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)]">
+            <Link href="/bikes" className="inline-flex px-6 py-2.5 font-bold rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)]">
               Browse all e-bikes
             </Link>
           </div>

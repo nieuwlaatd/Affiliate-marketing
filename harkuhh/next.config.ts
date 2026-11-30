@@ -38,38 +38,19 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
+    // URLs in plain English (2026-11-30). Old Dutch slugs (overzicht, vergelijk,
+    // fietsen) and the old /e-bikes/* paths redirect permanently.
     return [
-      {
-        source: '/fietsen',
-        destination: '/e-bikes',
-        permanent: true,
-      },
-      {
-        source: '/fietsen/:path*',
-        destination: '/e-bikes/:path*',
-        permanent: true,
-      },
-      {
-        source: '/how-we-test',
-        destination: '/how-we-check',
-        permanent: true,
-      },
-      {
-        source: '/how-we-score',
-        destination: '/how-we-check',
-        permanent: true,
-      },
-      {
-        // BestBikeForMe 2.0: the 6-question quiz became the 3-question Fit Check
-        source: '/e-bikes/quiz',
-        destination: '/fit-check',
-        permanent: true,
-      },
-      {
-        source: '/compare',
-        destination: '/e-bikes/vergelijk',
-        permanent: true,
-      },
+      { source: '/fietsen', destination: '/bikes', permanent: true },
+      { source: '/fietsen/:path*', destination: '/bikes/:path*', permanent: true },
+      { source: '/e-bikes', destination: '/bikes', permanent: true },
+      { source: '/e-bikes/overzicht', destination: '/bikes', permanent: true },
+      { source: '/e-bikes/vergelijk', destination: '/compare', permanent: true },
+      // BestBikeForMe 2.0: the 6-question quiz became the 3-question Fit Check
+      { source: '/e-bikes/quiz', destination: '/fit-check', permanent: true },
+      { source: '/e-bikes/:brand/:model', destination: '/bikes/:brand/:model', permanent: true },
+      { source: '/how-we-test', destination: '/how-we-check', permanent: true },
+      { source: '/how-we-score', destination: '/how-we-check', permanent: true },
     ];
   },
   async headers() {

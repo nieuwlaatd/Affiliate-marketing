@@ -33,7 +33,7 @@ const SectionHeader = ({ title }: { title: string }) => (
   </>
 );
 
-export default function VergelijkClient({ initialBikes }: { initialBikes: EBike[] }) {
+export default function CompareClient({ initialBikes }: { initialBikes: EBike[] }) {
   const { shortlist, isReady } = useShortlist();
   const searchParams = useSearchParams();
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
@@ -282,7 +282,7 @@ export default function VergelijkClient({ initialBikes }: { initialBikes: EBike[
                   <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" className="cta-primary px-4 py-2 text-sm font-bold rounded-lg text-center" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
                     Check price
                   </AffiliateLink>
-                  <Link href={`/e-bikes/${bike.brand.toLowerCase().replace(/\s+/g, '-')}/${bike.slug}`} className="px-4 py-2 border text-sm font-medium rounded-lg text-center bg-[var(--card-bg)] hover:bg-[var(--surface)] transition-colors" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
+                  <Link href={`/bikes/${bike.brand.toLowerCase().replace(/\s+/g, '-')}/${bike.slug}`} className="px-4 py-2 border text-sm font-medium rounded-lg text-center bg-[var(--card-bg)] hover:bg-[var(--surface)] transition-colors" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
                     Full review
                   </Link>
                 </div>

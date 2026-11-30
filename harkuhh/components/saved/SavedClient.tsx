@@ -85,7 +85,7 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
                 </div>
                 <div className="flex min-w-0 flex-[999_1_300px] flex-col gap-1.5">
                   <span className="text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">{item.brand}</span>
-                  <Link href={`/e-bikes/${brandSlug}/${item.slug}`} className="font-display text-[32px] hover:underline">{item.model}</Link>
+                  <Link href={`/bikes/${brandSlug}/${item.slug}`} className="font-display text-[32px] hover:underline">{item.model}</Link>
                   {current ? (
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <span className="font-display text-[28px]">{usd(current.price)}</span>

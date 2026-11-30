@@ -571,7 +571,7 @@ export default async function BestCategoryPage({ params }: { params: Promise<{ c
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <nav className="text-sm text-[var(--muted)] mb-4">
-          <Link href="/e-bikes" className="hover:text-[var(--foreground)]">E-Bikes</Link>
+          <Link href="/bikes" className="hover:text-[var(--foreground)]">E-Bikes</Link>
           <span className="mx-2">›</span>
           <span className="text-[var(--foreground)]">Best of</span>
         </nav>

@@ -90,7 +90,7 @@ export default function ResultCard({ match, rank, distance }: { match: Match; ra
           </AffiliateLink>
           <SaveButton bike={toSavedBike(bike)} source={`fitcheck_rank_${rank}`} />
           <Link
-            href={`/e-bikes/${brandSlug}/${bike.slug}`}
+            href={`/bikes/${brandSlug}/${bike.slug}`}
             className="inline-flex min-h-12 items-center rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 text-[15px] font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]"
           >
             Full profile

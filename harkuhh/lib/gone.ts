@@ -19,7 +19,7 @@ const BODY = `<!doctype html>
 <body>
 <h1>This page has been removed</h1>
 <p>We no longer publish this page. You can still find every e-bike we cover in the full catalog.</p>
-<p><a href="/e-bikes/overzicht">Browse all e-bikes</a> &middot; <a href="/fit-check">Take the quiz</a> &middot; <a href="/">Home</a></p>
+<p><a href="/bikes">Browse all e-bikes</a> &middot; <a href="/fit-check">Take the quiz</a> &middot; <a href="/">Home</a></p>
 </body>
 </html>`;
 

@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import BikeCard from '@/components/BikeCard';
-import FilterMatchBlock from '@/components/FilterMatchBlock';
+import ProfileChecks from '@/components/ProfileChecks';
+import { STATES } from '@/lib/state-data';
+import type { StateRule } from '@/lib/ride';
 import AffiliateLink from '@/components/AffiliateLink';
 import SaveButton from '@/components/SaveButton';
 import { getAllBikes, getBikeBySlug, getSimilarBikes } from '@/lib/ebike-data';
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
     title,
     description,
     robots: { index: false, follow: true },
-    alternates: { canonical: `/e-bikes/${brandSlug}/${bike.slug}` },
+    alternates: { canonical: `/bikes/${brandSlug}/${bike.slug}` },
     openGraph: { title, description, images: bike.images?.[0] ? [bike.images[0]] : [], type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
   };
@@ -75,6 +76,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
   const freshness = dataFreshness(bike.updatedAt);
 
   const similar = await getSimilarBikes(bike, 3);
+  const stateRules: StateRule[] = STATES.map((s) => ({ abbr: s.abbreviation, name: s.name, classSystem: s.classSystem, licenseRequired: s.licenseRequired }));
 
   const siteUrl = 'https://bestbikeforme.com';
 
@@ -82,8 +84,8 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'All E-Bikes', item: `${siteUrl}/e-bikes/overzicht` },
-      { '@type': 'ListItem', position: 2, name: bike.brand, item: `${siteUrl}/e-bikes/overzicht?brand=${bike.brand}` },
+      { '@type': 'ListItem', position: 1, name: 'All E-Bikes', item: `${siteUrl}/bikes` },
+      { '@type': 'ListItem', position: 2, name: bike.brand, item: `${siteUrl}/bikes?brand=${bike.brand}` },
       { '@type': 'ListItem', position: 3, name: bike.model },
     ],
   };
@@ -107,9 +109,9 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
         <nav className="text-sm text-[var(--muted)] mb-6">
-          <Link href="/e-bikes/overzicht" className="hover:text-[var(--foreground)]">All e-bikes</Link>
+          <Link href="/bikes" className="hover:text-[var(--foreground)]">All e-bikes</Link>
           <span className="mx-2">›</span>
-          <Link href={`/e-bikes/overzicht?brand=${bike.brand}`} className="hover:text-[var(--foreground)]">{bike.brand}</Link>
+          <Link href={`/bikes?brand=${bike.brand}`} className="hover:text-[var(--foreground)]">{bike.brand}</Link>
           <span className="mx-2">›</span>
           <span className="text-[var(--foreground)]">{bike.model}</span>
         </nav>
@@ -196,7 +198,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
                 <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="official_site" className="px-6 py-3 border-2 font-bold rounded-lg text-center transition-colors bg-[var(--card-bg)]" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
                   Check current availability →
                 </AffiliateLink>
-                <Link href={`/e-bikes/overzicht?brand=${bike.brand}`} className="cta-primary px-6 py-3 font-bold rounded-lg text-center" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
+                <Link href={`/bikes?brand=${bike.brand}`} className="cta-primary px-6 py-3 font-bold rounded-lg text-center" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
                   See available {bike.brand} e-bikes →
                 </Link>
               </div>
@@ -204,10 +206,8 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
           </div>
         </div>
 
-        {/* Filter Match Block (shows when user came from filtered overview) */}
-        <Suspense fallback={null}>
-          <FilterMatchBlock bike={bike} />
-        </Suspense>
+        {/* The Fit Check checks, personalised with "Your ride" when it is set */}
+        <ProfileChecks bike={bike} states={stateRules} />
 
         {/* Scores */}
         <div className="bg-[var(--card-bg)] rounded-xl border border-[var(--border)] p-6 mb-8">
@@ -259,7 +259,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
               <dl className="space-y-3">
                 <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Frame type</dt><dd className="font-medium text-[var(--foreground)]">{frameLabels[bike.frameType]}</dd></div>
                 <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Material</dt><dd className="font-medium text-[var(--foreground)]">{bike.frameMaterial}</dd></div>
-                <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Wheel size</dt><dd className="font-medium text-[var(--foreground)]">{bike.wheelSize}"</dd></div>
+                <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Wheel size</dt><dd className="font-medium text-[var(--foreground)]">{bike.wheelSize}&quot;</dd></div>
                 <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Weight</dt><dd className="font-medium text-[var(--foreground)]">{bike.weight} lbs</dd></div>
                 <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Max. payload</dt><dd className="font-medium text-[var(--foreground)]">{bike.maxWeight} lbs</dd></div>
                 {bike.hasSuspension && <div className="flex justify-between text-sm"><dt className="text-[var(--muted)]">Suspension</dt><dd className="font-medium text-[var(--foreground)] capitalize">{bike.hasSuspension}</dd></div>}
@@ -345,7 +345,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
         <div className="rounded-xl p-6 mb-12 text-center border" style={{ backgroundColor: 'var(--accent-soft)', borderColor: 'var(--accent)' }}>
             <h2 className="text-lg font-bold text-[var(--foreground)] mb-2">Want to compare this bike?</h2>
             <p className="text-sm text-[var(--muted)] mb-4">Compare the {bike.model} against other e-bikes</p>
-          <Link href={`/e-bikes/vergelijk?bikes=${bike.slug}`} className="inline-flex px-6 py-2 font-bold rounded-lg" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
+          <Link href={`/compare?bikes=${bike.slug}`} className="inline-flex px-6 py-2 font-bold rounded-lg" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
             Open comparison
           </Link>
         </div>

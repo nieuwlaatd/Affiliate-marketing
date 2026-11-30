@@ -9,7 +9,7 @@ export default function ShortlistBar() {
   const { shortlist, removeFromShortlist, clearShortlist } = useShortlist();
   const pathname = usePathname();
 
-  if (shortlist.length === 0 || pathname === '/compare' || pathname === '/e-bikes/vergelijk') {
+  if (shortlist.length === 0 || pathname === '/compare' || pathname === '/compare') {
     return null;
   }
 
@@ -57,7 +57,7 @@ export default function ShortlistBar() {
             <p className="text-[10px] text-[var(--muted)]">Compare for the best choice</p>
           </div>
           <Link
-            href="/e-bikes/vergelijk"
+            href="/compare"
             className="cta-primary px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg active:scale-95"
             style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}
           >

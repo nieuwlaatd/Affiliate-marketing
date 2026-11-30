@@ -86,7 +86,7 @@ Not sure which class you need? Take our [60-second Fit Check](/fit-check) and we
 
 Don't overthink it. The best e-bike is the one that matches your actual riding, not the one with the most impressive spec sheet.
 
-Use our [60-second Fit Check](/fit-check) to get a personalized top-3 in 60 seconds, or [browse all e-bikes](/e-bikes/overzicht) with filters.
+Use our [60-second Fit Check](/fit-check) to get a personalized top-3 in 60 seconds, or [browse all e-bikes](/bikes) with filters.
 `,
   },
   {
@@ -446,23 +446,23 @@ The bikes below are ones we cover in our catalog and do earn a commission on. We
 
 ### Highest capacity we cover: Eunorau FLASH LITE ST
 
-The [Eunorau FLASH LITE ST](/e-bikes/eunorau/eunorau-flash-lite-st) carries a manufacturer-rated **440 lb payload capacity**, among the highest in any non-cargo e-bike, though Eunorau does not publish a separate rider cap. A 750W rear hub motor delivers 92 Nm of torque, enough for flat-to-moderate hills. The step-through frame makes mounting and dismounting easier at higher body weights, without sacrificing the payload rating of a step-over design. Price: around $1,899.
+The [Eunorau FLASH LITE ST](/bikes/eunorau/eunorau-flash-lite-st) carries a manufacturer-rated **440 lb payload capacity**, among the highest in any non-cargo e-bike, though Eunorau does not publish a separate rider cap. A 750W rear hub motor delivers 92 Nm of torque, enough for flat-to-moderate hills. The step-through frame makes mounting and dismounting easier at higher body weights, without sacrificing the payload rating of a step-over design. Price: around $1,899.
 
 ### Best high-capacity cargo option: Eunorau G30
 
-At a **440 lb capacity**, the [Eunorau G30](/e-bikes/eunorau/eunorau-g30-cargo) matches the FLASH LITE ST on payload but adds a cargo rear rack that can itself carry over 100 lbs of gear. If you need to haul groceries, work equipment, or a child seat on top of your own body weight, this is the practical answer. Price: around $1,699.
+At a **440 lb capacity**, the [Eunorau G30](/bikes/eunorau/eunorau-g30-cargo) matches the FLASH LITE ST on payload but adds a cargo rear rack that can itself carry over 100 lbs of gear. If you need to haul groceries, work equipment, or a child seat on top of your own body weight, this is the practical answer. Price: around $1,699.
 
 ### Best for AWD stability: Eunorau FAT-AWD 3.0
 
-The [Eunorau FAT-AWD 3.0](/e-bikes/eunorau/eunorau-fat-awd-3-0) carries 375 lbs and runs front and rear hub motors for all-wheel-drive traction. Dual 110 Nm motors (combined 220 Nm) give this bike serious hill-climbing ability even under load. The 4" fat tires distribute rider weight across a larger contact patch, reducing stress on rims and improving stability. Price: around $1,799.
+The [Eunorau FAT-AWD 3.0](/bikes/eunorau/eunorau-fat-awd-3-0) carries 375 lbs and runs front and rear hub motors for all-wheel-drive traction. Dual 110 Nm motors (combined 220 Nm) give this bike serious hill-climbing ability even under load. The 4" fat tires distribute rider weight across a larger contact patch, reducing stress on rims and improving stability. Price: around $1,799.
 
 ### Best budget option: DUOTTS S26 AWD
 
-If you want a 330 lb capacity bike under $1,400, the [DUOTTS S26 AWD](/e-bikes/duotts/duotts-s26) delivers. Dual hub motors produce 110 Nm of combined torque, which is exceptional at this price point. The AWD traction also helps heavier riders start smoothly on hills where a single rear wheel might spin. Price: around $1,299.
+If you want a 330 lb capacity bike under $1,400, the [DUOTTS S26 AWD](/bikes/duotts/duotts-s26) delivers. Dual hub motors produce 110 Nm of combined torque, which is exceptional at this price point. The AWD traction also helps heavier riders start smoothly on hills where a single rear wheel might spin. Price: around $1,299.
 
 ### Best for power and range (off-road only): Walfisk ET-7 Ultra
 
-The [Walfisk ET-7 Ultra](/e-bikes/walfisk/walfisk-walfisk-electric-bike-et-7-3000w-brushless-motor-60v45ah-big-battery-bla) has a 330 lb capacity and the largest battery in our heavy-rider picks: a 60V 45Ah pack (2,700 Wh). For heavier riders who lose 30-40% of rated range due to extra body weight, a bigger battery is the direct solution, and a 130 Nm motor means it also climbs hills confidently. Important caveat: its 3000W motor is far above the 750W federal limit for a legal e-bike, so it does not qualify as a Class 1-3 e-bike in any US state. It is built for private off-road and trail use only, not for riding on public roads or bike paths. If you need a heavy-duty bike for street commuting, pick one of the four Class-compliant options above instead. Price: around $2,300.
+The [Walfisk ET-7 Ultra](/bikes/walfisk/walfisk-walfisk-electric-bike-et-7-3000w-brushless-motor-60v45ah-big-battery-bla) has a 330 lb capacity and the largest battery in our heavy-rider picks: a 60V 45Ah pack (2,700 Wh). For heavier riders who lose 30-40% of rated range due to extra body weight, a bigger battery is the direct solution, and a 130 Nm motor means it also climbs hills confidently. Important caveat: its 3000W motor is far above the 750W federal limit for a legal e-bike, so it does not qualify as a Class 1-3 e-bike in any US state. It is built for private off-road and trail use only, not for riding on public roads or bike paths. If you need a heavy-duty bike for street commuting, pick one of the four Class-compliant options above instead. Price: around $2,300.
 
 ## Frame types for larger riders
 
@@ -525,13 +525,13 @@ Yes. Expect to lose roughly 5-8% of range per 20 lbs over the baseline test weig
 
 **What is the best e-bike for a 250 lb man?**
 
-Look for a 330+ lb payload rating first, then torque. At 250 lbs you have less margin than lighter riders, so a bike rated exactly at 275 lbs leaves almost no buffer for gear or future weight change. The [Eunorau FLASH LITE ST](/e-bikes/eunorau/eunorau-flash-lite-st) (440 lb capacity, 92 Nm) and [DUOTTS S26 AWD](/e-bikes/duotts/duotts-s26) (330 lb capacity, 110 Nm combined, under $1,300) both clear 250 lbs with real margin to spare.
+Look for a 330+ lb payload rating first, then torque. At 250 lbs you have less margin than lighter riders, so a bike rated exactly at 275 lbs leaves almost no buffer for gear or future weight change. The [Eunorau FLASH LITE ST](/bikes/eunorau/eunorau-flash-lite-st) (440 lb capacity, 92 Nm) and [DUOTTS S26 AWD](/bikes/duotts/duotts-s26) (330 lb capacity, 110 Nm combined, under $1,300) both clear 250 lbs with real margin to spare.
 
 ## Our recommendation
 
 Prioritize payload capacity and braking power above everything else. A bike that handles your weight safely and stops confidently is worth more than one with flashy specs that was not designed for heavier riders.
 
-Browse our [all e-bikes overview](/e-bikes/overzicht) and filter by weight capacity, or take the [60-second Fit Check](/fit-check) where we factor in your body weight to match you with capable bikes. You can also check our picks for [best e-bikes under $1,500](/best/ebikes-under-1500), several of which carry 330 lb payloads. For riders who want the widest contact patch and most stability, see our dedicated [best fat tire e-bikes](/best/fat-tire-ebikes) list. And if range anxiety is your main concern due to higher energy consumption at heavier body weights, our [best long-range e-bikes](/best/long-range-ebikes) roundup focuses on bikes with 50+ miles of real-world range.
+Browse our [all e-bikes overview](/bikes) and filter by weight capacity, or take the [60-second Fit Check](/fit-check) where we factor in your body weight to match you with capable bikes. You can also check our picks for [best e-bikes under $1,500](/best/ebikes-under-1500), several of which carry 330 lb payloads. For riders who want the widest contact patch and most stability, see our dedicated [best fat tire e-bikes](/best/fat-tire-ebikes) list. And if range anxiety is your main concern due to higher energy consumption at heavier body weights, our [best long-range e-bikes](/best/long-range-ebikes) roundup focuses on bikes with 50+ miles of real-world range.
 `,
   },
   {
@@ -582,23 +582,23 @@ Look for:
 
 ### Best mid-drive for serious hills: Eunorau Defender-S
 
-The [Eunorau Defender-S](/e-bikes/eunorau/eunorau-defender-s-fat-hs) is the strongest hill climber in our catalog for everyday riders. Its Bafang mid-drive produces 160 Nm of torque and drives through a full gear set, which means it handles sustained 15-20% grades that would overheat lesser motors. Fat tires also help with traction on loose or wet climbs. Best if you tackle serious hills daily. Price: around $2,999.
+The [Eunorau Defender-S](/bikes/eunorau/eunorau-defender-s-fat-hs) is the strongest hill climber in our catalog for everyday riders. Its Bafang mid-drive produces 160 Nm of torque and drives through a full gear set, which means it handles sustained 15-20% grades that would overheat lesser motors. Fat tires also help with traction on loose or wet climbs. Best if you tackle serious hills daily. Price: around $2,999.
 
 ### Best dual-motor value: DUOTTS S26 AWD
 
-The [DUOTTS S26 AWD](/e-bikes/duotts/duotts-s26) combines two hub motors for 110 Nm of combined torque and all-wheel drive at just $1,299. The front motor prevents wheel spin on loose climbs; the rear motor provides the main drive force. For moderate-to-steep hills (8-12% grade) in an urban or suburban setting, this is the most cost-effective option in our tested lineup.
+The [DUOTTS S26 AWD](/bikes/duotts/duotts-s26) combines two hub motors for 110 Nm of combined torque and all-wheel drive at just $1,299. The front motor prevents wheel spin on loose climbs; the rear motor provides the main drive force. For moderate-to-steep hills (8-12% grade) in an urban or suburban setting, this is the most cost-effective option in our tested lineup.
 
 ### Best for power and range on hills: Eunorau FLASH
 
-At 220 Nm from a single rear hub, the [Eunorau FLASH](/e-bikes/eunorau/eunorau-flash-2) is the most powerful single-motor rear-hub bike in our catalog (Eunorau's mid-drive R1 and R1+ flagships produce more torque but at nearly double the price and a different motor architecture). That raw torque makes it less dependent on gear selection for hill climbing, which matters if you are not used to shifting aggressively. A 48V battery provides enough capacity for extended hill-heavy routes. Price: around $2,499.
+At 220 Nm from a single rear hub, the [Eunorau FLASH](/bikes/eunorau/eunorau-flash-2) is the most powerful single-motor rear-hub bike in our catalog (Eunorau's mid-drive R1 and R1+ flagships produce more torque but at nearly double the price and a different motor architecture). That raw torque makes it less dependent on gear selection for hill climbing, which matters if you are not used to shifting aggressively. A 48V battery provides enough capacity for extended hill-heavy routes. Price: around $2,499.
 
 ### Best AWD fat-tire hill climber: Eunorau FAT-AWD 3.0
 
-The [Eunorau FAT-AWD 3.0](/e-bikes/eunorau/eunorau-fat-awd-3-0) runs dual hub motors producing 110 Nm each (220 Nm combined) with 4" fat tires for traction. This matters on steep hills with loose gravel or wet surfaces where a narrower tire with a single rear motor would spin out. The AWD system also distributes the climbing load across two motors, reducing heat buildup on long climbs. Price: around $1,799.
+The [Eunorau FAT-AWD 3.0](/bikes/eunorau/eunorau-fat-awd-3-0) runs dual hub motors producing 110 Nm each (220 Nm combined) with 4" fat tires for traction. This matters on steep hills with loose gravel or wet surfaces where a narrower tire with a single rear motor would spin out. The AWD system also distributes the climbing load across two motors, reducing heat buildup on long climbs. Price: around $1,799.
 
 ### Best budget hill climber: Walfisk WF750 UrbanX
 
-If you want to stay under $1,500 and still handle moderate hills (up to 10% grade), the [Walfisk WF750 UrbanX](/e-bikes/walfisk/walfisk-walfisk-wf750-urbanx-fat-tire-electric-bike-48v-750w-25ah-battery-up-to-) delivers 80 Nm from a 750W motor, paired with a 25Ah battery that handles the extra drain from hill riding. Not a technical climber, but capable for typical suburban terrain. Price: around $1,499.
+If you want to stay under $1,500 and still handle moderate hills (up to 10% grade), the [Walfisk WF750 UrbanX](/bikes/walfisk/walfisk-walfisk-wf750-urbanx-fat-tire-electric-bike-48v-750w-25ah-battery-up-to-) delivers 80 Nm from a 750W motor, paired with a 25Ah battery that handles the extra drain from hill riding. Not a technical climber, but capable for typical suburban terrain. Price: around $1,499.
 
 ## Battery drain on hills
 
@@ -644,9 +644,9 @@ Rear hub motors are better for hills than front hub motors. The weight shift on 
 
 ## Our recommendation
 
-For everyday hill riding, the [DUOTTS S26 AWD](/e-bikes/duotts/duotts-s26) delivers the best value -- dual motors, genuine climbing power, under $1,300. For serious hills or mountain terrain, the [Eunorau Defender-S](/e-bikes/eunorau/eunorau-defender-s-fat-hs) mid-drive is the strongest performer in our catalog.
+For everyday hill riding, the [DUOTTS S26 AWD](/bikes/duotts/duotts-s26) delivers the best value -- dual motors, genuine climbing power, under $1,300. For serious hills or mountain terrain, the [Eunorau Defender-S](/bikes/eunorau/eunorau-defender-s-fat-hs) mid-drive is the strongest performer in our catalog.
 
-Browse [all e-bikes sorted by torque](/e-bikes/overzicht) to compare climbing power directly, or take the [60-second Fit Check](/fit-check) -- it factors in your terrain type and recommends bikes with the right motor for your routes. If you also want traction on loose surfaces, our [best fat tire e-bikes](/best/fat-tire-ebikes) list covers the models that combine high torque with 4-inch tires for confident climbing on gravel, dirt and packed snow.
+Browse [all e-bikes sorted by torque](/bikes) to compare climbing power directly, or take the [60-second Fit Check](/fit-check) -- it factors in your terrain type and recommends bikes with the right motor for your routes. If you also want traction on loose surfaces, our [best fat tire e-bikes](/best/fat-tire-ebikes) list covers the models that combine high torque with 4-inch tires for confident climbing on gravel, dirt and packed snow.
 `,
   },
   {
@@ -788,7 +788,7 @@ If you ride bike paths or want a throttle for starting from stops: **Class 2 (20
 
 If you want the fewest legal restrictions and a natural ride feel: **Class 1 (20 mph)**
 
-Not sure? The [60-second Fit Check](/fit-check) factors in your commute distance and riding style to recommend the right class. Or [compare all e-bikes](/e-bikes/overzicht) side by side and filter by class.
+Not sure? The [60-second Fit Check](/fit-check) factors in your commute distance and riding style to recommend the right class. Or [compare all e-bikes](/bikes) side by side and filter by class.
 `,
   },
   {
@@ -942,15 +942,15 @@ We carry three AWD models covering the main budget points and use cases. For the
 
 **DUOTTS S26 AWD: Best-value AWD pick at $1,299**
 
-The S26 is the most accessible AWD option in our catalog. Dual 750W motors deliver a combined 110 Nm of torque, a 26-inch fat tire platform handles mixed terrain confidently, and real-world range comes in around 55 miles. At $1,299, it undercuts most AWD competition by $300 or more. [Full specs and score for the DUOTTS S26.](/e-bikes/duotts/duotts-s26)
+The S26 is the most accessible AWD option in our catalog. Dual 750W motors deliver a combined 110 Nm of torque, a 26-inch fat tire platform handles mixed terrain confidently, and real-world range comes in around 55 miles. At $1,299, it undercuts most AWD competition by $300 or more. [Full specs and score for the DUOTTS S26.](/bikes/duotts/duotts-s26)
 
 **Eunorau FAT-AWD 3.0: Step-through AWD at $1,699**
 
-If you want AWD capability in a step-through frame, the FAT-AWD 3.0 is the standout option. Same 110 Nm combined torque as the S26, 60 miles of real-world range, and a low step height that suits riders who prioritize easy mounting and dismounting. [Full specs and score for the Eunorau FAT-AWD 3.0.](/e-bikes/eunorau/eunorau-fat-awd-3-0)
+If you want AWD capability in a step-through frame, the FAT-AWD 3.0 is the standout option. Same 110 Nm combined torque as the S26, 60 miles of real-world range, and a low step height that suits riders who prioritize easy mounting and dismounting. [Full specs and score for the Eunorau FAT-AWD 3.0.](/bikes/eunorau/eunorau-fat-awd-3-0)
 
 **Eunorau FAT-AWD 2.0: Previous gen option at $1,699**
 
-The FAT-AWD 2.0 shares the AWD platform with the 3.0 at the same price. Specs are near-identical. Worth considering if you find a sale; otherwise the 3.0 is the better current value. [Full specs for the Eunorau FAT-AWD 2.0.](/e-bikes/eunorau/eunorau-fat-awd-2)
+The FAT-AWD 2.0 shares the AWD platform with the 3.0 at the same price. Specs are near-identical. Worth considering if you find a sale; otherwise the 3.0 is the better current value. [Full specs for the Eunorau FAT-AWD 2.0.](/bikes/eunorau/eunorau-fat-awd-2)
 
 ## Frequently asked questions
 
@@ -972,7 +972,7 @@ AWD fat tire bikes typically weigh 75 to 85 lbs, roughly 8 to 12 lbs more than c
 
 **What is the best AWD e-bike under $1,500?**
 
-The DUOTTS S26 AWD at $1,299 is the strongest option under $1,500. It delivers 110 Nm of combined torque, 55 miles of real-world range, and a 26-inch fat tire platform suited to mixed terrain. [See our full review of the DUOTTS S26.](/e-bikes/duotts/duotts-s26)
+The DUOTTS S26 AWD at $1,299 is the strongest option under $1,500. It delivers 110 Nm of combined torque, 55 miles of real-world range, and a 26-inch fat tire platform suited to mixed terrain. [See our full review of the DUOTTS S26.](/bikes/duotts/duotts-s26)
 `,
   },
 ];
