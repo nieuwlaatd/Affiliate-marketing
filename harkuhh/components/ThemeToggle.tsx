@@ -23,7 +23,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={dark ? "Schakel naar light mode" : "Schakel naar dark mode"}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] transition-colors hover:bg-[var(--surface)]"
     >
       {dark ? (

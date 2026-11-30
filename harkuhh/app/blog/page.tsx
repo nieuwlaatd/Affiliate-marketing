@@ -138,7 +138,7 @@ export default function BlogIndexPage() {
             Take our 60-second quiz for a personalized top 3.
           </p>
           <Link
-            href="/e-bikes/quiz"
+            href="/fit-check"
             className="cta-primary inline-flex px-7 py-3 font-bold rounded-lg"
             style={{ backgroundColor: 'var(--gold, var(--cta))', color: 'var(--cta-ink)' }}
           >

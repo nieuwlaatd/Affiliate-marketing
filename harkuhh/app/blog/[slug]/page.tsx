@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NOINDEX_POSTS } from '@/lib/seo-index';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllSlugs, getPostBySlug, getRelatedPosts } from '@/lib/blog-data';
@@ -17,9 +18,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return { title: 'Post not found' };
+  // 2026-11-30: thin or dated posts stay readable but out of Google.
+  const noindex = NOINDEX_POSTS.includes(post.slug);
   return {
     title: post.title,
     description: post.description,
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title: post.title,
@@ -156,7 +160,7 @@ export default async function BlogPostPage({
             Take our 60-second quiz and get a personalized top 3.
           </p>
           <Link
-            href="/e-bikes/quiz"
+            href="/fit-check"
             className="cta-primary inline-flex px-6 py-2.5 font-bold rounded-lg"
             style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}
           >

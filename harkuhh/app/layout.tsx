@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Rail from "@/components/shell/Rail";
+import MobileNav from "@/components/shell/MobileNav";
+import { RideProvider } from "@/lib/ride-context";
 import { Analytics } from "@vercel/analytics/next";
 import { PostHogProvider } from "./providers";
 // import Script removed to use raw script for React 19 resource management
 
-const inter = Inter({
+// Asphalt and Signal type: condensed heavy display + a calm, readable body.
+const heading = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-heading",
+  axes: ["wdth", "opsz"],
+});
+
+const body = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -19,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Best Bike For Me",
   },
   description:
-    "Compare 88+ electric bikes with unbiased, data-driven reviews. Answer a few questions about your terrain, riding style and budget to get a ranked lineup of e-bikes that actually fit.",
+    "Find the e-bike that fits your budget, your body and your rides. 3 questions, 60 seconds: get 3 bikes checked for payload, battery safety, warranty and your state's rules.",
   keywords: [
     "best electric bike",
     "e-bike finder",
@@ -36,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "Best Bike For Me",
     title: "Best Bike For Me | Find the Right E-Bike for Your Ride",
     description:
-      "Compare 88+ electric bikes with unbiased reviews. Take our quiz to find the e-bike that fits your terrain, style and budget.",
+      "3 questions, 60 seconds: get 3 e-bikes that fit your budget, body and rides, checked for payload, battery safety and your state's rules.",
     type: "website",
     locale: "en_US",
   },
@@ -44,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Best Bike For Me | Find the Right E-Bike for Your Ride",
     description:
-      "Compare 88+ electric bikes with unbiased reviews. Take our quiz to find the e-bike that fits your terrain, style and budget.",
+      "3 questions, 60 seconds: get 3 e-bikes that fit your budget, body and rides, checked for payload, battery safety and your state's rules.",
   },
 };
 
@@ -54,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${heading.variable} ${body.variable} h-full`} suppressHydrationWarning>
       <head>
         <script src="/theme.js" async />
         <script
@@ -72,11 +82,18 @@ export default function RootLayout({
           })}}
         />
       </head>
-      <body className="flex min-h-full flex-col antialiased">
+      <body className="min-h-full antialiased">
         <PostHogProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <RideProvider>
+            <div className="min-h-screen lg:flex">
+              <Rail />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <MobileNav />
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </div>
+            </div>
+          </RideProvider>
           <Analytics />
         </PostHogProvider>
       </body>

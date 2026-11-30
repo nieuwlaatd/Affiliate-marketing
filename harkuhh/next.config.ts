@@ -51,7 +51,18 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/how-we-test',
-        destination: '/how-we-score',
+        destination: '/how-we-check',
+        permanent: true,
+      },
+      {
+        source: '/how-we-score',
+        destination: '/how-we-check',
+        permanent: true,
+      },
+      {
+        // BestBikeForMe 2.0: the 6-question quiz became the 3-question Fit Check
+        source: '/e-bikes/quiz',
+        destination: '/fit-check',
         permanent: true,
       },
       {

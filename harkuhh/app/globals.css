@@ -2,106 +2,176 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================
-   HARKUHH DESIGN SYSTEM — Bordeaux / Gold
-   Color: Committed→Drenched (brand) / Restrained (product)
-   All OKLCH. Neutrals tinted toward bordeaux hue (~14deg).
+   BESTBIKEFORME DESIGN SYSTEM: "Asphalt and Signal" (2026-11-30)
+   The road itself: concrete ground, asphalt ink, the yellow center line
+   for action and the route, highway green for checked, signal orange
+   only for heads-up. See NIEUWE-SITE-STRUCTUUR.md section 11.
+   Legacy token names (bordeaux, gold) are kept so existing pages restyle
+   without edits: bordeaux = asphalt surfaces, gold = center-line yellow.
    ============================================ */
 
 @theme inline {
-  --color-bordeaux: oklch(0.31 0.115 14);
-  --color-bordeaux-deep: oklch(0.23 0.095 12);
-  --color-bordeaux-raised: oklch(0.36 0.110 15);
-  --color-ink: oklch(0.19 0.030 14);
-  --color-paper: oklch(0.975 0.006 60);
-  --color-card: oklch(0.992 0.004 60);
-  --color-gold: oklch(0.78 0.115 80);
+  --color-asphalt: #1D2125;
+  --color-concrete: #EFEEEA;
+  --color-steel: #DDE1E4;
+  --color-signal: #FFC20E;
+  --color-highway: #0B6E4F;
+  --color-heads-up: #C2410C;
+  --color-gravel: #5B636B;
 
-  --color-background: oklch(0.975 0.006 60);
-  --color-foreground: oklch(0.19 0.030 14);
-  --color-accent: oklch(0.31 0.115 14);
-  --color-accent-hover: oklch(0.23 0.095 12);
-  --color-muted: oklch(0.47 0.030 14);
-  --color-border: oklch(0.88 0.012 30);
+  --color-bordeaux: #1D2125;
+  --color-bordeaux-deep: #15181B;
+  --color-bordeaux-raised: #2A2F34;
+  --color-ink: #1D2125;
+  --color-paper: #EFEEEA;
+  --color-card: #FFFFFF;
+  --color-gold: #FFC20E;
 
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-background: #EFEEEA;
+  --color-foreground: #1D2125;
+  --color-accent: #0B6E4F;
+  --color-accent-hover: #08533B;
+  --color-muted: #5B636B;
+  --color-border: #C9CED3;
 
-  --shadow-soft: 0 2px 14px oklch(0.23 0.095 12 / 0.07);
-  --shadow-card: 0 6px 22px oklch(0.23 0.095 12 / 0.10);
+  --font-sans: var(--font-body), "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-heading), "Bricolage Grotesque", system-ui, sans-serif;
 
-  --radius-card: 14px;
+  --shadow-soft: 0 2px 14px rgb(29 33 37 / 0.07);
+  --shadow-card: 0 6px 22px rgb(29 33 37 / 0.10);
+
+  --radius-card: 16px;
   --radius-button: 9999px;
-  --radius-input: 9px;
+  --radius-input: 10px;
 }
 
-/* Light mode (product surfaces: calm, paper) */
+/* Light mode */
 :root {
-  --background: oklch(0.975 0.006 60);
-  --foreground: oklch(0.19 0.030 14);
-  --card-bg: oklch(0.992 0.004 60);
-  --surface: oklch(0.945 0.008 50);
-  --muted: oklch(0.47 0.030 14);
-  --border: oklch(0.88 0.012 30);
+  --background: #EFEEEA;
+  --foreground: #1D2125;
+  --card-bg: #FFFFFF;
+  --surface: #DDE1E4;
+  --muted: #5B636B;
+  --border: #C9CED3;
 
-  /* Brand primary = bordeaux */
-  --accent: oklch(0.31 0.115 14);
-  --accent-hover: oklch(0.23 0.095 12);
-  --accent-soft: oklch(0.31 0.115 14 / 0.10);
+  /* Accent = highway green: links, checked, positive emphasis */
+  --accent: #0B6E4F;
+  --accent-hover: #08533B;
+  --accent-soft: rgb(11 110 79 / 0.10);
 
-  /* Bordeaux family */
-  --bordeaux: oklch(0.31 0.115 14);
-  --bordeaux-deep: oklch(0.23 0.095 12);
-  --bordeaux-raised: oklch(0.36 0.110 15);
-  --on-bordeaux: oklch(0.975 0.010 70);
-  --muted-on-bordeaux: oklch(0.80 0.030 40);
-  --border-on-bordeaux: oklch(0.46 0.055 14);
+  /* Dark brand surfaces (legacy name) = asphalt */
+  --bordeaux: #1D2125;
+  --bordeaux-deep: #15181B;
+  --bordeaux-raised: #2A2F34;
+  --on-bordeaux: #EFEEEA;
+  --muted-on-bordeaux: #A9B0B7;
+  --border-on-bordeaux: #3A4148;
 
-  /* CTA: gold pill on bordeaux, bordeaux fill on light */
-  --gold: oklch(0.78 0.115 80);
-  --gold-hover: oklch(0.72 0.115 74);
-  --gold-soft: oklch(0.78 0.115 80 / 0.16);
-  --cta: oklch(0.31 0.115 14);
-  --cta-ink: oklch(0.975 0.010 70);
+  /* CTA = center-line yellow with asphalt ink (10:1) */
+  --gold: #FFC20E;
+  --gold-hover: #FFD54F;
+  --gold-soft: rgb(255 194 14 / 0.18);
+  --cta: #FFC20E;
+  --cta-ink: #1D2125;
 
   /* States */
-  --positive: oklch(0.62 0.12 150);
-  --negative: oklch(0.55 0.17 25);
+  --positive: #0B6E4F;
+  --negative: #C2410C;
+
+  /* Asphalt and Signal names for new components */
+  --asphalt: #1D2125;
+  --asphalt-raised: #2A2F34;
+  --asphalt-hover: #353B41;
+  --concrete: #EFEEEA;
+  --steel: #DDE1E4;
+  --signal: #FFC20E;
+  --highway: #0B6E4F;
+  --heads-up: #C2410C;
+  --gravel: #5B636B;
+  --on-asphalt: #EFEEEA;
+  --on-asphalt-muted: #A9B0B7;
 }
 
-/* Dark mode (product surfaces, bordeaux-tinted night) */
+/* Dark mode: night road */
 .dark {
-  --background: oklch(0.17 0.028 14);
-  --foreground: oklch(0.95 0.010 70);
-  --card-bg: oklch(0.22 0.040 14);
-  --surface: oklch(0.25 0.045 14);
-  --muted: oklch(0.74 0.028 40);
-  --border: oklch(0.34 0.050 14);
+  --background: #15181B;
+  --foreground: #EFEEEA;
+  --card-bg: #1D2125;
+  --surface: #2A2F34;
+  --muted: #A9B0B7;
+  --border: #3A4148;
 
-  --accent: oklch(0.55 0.135 16);
-  --accent-hover: oklch(0.62 0.140 18);
-  --accent-soft: oklch(0.55 0.135 16 / 0.20);
+  --accent: #4FD1A1;
+  --accent-hover: #7FE0BC;
+  --accent-soft: rgb(79 209 161 / 0.16);
 
-  --bordeaux: oklch(0.31 0.115 14);
-  --bordeaux-deep: oklch(0.20 0.085 12);
-  --bordeaux-raised: oklch(0.36 0.110 15);
-  --on-bordeaux: oklch(0.975 0.010 70);
-  --muted-on-bordeaux: oklch(0.80 0.030 40);
-  --border-on-bordeaux: oklch(0.46 0.055 14);
+  --bordeaux: #0F1214;
+  --bordeaux-deep: #0B0D0F;
+  --bordeaux-raised: #1D2125;
+  --on-bordeaux: #EFEEEA;
+  --muted-on-bordeaux: #A9B0B7;
+  --border-on-bordeaux: #2A2F34;
 
-  --gold: oklch(0.80 0.120 82);
-  --gold-hover: oklch(0.86 0.115 84);
-  --gold-soft: oklch(0.80 0.120 82 / 0.22);
-  --cta: oklch(0.80 0.120 82);
-  --cta-ink: oklch(0.18 0.030 14);
+  --gold: #FFC20E;
+  --gold-hover: #FFD54F;
+  --gold-soft: rgb(255 194 14 / 0.22);
+  --cta: #FFC20E;
+  --cta-ink: #1D2125;
 
-  --positive: oklch(0.70 0.13 150);
-  --negative: oklch(0.66 0.17 25);
+  --positive: #4FD1A1;
+  --negative: #FF8A50;
+
+  --asphalt: #0F1214;
+  --asphalt-raised: #1D2125;
+  --asphalt-hover: #2A2F34;
+  --concrete: #15181B;
+  --steel: #2A2F34;
+  --highway: #4FD1A1;
+  --heads-up: #FF8A50;
+  --gravel: #A9B0B7;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), "DM Sans", system-ui, -apple-system, sans-serif;
 }
+
+/* Display type: condensed, heavy, caps. Headlines and numbers only. */
+.font-display, .disp {
+  font-family: var(--font-heading), "Bricolage Grotesque", system-ui, sans-serif;
+  font-stretch: 75%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+/* Links in running text: asphalt with a center-line underline */
+.prose-bbfm a, .link-signal {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+/* The road: asphalt strip with a yellow center line */
+.road {
+  background-color: var(--asphalt);
+  background-image: repeating-linear-gradient(90deg, var(--signal) 0 12px, transparent 12px 24px);
+  background-size: 100% 3px;
+  background-position: 0 center;
+  background-repeat: no-repeat;
+}
+
+/* Ticker: scenery drifting by */
+@keyframes bbfm-ride { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { display: flex; gap: 44px; width: max-content; animation: bbfm-ride 38s linear infinite; }
+
+/* Fit Check bike riding along the route */
+.route-bike { transition: left 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.route-done { transition: width 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
 
 * {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -139,17 +209,19 @@ body {
 /* ── CTA lift on hover ──────────────────────── */
 .cta-primary {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 2px solid var(--asphalt);
 }
 .cta-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px oklch(0.23 0.095 12 / 0.25);
+  box-shadow: 0 4px 12px rgb(29 33 37 / 0.25);
 }
 .dark .cta-primary:hover {
   box-shadow: 0 4px 12px oklch(0 0 0 / 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hk-slide-in, .hk-rise { animation: none; }
+  .hk-slide-in, .hk-rise, .ticker-track { animation: none; }
+  .route-bike, .route-done { transition: none; }
   .cta-primary:hover, .quiz-option:hover { transform: none; box-shadow: none; filter: none; }
   * { transition: none !important; }
 }
@@ -174,7 +246,7 @@ body {
   border: 2px solid var(--card-bg);
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 2px 6px oklch(0.23 0.095 12 / 0.25);
+  box-shadow: 0 2px 6px rgb(29 33 37 / 0.25);
   transition: transform 0.1s ease-in-out, background-color 0.2s ease;
 }
 .harkuhh-slider::-webkit-slider-thumb:hover {
@@ -188,7 +260,7 @@ body {
   border: 2px solid var(--card-bg);
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 2px 6px oklch(0.23 0.095 12 / 0.25);
+  box-shadow: 0 2px 6px rgb(29 33 37 / 0.25);
   transition: transform 0.1s ease-in-out, background-color 0.2s ease;
 }
 .harkuhh-slider::-moz-range-thumb:hover {
@@ -243,7 +315,7 @@ body {
   font-size: 14px;
   color: var(--foreground);
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%237c2238' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%231D2125' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 16px;

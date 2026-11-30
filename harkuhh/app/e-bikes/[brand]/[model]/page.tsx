@@ -208,7 +208,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
         <div className="bg-[var(--card-bg)] rounded-xl border border-[var(--border)] p-6 mb-8">
           <div className="flex items-baseline justify-between mb-6">
             <h2 className="text-xl font-bold text-[var(--foreground)]">Scores</h2>
-            <Link href="/how-we-score" className="text-xs text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
+            <Link href="/how-we-check" className="text-xs text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
               How we score →
             </Link>
           </div>

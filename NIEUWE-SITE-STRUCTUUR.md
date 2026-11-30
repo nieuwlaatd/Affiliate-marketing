@@ -273,3 +273,27 @@ Ontwerpcanvas met home, Fit Check (klikbaar), resultaten, mobiel, stijlbord en d
 - **Layout:** de linkerbalk (asfalt) staat altijd in beeld, met het menu en "Your ride" (de antwoorden van de Fit Check, die als filters werken). Op de telefoon wordt het een strip met chips plus een vaste onderbalk.
 - **De flow van het rijden:** de route van de Fit Check is een asfaltweg met een gele middenstreep die meegroeit terwijl het fietsje naar de volgende halte rijdt. De range is dezelfde weg, met jouw rit in signaaloranje. De tickerband trekt voorbij als landschap, en secties zijn mijlpalen.
 - **Beweging:** knoppen tillen 2 px op, en bij `prefers-reduced-motion` staat alles stil.
+
+---
+
+## 12. Status fase 1 (2026-11-30, branch `claude/seo-recovery-analysis-31622c`, niet live)
+
+**Gebouwd**
+- Designtokens "Asphalt and Signal" in `app/globals.css`. Oude tokennamen (bordeaux, gold) blijven bestaan, zodat bestaande pagina's automatisch meekleuren. Fonts Bricolage Grotesque en DM Sans via `next/font`.
+- App-shell: een vaste linkerbalk (`components/shell/Rail.tsx`) met menu en "Your ride". Op mobiel een topbalk met een chip-strip en een menupaneel (`MobileNav.tsx`).
+- "Your ride"-store (`lib/ride-context.tsx`, localStorage via `useSyncExternalStore`) en de antwoorden (`lib/ride.ts`).
+- De Fit Check op `/fit-check`: drie vragen, en de route groeit mee terwijl het fietsje meerijdt.
+- `/fit-check/results` (noindex): matching en checks (`lib/fit.ts`). De checks zijn payload, lengte, accu, garantie, legaliteit per staat en gewicht. Daarbij de range als weg, verfijnen (staat, afstand, frame, throttle, tiener, trap) en "Why not the cheapest one?".
+- Nieuwe homepage, en `/how-we-check` (vervangt how-we-score; 308 vanaf `/how-we-test` en `/how-we-score`).
+- `/e-bikes/quiz` geeft een 308 naar `/fit-check`; de oude quiz (HomeFunnel) is verwijderd.
+- Noindex: 9 van de 12 `/best`-pagina's (de drie budgetlijsten blijven geïndexeerd tot de "Cheap e-bikes you can trust"-gids er is) en 2 blogposts. De sitemap gaat van 36 naar 25 URL's.
+- PostHog-events per stap: `fitcheck_started`, `fitcheck_answered`, `fitcheck_results_shown`, `fitcheck_refined`.
+- Nieuwe optionele datavelden: `battery_cert`, `battery_cert_source`, `payload_source`, `checks_verified_at`. Zonder die kolommen in Supabase toont de site "not verified yet".
+
+**Bewust nog niet gedaan (wacht op data of op een beslissing van Dylan)**
+- Hub 1 "Cheap e-bikes you can trust": hiervoor moeten eerst accucertificering en garantie per merk handmatig gecontroleerd worden (fase 0).
+- `/about` met naam en gezicht: beslissing 1 in §10.
+- Shortlist opslaan en e-mail versturen: volgt in de volgende stap.
+- Hernoemen van `/e-bikes/overzicht` naar `/bikes` en `/e-bikes/vergelijk` naar `/compare`: uitgesteld, omdat dat veel links raakt en op een onderdrukt domein niets oplevert.
+- `/stores` noindex.
+- Supabase-kolommen voor de checks aanmaken.

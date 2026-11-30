@@ -64,7 +64,7 @@ In the US, e-bikes fall into three classes:
 - **Class 2:** Pedal-assist plus throttle, up to 20 mph. Great if you want a boost from a stop or up a hill without pedaling.
 - **Class 3:** Pedal-assist only, up to 28 mph. Fastest legal option, ideal for longer commutes. Restricted from some multi-use paths.
 
-Not sure which class you need? Take our [Find My E-Bike quiz](/e-bikes/quiz) and we'll match you.
+Not sure which class you need? Take our [60-second Fit Check](/fit-check) and we'll match you.
 
 ## Frame type matters more than you think
 
@@ -86,7 +86,7 @@ Not sure which class you need? Take our [Find My E-Bike quiz](/e-bikes/quiz) and
 
 Don't overthink it. The best e-bike is the one that matches your actual riding, not the one with the most impressive spec sheet.
 
-Use our [Find My E-Bike quiz](/e-bikes/quiz) to get a personalized top-3 in 60 seconds, or [browse all e-bikes](/e-bikes/overzicht) with filters.
+Use our [60-second Fit Check](/fit-check) to get a personalized top-3 in 60 seconds, or [browse all e-bikes](/e-bikes/overzicht) with filters.
 `,
   },
   {
@@ -142,7 +142,7 @@ When in doubt, check your local municipality's e-bike ordinance or ask at a near
 
 ## Which class should you pick?
 
-If you're still unsure, our [Find My E-Bike quiz](/e-bikes/quiz) factors in your riding style and routes to recommend the right class. Or compare [all Class 3 e-bikes](/best/class-3-ebikes) if speed is your priority.
+If you're still unsure, our [60-second Fit Check](/fit-check) factors in your riding style and routes to recommend the right class. Or compare [all Class 3 e-bikes](/best/class-3-ebikes) if speed is your priority.
 `,
   },
   {
@@ -210,7 +210,7 @@ Two numbers matter:
 
 Don't buy an e-bike based on the marketing range. Look at battery capacity (Wh), check our practical range estimates, and think about your actual riding conditions.
 
-Need help picking a bike with enough range? Our [Find My E-Bike quiz](/e-bikes/quiz) asks about your typical distance and recommends bikes that can handle it.
+Need help picking a bike with enough range? Our [60-second Fit Check](/fit-check) asks about your typical distance and recommends bikes that can handle it.
 `,
   },
   {
@@ -265,7 +265,7 @@ In wet conditions and when riding at speed, hydraulic discs provide dramatically
 
 We rank the [best commuter e-bikes](/best/commuter-ebikes) using our scoring model that weighs range, comfort, build quality, and value. The list updates as we add new bikes.
 
-If your commute has specific constraints (budget, hills, storage), take our [Find My E-Bike quiz](/e-bikes/quiz) for a personalized recommendation.
+If your commute has specific constraints (budget, hills, storage), take our [60-second Fit Check](/fit-check) for a personalized recommendation.
 `,
   },
   {
@@ -531,7 +531,7 @@ Look for a 330+ lb payload rating first, then torque. At 250 lbs you have less m
 
 Prioritize payload capacity and braking power above everything else. A bike that handles your weight safely and stops confidently is worth more than one with flashy specs that was not designed for heavier riders.
 
-Browse our [all e-bikes overview](/e-bikes/overzicht) and filter by weight capacity, or take the [Find My E-Bike quiz](/e-bikes/quiz) where we factor in your body weight to match you with capable bikes. You can also check our picks for [best e-bikes under $1,500](/best/ebikes-under-1500), several of which carry 330 lb payloads. For riders who want the widest contact patch and most stability, see our dedicated [best fat tire e-bikes](/best/fat-tire-ebikes) list. And if range anxiety is your main concern due to higher energy consumption at heavier body weights, our [best long-range e-bikes](/best/long-range-ebikes) roundup focuses on bikes with 50+ miles of real-world range.
+Browse our [all e-bikes overview](/e-bikes/overzicht) and filter by weight capacity, or take the [60-second Fit Check](/fit-check) where we factor in your body weight to match you with capable bikes. You can also check our picks for [best e-bikes under $1,500](/best/ebikes-under-1500), several of which carry 330 lb payloads. For riders who want the widest contact patch and most stability, see our dedicated [best fat tire e-bikes](/best/fat-tire-ebikes) list. And if range anxiety is your main concern due to higher energy consumption at heavier body weights, our [best long-range e-bikes](/best/long-range-ebikes) roundup focuses on bikes with 50+ miles of real-world range.
 `,
   },
   {
@@ -646,7 +646,7 @@ Rear hub motors are better for hills than front hub motors. The weight shift on 
 
 For everyday hill riding, the [DUOTTS S26 AWD](/e-bikes/duotts/duotts-s26) delivers the best value -- dual motors, genuine climbing power, under $1,300. For serious hills or mountain terrain, the [Eunorau Defender-S](/e-bikes/eunorau/eunorau-defender-s-fat-hs) mid-drive is the strongest performer in our catalog.
 
-Browse [all e-bikes sorted by torque](/e-bikes/overzicht) to compare climbing power directly, or take the [Find My E-Bike quiz](/e-bikes/quiz) -- it factors in your terrain type and recommends bikes with the right motor for your routes. If you also want traction on loose surfaces, our [best fat tire e-bikes](/best/fat-tire-ebikes) list covers the models that combine high torque with 4-inch tires for confident climbing on gravel, dirt and packed snow.
+Browse [all e-bikes sorted by torque](/e-bikes/overzicht) to compare climbing power directly, or take the [60-second Fit Check](/fit-check) -- it factors in your terrain type and recommends bikes with the right motor for your routes. If you also want traction on loose surfaces, our [best fat tire e-bikes](/best/fat-tire-ebikes) list covers the models that combine high torque with 4-inch tires for confident climbing on gravel, dirt and packed snow.
 `,
   },
   {
@@ -724,7 +724,7 @@ Be honest with yourself about these scenarios:
 
 An e-bike is worth it if it replaces car trips. The more trips it replaces, the faster it pays for itself. Even at the recreation-only level, it is a better value than most fitness equipment because you will actually use it.
 
-Not sure where to start? Our [Find My E-Bike quiz](/e-bikes/quiz) matches you with bikes based on your budget, commute, and terrain. Or browse our [best e-bikes under $1,000](/best/ebikes-under-1000) for affordable starting points.
+Not sure where to start? Our [60-second Fit Check](/fit-check) matches you with bikes based on your budget, commute, and terrain. Or browse our [best e-bikes under $1,000](/best/ebikes-under-1000) for affordable starting points.
 `,
   },
   {
@@ -788,7 +788,7 @@ If you ride bike paths or want a throttle for starting from stops: **Class 2 (20
 
 If you want the fewest legal restrictions and a natural ride feel: **Class 1 (20 mph)**
 
-Not sure? The [Find My E-Bike quiz](/e-bikes/quiz) factors in your commute distance and riding style to recommend the right class. Or [compare all e-bikes](/e-bikes/overzicht) side by side and filter by class.
+Not sure? The [60-second Fit Check](/fit-check) factors in your commute distance and riding style to recommend the right class. Or [compare all e-bikes](/e-bikes/overzicht) side by side and filter by class.
 `,
   },
   {
@@ -875,7 +875,7 @@ Ask yourself three questions:
 
 If none of those filters apply clearly, try both frames at a dealer or rental shop before buying. The mounting difference is immediately obvious in person and often settles the decision on the spot.
 
-Not sure which specific bike to get? Take the [Find My E-Bike quiz](/e-bikes/quiz) to get a top-3 personalized to your commute distance, terrain and riding style in 60 seconds.
+Not sure which specific bike to get? Take the [60-second Fit Check](/fit-check) to get a top-3 personalized to your commute distance, terrain and riding style in 60 seconds.
 `,
   },
   {

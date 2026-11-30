@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog-data';
+import { INDEXABLE_BEST, NOINDEX_POSTS } from '@/lib/seo-index';
 
 const SITE_URL = 'https://bestbikeforme.com';
 
@@ -34,17 +35,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/e-bikes/overzicht`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${SITE_URL}/e-bikes/vergelijk`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${SITE_URL}/stores`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE_URL}/e-bikes/quiz`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE_URL}/fit-check`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${SITE_URL}/how-we-score`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/how-we-check`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/affiliate-disclosure`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/disclaimer`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
-  const bestRoutes: MetadataRoute.Sitemap = BEST_CATEGORIES.map((c) => ({
+  const bestRoutes: MetadataRoute.Sitemap = BEST_CATEGORIES.filter((c) => INDEXABLE_BEST.includes(c)).map((c) => ({
     url: `${SITE_URL}/best/${c}`,
     lastModified: now,
     changeFrequency: 'weekly',
@@ -53,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Echte publicatie/update-datums: Google vertrouwt lastmod alleen als die
   // niet bij elke build verspringt, en pikt nieuwe posts dan sneller op.
-  const blogRoutes: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
+  const blogRoutes: MetadataRoute.Sitemap = getAllPosts().filter((post) => !NOINDEX_POSTS.includes(post.slug)).map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.updatedAt ?? post.publishedAt),
     changeFrequency: 'monthly',

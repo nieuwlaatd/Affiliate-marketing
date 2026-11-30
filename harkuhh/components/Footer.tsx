@@ -47,7 +47,7 @@ export default function Footer() {
           <div>
             <h3 className="text-sm font-semibold text-[var(--foreground)]">Tools</h3>
             <nav className="mt-3 flex flex-col gap-2">
-              <Link href="/e-bikes/quiz" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bike Finder Quiz</Link>
+              <Link href="/fit-check" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Fit Check</Link>
               <Link href="/e-bikes/overzicht" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">All E-Bikes</Link>
               <Link href="/e-bikes/vergelijk" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Compare E-Bikes</Link>
               <Link href="/stores" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Find a Dealer</Link>
@@ -63,7 +63,7 @@ export default function Footer() {
               <Link href="/blog/ebike-classes-explained" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bike Classes Explained</Link>
               <Link href="/blog/ebike-battery-range-guide" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Battery &amp; Range Guide</Link>
               <Link href="/blog/ebike-maintenance-tips" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Maintenance Tips</Link>
-              <Link href="/how-we-score" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">How We Score</Link>
+              <Link href="/how-we-check" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">How We Check</Link>
               <Link href="/about" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">About Us</Link>
             </nav>
           </div>
@@ -88,19 +88,19 @@ export default function Footer() {
             <p className="mt-2 text-sm text-[var(--muted)]">
               Get the best e-bike deals and price drops weekly in your inbox.
             </p>
-            <form onSubmit={handleSubscribe} className="mt-3 flex gap-2">
+            <form onSubmit={handleSubscribe} className="mt-3 flex gap-2 lg:flex-col">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@email.com"
                 required
-                className="h-10 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+                className="h-10 w-full min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none lg:flex-none"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="cta-primary h-10 rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-white disabled:opacity-50"
+                className="cta-primary h-10 shrink-0 rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-white disabled:opacity-50"
               >
                 {status === "loading" ? "..." : "Subscribe"}
               </button>
@@ -122,7 +122,7 @@ export default function Footer() {
           </p>
           <nav className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
             <Link href="/about" className="hover:text-[var(--foreground)]">About</Link>
-            <Link href="/how-we-score" className="hover:text-[var(--foreground)]">How We Score</Link>
+            <Link href="/how-we-check" className="hover:text-[var(--foreground)]">How We Check</Link>
             <Link href="/privacy" className="hover:text-[var(--foreground)]">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[var(--foreground)]">Terms of Service</Link>
             <Link href="/affiliate-disclosure" className="hover:text-[var(--foreground)]">Affiliate Disclosure</Link>

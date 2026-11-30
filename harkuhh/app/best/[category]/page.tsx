@@ -4,6 +4,7 @@ import Link from 'next/link';
 import BikeCard from '@/components/BikeCard';
 import SpecComparisonTable from '@/components/SpecComparisonTable';
 import { ShortlistProvider } from '@/lib/shortlist-context';
+import { INDEXABLE_BEST } from '@/lib/seo-index';
 import { getAllBikes } from '@/lib/ebike-data';
 import { EBike } from '@/lib/types';
 
@@ -526,6 +527,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   return {
     title: def.title,
     description: def.metaDescription,
+    ...(INDEXABLE_BEST.includes(def.slug) ? {} : { robots: { index: false, follow: true } }),
     alternates: { canonical: `/best/${def.slug}` },
     openGraph: { title: def.title, description: def.metaDescription, type: 'website' },
   };
@@ -586,7 +588,7 @@ export default async function BestCategoryPage({ params }: { params: Promise<{ c
         <div className="mt-6 p-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-sm text-[var(--muted)] max-w-3xl">
           <strong className="text-[var(--foreground)]">How we rank:</strong> every bike is scored on value,
           real-world range, power, comfort, build quality and versatility.{' '}
-          <Link href="/how-we-score" className="underline hover:text-[var(--foreground)] transition-colors">See our full methodology.</Link>{' '}
+          <Link href="/how-we-check" className="underline hover:text-[var(--foreground)] transition-colors">See our full methodology.</Link>{' '}
           We earn an affiliate commission if you buy through our links, but it never changes the ranking.
         </div>
 
@@ -656,7 +658,7 @@ export default async function BestCategoryPage({ params }: { params: Promise<{ c
         <div className="mt-16 text-center rounded-2xl p-10" style={{ backgroundColor: 'var(--bordeaux)' }}>
           <h2 className="text-2xl font-bold mb-3" style={{ color: 'var(--on-bordeaux)' }}>Not sure which one is right for you?</h2>
           <p className="mb-6" style={{ color: 'var(--muted-on-bordeaux)' }}>Take the 60-second quiz for a personalized top 3.</p>
-          <Link href="/e-bikes/quiz" className="cta-primary inline-flex px-7 py-3 font-bold rounded-lg" style={{ backgroundColor: 'var(--gold)', color: 'var(--cta-ink)' }}>
+          <Link href="/fit-check" className="cta-primary inline-flex px-7 py-3 font-bold rounded-lg" style={{ backgroundColor: 'var(--gold)', color: 'var(--cta-ink)' }}>
             Find My E-Bike →
           </Link>
         </div>

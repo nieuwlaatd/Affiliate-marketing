@@ -1,0 +1,74 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import ThemeToggle from '@/components/ThemeToggle';
+import Wordmark from './Wordmark';
+import RideSummary from './RideSummary';
+import { GUIDE_LINKS, PRIMARY_NAV } from './nav';
+
+function isActive(pathname: string, href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(href + '/');
+}
+
+/** Desktop app shell: menu and "Your ride" always on the left. */
+export default function Rail() {
+  const pathname = usePathname() ?? '/';
+
+  return (
+    <aside
+      aria-label="Main menu and your ride"
+      className="hidden lg:flex sticky top-0 h-screen w-[284px] shrink-0 flex-col gap-7 overflow-y-auto bg-[var(--asphalt)] px-[18px] py-6 text-[var(--on-asphalt)]"
+    >
+      <Link href="/" aria-label="BestBikeForMe home" className="px-2 text-[var(--on-asphalt)]">
+        <Wordmark />
+      </Link>
+
+      <nav aria-label="Primary" className="flex flex-col gap-1">
+        {PRIMARY_NAV.map((item) => {
+          const active = isActive(pathname, item.href);
+          const highlighted = active || (item.primary && pathname === '/');
+          return (
+            <div key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                className={
+                  highlighted
+                    ? 'flex items-center rounded-full bg-[var(--signal)] px-3.5 py-2.5 text-[15px] font-bold text-[var(--asphalt)]'
+                    : 'flex items-center rounded-full px-3.5 py-2.5 text-[15px] font-medium text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]'
+                }
+              >
+                {item.label}
+              </Link>
+              {item.href === '/blog' && (
+                <div className="flex flex-col pl-6">
+                  {GUIDE_LINKS.map((g) => (
+                    <Link
+                      key={g.href}
+                      href={g.href}
+                      className="py-1.5 text-sm text-[var(--on-asphalt-muted)] hover:text-[var(--on-asphalt)]"
+                    >
+                      {g.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+
+      <RideSummary />
+
+      <div className="mt-auto flex items-center justify-between gap-2 px-1 text-sm text-[var(--on-asphalt-muted)]">
+        <div className="flex gap-4">
+          <Link href="/about" className="hover:text-[var(--on-asphalt)]">About</Link>
+          <Link href="/affiliate-disclosure" className="hover:text-[var(--on-asphalt)]">Disclosure</Link>
+        </div>
+        <ThemeToggle />
+      </div>
+    </aside>
+  );
+}

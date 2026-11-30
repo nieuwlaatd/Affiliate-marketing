@@ -63,7 +63,7 @@ export default function AboutPage() {
               <strong>One consistent scoring method.</strong> Every bike is rated
               on the same six axes, so a score means the same thing across brands.
               See exactly how on our{' '}
-              <Link href="/how-we-score">how we score</Link> page.
+              <Link href="/how-we-check">how we check</Link> page.
             </li>
             <li>
               <strong>Real-world range, not lab numbers.</strong> We show the range
@@ -72,8 +72,7 @@ export default function AboutPage() {
             </li>
             <li>
               <strong>Independence first.</strong> We are reader-supported through
-              affiliate links, but commissions never change a ranking. Several
-              bikes we recommend earn us nothing.
+              affiliate links, but commissions never change a ranking.
             </li>
             <li>
               <strong>Tools, not just lists.</strong> Filter the full catalog,
@@ -105,7 +104,7 @@ export default function AboutPage() {
             there is no favorite brand, no advertiser pressure and no reviewer
             bias; and the catalog and prices are kept current far more often than a
             small human team could manage. The method itself is documented on our{' '}
-            <Link href="/how-we-score">how we score</Link> page so you can see
+            <Link href="/how-we-check">how we check</Link> page so you can see
             exactly how a ranking is reached.
           </p>
           <p>
@@ -127,7 +126,7 @@ export default function AboutPage() {
           <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">Find your e-bike</h2>
           <p className="text-sm text-[var(--muted)] mb-4">Get a personalized top 3 in 60 seconds, or browse every bike we have scored.</p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <Link href="/e-bikes/quiz" className="cta-primary inline-flex px-6 py-2.5 font-bold rounded-lg" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
+            <Link href="/fit-check" className="cta-primary inline-flex px-6 py-2.5 font-bold rounded-lg" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
               Take the quiz →
             </Link>
             <Link href="/e-bikes/overzicht" className="inline-flex px-6 py-2.5 font-bold rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)]">
