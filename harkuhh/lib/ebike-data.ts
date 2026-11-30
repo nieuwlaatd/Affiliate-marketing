@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { EBike } from './types';
+import catalogSnapshot from '@/data/catalog-snapshot.json';
 
 /**
  * Multi-affiliate URL tagging system.
@@ -173,6 +174,18 @@ function withAffiliateTag(urlStr: string | null | undefined, brand?: string): st
   return urlStr;
 }
 
+/**
+ * Rider height is stored in inches, but some scraped rows (ENGWE, 2026-11)
+ * hold centimeters (152 to 198). No adult rider is over 96 inches tall, so a
+ * value above 96 is centimeters: convert it instead of telling a 5'10" rider
+ * the bike is "made for 12'8" to 15'9"".
+ */
+function riderHeightInches(v: unknown): number | undefined {
+  const n = Number(v);
+  if (!v || !Number.isFinite(n) || n <= 0) return undefined;
+  return n > 96 ? Math.round(n / 2.54) : n;
+}
+
 export function mapRowToEBike(row: Record<string, unknown>): EBike {
   const brand = row.brand as string;
   return {
@@ -187,7 +200,7 @@ export function mapRowToEBike(row: Record<string, unknown>): EBike {
     images: (row.images as string[]) || [],
     motorType: (row.motor_type as EBike['motorType']) || 'rear-hub',
     // "Hub" / "Mid-drive" are leftover motor-type placeholders, not real brand
-    // names (see harkuhh/SEO-LOG.md run 62) -- treat them as unset so the UI
+    // names (SEO-LOG.md run 62, in git history) -- treat them as unset so the UI
     // doesn't show a redundant or blank "Motor brand" row.
     motorBrand: ['Hub', 'Mid-drive'].includes(row.motor_brand as string)
       ? undefined
@@ -229,11 +242,15 @@ export function mapRowToEBike(row: Record<string, unknown>): EBike {
     shipsToUs: (row.ships_to_us as boolean) ?? true,
     available: (row.available as boolean) ?? true,
     warrantyYears: row.warranty_years as number,
+    batteryCert: (row.battery_cert as EBike['batteryCert']) || undefined,
+    batteryCertSource: (row.battery_cert_source as string) || undefined,
+    payloadSource: (row.payload_source as string) || undefined,
+    checksVerifiedAt: (row.checks_verified_at as string) || undefined,
     description: row.description as string,
     highlights: (row.highlights as string[]) || [],
     availableFrameSizes: (row.available_frame_sizes as number[]) || [],
-    minRiderHeight: row.min_rider_height as number,
-    maxRiderHeight: row.max_rider_height as number,
+    minRiderHeight: riderHeightInches(row.min_rider_height),
+    maxRiderHeight: riderHeightInches(row.max_rider_height),
     dimensions: row.dimensions as EBike['dimensions'],
     fullSpecs: row.full_specs as Record<string, string>,
   };
@@ -246,28 +263,53 @@ function supabase() {
   );
 }
 
+/**
+ * Without Supabase env (Vercel Preview deployments, a fresh clone) or when a
+ * query fails, read data/catalog-snapshot.json: the full `ebikes` table as
+ * raw rows (refresh with `npm run catalog:snapshot`). It holds every bike
+ * that ever had a page, so the 301s from the old /e-bikes/[brand]/[model]
+ * URLs never end on a 404. Production has the env vars and reads Supabase.
+ */
+function hasSupabaseEnv(): boolean {
+  return !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+}
+
+let warned = false;
+function snapshotBikes(reason: string): EBike[] {
+  if (!warned) {
+    console.warn(`[ebike-data] ${reason}: using data/catalog-snapshot.json`);
+    warned = true;
+  }
+  return (catalogSnapshot as Record<string, unknown>[]).map(mapRowToEBike);
+}
+
 export async function getAllBikes(): Promise<EBike[]> {
+  if (!hasSupabaseEnv()) return snapshotBikes('Supabase env missing');
   const { data, error } = await supabase()
     .from('ebikes')
     .select('*')
     .order('score_overall', { ascending: false });
 
-  if (error) {
-    console.error('Error fetching ebikes:', error);
-    return [];
+  if (error || !data?.length) {
+    if (error) console.error('Error fetching ebikes:', error);
+    return snapshotBikes('Supabase query failed');
   }
-  return (data || []).map(mapRowToEBike);
+  return data.map(mapRowToEBike);
 }
 
 export async function getBikeBySlug(slug: string): Promise<EBike | undefined> {
+  if (!hasSupabaseEnv()) return snapshotBikes('Supabase env missing').find((b) => b.slug === slug);
   const { data, error } = await supabase()
     .from('ebikes')
     .select('*')
     .eq('slug', slug)
-    .single();
+    .maybeSingle();
 
-  if (error || !data) return undefined;
-  return mapRowToEBike(data);
+  if (data) return mapRowToEBike(data);
+  // A failed query, or a row that was removed from the table: the snapshot
+  // still knows the bike, so its old URL keeps working.
+  if (error) console.error('Error fetching ebike:', error);
+  return (catalogSnapshot as Record<string, unknown>[]).filter((r) => r.slug === slug).map(mapRowToEBike)[0];
 }
 
 export async function getSimilarBikes(bike: EBike, count: number = 3): Promise<EBike[]> {

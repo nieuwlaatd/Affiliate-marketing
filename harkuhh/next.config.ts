@@ -38,22 +38,25 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
+    // URLs in plain English (2026-11-30). Old Dutch slugs (overzicht, vergelijk,
+    // fietsen) and the old /e-bikes/* paths redirect with an explicit 301.
+    // Full old-to-new URL map: NIEUWE-SITE-STRUCTUUR.md (repo root).
     return [
-      {
-        source: '/fietsen',
-        destination: '/e-bikes',
-        permanent: true,
-      },
-      {
-        source: '/fietsen/:path*',
-        destination: '/e-bikes/:path*',
-        permanent: true,
-      },
-      {
-        source: '/compare',
-        destination: '/e-bikes/vergelijk',
-        permanent: true,
-      },
+      { source: '/fietsen', destination: '/bikes', statusCode: 301 },
+      { source: '/fietsen/:path*', destination: '/bikes/:path*', statusCode: 301 },
+      { source: '/e-bikes', destination: '/bikes', statusCode: 301 },
+      { source: '/e-bikes/overzicht', destination: '/bikes', statusCode: 301 },
+      { source: '/e-bikes/vergelijk', destination: '/compare', statusCode: 301 },
+      // BestBikeForMe 2.0: the 6-question quiz became the 3-question Fit Check
+      { source: '/e-bikes/quiz', destination: '/fit-check', statusCode: 301 },
+      { source: '/e-bikes/:brand/:model', destination: '/bikes/:brand/:model', statusCode: 301 },
+      // Old brand-only or unknown /e-bikes/* paths never had a page: send them to Browse.
+      { source: '/e-bikes/:path*', destination: '/bikes', statusCode: 301 },
+      // Folded into the e-bike laws guide (2026-11-30)
+      { source: '/blog/ebike-classes-explained', destination: '/blog/ebike-laws', statusCode: 301 },
+      { source: '/blog/how-fast-do-ebikes-go', destination: '/blog/ebike-laws', statusCode: 301 },
+      { source: '/how-we-test', destination: '/how-we-check', statusCode: 301 },
+      { source: '/how-we-score', destination: '/how-we-check', statusCode: 301 },
     ];
   },
   async headers() {

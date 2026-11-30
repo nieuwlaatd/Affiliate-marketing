@@ -1,17 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import AsyncLabel from "./AsyncLabel";
+import { useDelayedPending } from "@/lib/use-delayed-pending";
+import { haptic } from "@/lib/haptics";
+import { Icon } from "./Icon";
 import { createClient } from "@/lib/supabase/client";
-import Logo from "./Logo";
+import Wordmark from "./shell/Wordmark";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error" | "invalid">("idle");
+  // Async-knop: meteen uit, spinner pas na 300ms, dan minstens 500ms (DESIGN.md 8.5).
+  const busy = useDelayedPending(status === "loading");
+  const [shaking, setShaking] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
 
   async function handleSubscribe(e: React.FormEvent) {
     e.preventDefault();
-    if (!email) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setStatus("invalid");
+      setShaking(true);
+      haptic("error");
+      input.current?.focus();
+      return;
+    }
     setStatus("loading");
     try {
       const supabase = createClient();
@@ -37,9 +51,11 @@ export default function Footer() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div>
-            <Logo className="h-12 w-auto text-[var(--foreground)]" />
+            <Link href="/" aria-label="BestBikeForMe home" className="inline-flex text-[var(--foreground)]">
+              <Wordmark size="lg" />
+            </Link>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              Unbiased, data-driven e-bike reviews and comparison tools to help you find the right electric bike.
+              Independent e-bike comparisons and a Fit Check on specs, payload, battery safety and your state&apos;s rules, so you find the bike that fits you.
             </p>
           </div>
 
@@ -47,11 +63,10 @@ export default function Footer() {
           <div>
             <h3 className="text-sm font-semibold text-[var(--foreground)]">Tools</h3>
             <nav className="mt-3 flex flex-col gap-2">
-              <Link href="/e-bikes/quiz" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bike Finder Quiz</Link>
-              <Link href="/e-bikes/overzicht" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">All E-Bikes</Link>
-              <Link href="/e-bikes/vergelijk" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Compare E-Bikes</Link>
+              <Link href="/fit-check" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Fit Check</Link>
+              <Link href="/bikes" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">All E-Bikes</Link>
+              <Link href="/compare" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Compare E-Bikes</Link>
               <Link href="/stores" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Find a Dealer</Link>
-              <Link href="/best-ebikes" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bikes by State</Link>
             </nav>
           </div>
 
@@ -61,10 +76,10 @@ export default function Footer() {
             <nav className="mt-3 flex flex-col gap-2">
               <Link href="/blog" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">All Articles</Link>
               <Link href="/blog/how-to-choose-an-electric-bike" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Buyer&apos;s Guide</Link>
-              <Link href="/blog/ebike-classes-explained" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bike Classes Explained</Link>
+              <Link href="/blog/ebike-laws" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bike Classes Explained</Link>
               <Link href="/blog/ebike-battery-range-guide" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Battery &amp; Range Guide</Link>
               <Link href="/blog/ebike-maintenance-tips" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Maintenance Tips</Link>
-              <Link href="/how-we-test" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">How We Test</Link>
+              <Link href="/how-we-check" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">How We Check</Link>
               <Link href="/about" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">About Us</Link>
             </nav>
           </div>
@@ -87,31 +102,45 @@ export default function Footer() {
           <div>
             <h3 className="text-sm font-semibold text-[var(--foreground)]">Newsletter</h3>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              Get the best e-bike deals and price drops weekly in your inbox.
+              New checks, rule changes and price drops worth knowing. Unsubscribe anytime.
             </p>
-            <form onSubmit={handleSubscribe} className="mt-3 flex gap-2">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@email.com"
-                required
-                className="h-10 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
-              />
-              <button
-                type="submit"
-                disabled={status === "loading"}
-                className="cta-primary h-10 rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-white disabled:opacity-50"
-              >
-                {status === "loading" ? "..." : "Subscribe"}
-              </button>
-            </form>
-            {status === "success" && (
-              <p className="mt-2 text-sm text-[var(--accent)]">You&apos;re subscribed!</p>
+            {status === "success" ? (
+              <p role="status" className="mt-3 flex items-start gap-2 text-sm font-semibold text-[var(--foreground)]">
+                <Icon name="check" size={18} style={{ color: "var(--highway)" }} />
+                You are on the list. Want alerts for one bike? Save it, then turn on price alerts.
+              </p>
+            ) : (
+              <form onSubmit={handleSubscribe} noValidate className="mt-3 flex flex-wrap gap-2 lg:flex-col">
+                <label htmlFor="footer-email" className="sr-only">Email address</label>
+                <input
+                  ref={input}
+                  id="footer-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (status === "invalid") setStatus("idle");
+                  }}
+                  onAnimationEnd={() => setShaking(false)}
+                  aria-invalid={status === "invalid" || undefined}
+                  aria-describedby="footer-email-msg"
+                  placeholder="you@email.com"
+                  className={`${shaking ? "shake " : ""}min-h-12 w-full min-w-0 flex-[1_1_180px] rounded-[10px] border-2 bg-[var(--background)] px-3 text-base placeholder:text-[var(--muted)] focus:border-[var(--asphalt)] lg:flex-none ${status === "invalid" ? "border-[var(--heads-up)]" : "border-[var(--border)]"}`}
+                />
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="press inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 text-sm font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)] disabled:opacity-50"
+                >
+                  <AsyncLabel busy={busy} busyText="Signing up...">Sign me up</AsyncLabel>
+                </button>
+              </form>
             )}
-            {status === "error" && (
-              <p className="mt-2 text-sm text-red-500">Something went wrong. Please try again.</p>
-            )}
+            <p id="footer-email-msg" aria-live="polite" className="mt-2 text-sm font-semibold text-[var(--foreground)]">
+              {status === "invalid" && "That email does not look right. Check it, for example name@gmail.com."}
+              {status === "error" && "Something went wrong on our side. Try again in a minute."}
+            </p>
           </div>
         </div>
 
@@ -123,7 +152,7 @@ export default function Footer() {
           </p>
           <nav className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
             <Link href="/about" className="hover:text-[var(--foreground)]">About</Link>
-            <Link href="/how-we-test" className="hover:text-[var(--foreground)]">How We Test</Link>
+            <Link href="/how-we-check" className="hover:text-[var(--foreground)]">How We Check</Link>
             <Link href="/privacy" className="hover:text-[var(--foreground)]">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[var(--foreground)]">Terms of Service</Link>
             <Link href="/affiliate-disclosure" className="hover:text-[var(--foreground)]">Affiliate Disclosure</Link>

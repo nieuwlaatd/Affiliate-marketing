@@ -139,6 +139,14 @@ export interface EBike {
   available?: boolean;
   warrantyYears?: number;
 
+  /** Fit Check trust data (BestBikeForMe 2.0). Filled by hand from brand
+   *  documents, never generated. Undefined = not verified yet, and the UI
+   *  must say so. */
+  batteryCert?: 'ul2849' | 'ul2271' | 'claimed' | 'none-found';
+  batteryCertSource?: string;
+  payloadSource?: string;
+  checksVerifiedAt?: string; // ISO date of the last manual check
+
   description: string;
   highlights: string[];
   availableFrameSizes?: number[];

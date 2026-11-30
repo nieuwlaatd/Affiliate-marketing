@@ -29,7 +29,7 @@ export default function AffiliateDisclosurePage() {
 
           <h2>What links are affiliate links?</h2>
           <p>
-            On our product pages, you will see buttons like "Check best price" and "Visit official site." These are affiliate links. They take you to the brand's website with a tracking parameter that tells the brand you came from Best Bike For Me.
+            On our Fit Check results, saved bikes and bike pages you will see buttons like "Check price" and "Check best price." These are affiliate links. They take you to the brand's website with a tracking parameter that tells the brand you came from Best Bike For Me.
           </p>
           <p>
             When you click an affiliate link, the brand or affiliate network may place a cookie on your browser. If you make a purchase within a certain time window (typically 30 to 90 days, depending on the program), we receive a commission.
@@ -37,10 +37,10 @@ export default function AffiliateDisclosurePage() {
 
           <h2>How affiliate partnerships affect our content</h2>
           <p>
-            <strong>They don't affect our rankings.</strong> Every e-bike on our site is scored using the same data-driven methodology. We evaluate range, motor performance, build quality, comfort, versatility, and value for money. A bike's position in our rankings is determined by these scores alone.
+            <strong>They don't affect our rankings.</strong> The Fit Check ranks bikes only by how well they fit your answers and how they do on our checks (payload, height, battery certification, warranty, the rules in your state). How much we might earn is not part of the ranking. See <Link href="/how-we-check">how we check</Link>.
           </p>
           <p>
-            We cover bikes from brands regardless of whether we have an affiliate relationship with them. If a brand does not offer an affiliate program, we still list their bikes and link to their website. We just don't earn anything when you click.
+            Whether a brand has an affiliate program does not decide whether a bike can be recommended. Today most bikes in our catalog come from brands we have an affiliate relationship with; we are adding more brands over time.
           </p>
           <p>
             We will never:

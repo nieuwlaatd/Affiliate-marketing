@@ -107,8 +107,9 @@ Use these fill colors to match the existing styling:
 ## Step 4: Verify & Test
 
 1. **Verify Supabase data**: Query the inserted bikes to confirm they exist
+   Then run `npm run catalog:snapshot` (in `harkuhh/`) and commit `data/catalog-snapshot.json`, so builds without Supabase know the new bikes.
 2. **Restart the dev server**: `next.config.ts` changes require a server restart
-3. **Check for runtime errors**: Load `/e-bikes/overzicht` and check for `next/image` hostname errors or 404s on images
+3. **Check for runtime errors**: Load `/bikes` and check for `next/image` hostname errors or 404s on images
 4. **Fix any issues** before reporting success
 
 ## Step 5: Report Results

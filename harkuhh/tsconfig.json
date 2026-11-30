@@ -31,11 +31,6 @@
     "**/*.mts"
   ],
   "exclude": [
-    "node_modules",
-    "map-bikes.ts",
-    "migrate.ts",
-    "test-db.ts",
-    "test-scrape.ts",
-    "update-specs.ts"
+    "node_modules"
   ]
 }

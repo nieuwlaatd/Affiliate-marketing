@@ -1,23 +1,24 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { ShortlistProvider } from '@/lib/shortlist-context';
 import { getAllBikes } from '@/lib/ebike-data';
-import VergelijkClient from '../e-bikes/vergelijk/VergelijkClient';
+import { STATES } from '@/lib/state-data';
+import type { StateRule } from '@/lib/ride';
+import CompareClient from './CompareClient';
 
 export const metadata: Metadata = {
   title: 'Compare E-Bikes Side by Side | Specs, Scores & Price',
   description:
-    'Compare up to 3 electric bikes side by side on motor, battery, range, weight, scores and price. Unbiased, data-driven reviews to help you pick.',
+    'Compare up to 3 electric bikes side by side on motor, battery, range, weight, scores and price, so you can pick the one that fits your ride.',
   alternates: { canonical: '/compare' },
 };
 
 export default async function ComparePage() {
   const allBikes = await getAllBikes();
+  const states: StateRule[] = STATES.map((s) => ({ abbr: s.abbreviation, name: s.name, classSystem: s.classSystem, licenseRequired: s.licenseRequired }));
+
   return (
-    <ShortlistProvider>
-      <Suspense>
-        <VergelijkClient initialBikes={allBikes} />
-      </Suspense>
-    </ShortlistProvider>
+    <Suspense>
+      <CompareClient initialBikes={allBikes} states={states} />
+    </Suspense>
   );
 }

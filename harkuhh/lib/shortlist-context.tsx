@@ -16,6 +16,8 @@ interface ShortlistContextType {
   removeFromShortlist: (slug: string) => void;
   isInShortlist: (slug: string) => boolean;
   clearShortlist: () => void;
+  /** Undo for clear: put the earlier list back. */
+  restoreShortlist: (list: ShortlistBike[]) => void;
 }
 
 const ShortlistContext = createContext<ShortlistContextType | undefined>(undefined);
@@ -57,9 +59,10 @@ export function ShortlistProvider({ children }: { children: React.ReactNode }) {
   const isInShortlist = (slug: string) => !!shortlist.find(s => s.slug === slug);
 
   const clearShortlist = () => setShortlist([]);
+  const restoreShortlist = (list: ShortlistBike[]) => setShortlist(list.slice(-3));
 
   return (
-    <ShortlistContext.Provider value={{ shortlist, isReady: isInitialized, addToShortlist, removeFromShortlist, isInShortlist, clearShortlist }}>
+    <ShortlistContext.Provider value={{ shortlist, isReady: isInitialized, addToShortlist, removeFromShortlist, isInShortlist, clearShortlist, restoreShortlist }}>
       {children}
     </ShortlistContext.Provider>
   );

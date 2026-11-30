@@ -47,3 +47,33 @@ export function trackBikeAddedToComparison(p: {
 }) {
   capture("bike_added_to_comparison", p);
 }
+
+// ── Fit Check (BestBikeForMe 2.0) ─────────────────────────────
+// Per-step events so we can see where visitors drop off. The old quiz only
+// sent quiz_completed, which made the funnel unreadable.
+
+export function trackFitCheckStarted(p: { entry: string }) {
+  capture("fitcheck_started", p);
+}
+
+export function trackFitCheckAnswered(p: { step: string; value: string | number }) {
+  capture("fitcheck_answered", p);
+}
+
+export function trackFitCheckResults(p: { n_results: number; in_budget: number; budget?: string; use?: string; state?: string }) {
+  capture("fitcheck_results_shown", p);
+}
+
+export function trackFitCheckRefined(p: { chip: string; value: string | number | boolean }) {
+  capture("fitcheck_refined", p);
+}
+
+// ── Saved bikes and price alerts ─────────────────────────────
+
+export function trackBikeSaved(p: { slug: string; brand: string; saved: boolean; source: string }) {
+  capture("bike_saved", p);
+}
+
+export function trackPriceAlertsSignup(p: { n_bikes: number; ok: boolean }) {
+  capture("price_alerts_signup", p);
+}

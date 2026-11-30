@@ -1,25 +1,27 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/lib/og';
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/blog-data';
 
 export const metadata: Metadata = {
   title: 'E-Bike Blog | Guides, Tips & Buying Advice',
   description:
-    'Expert guides, buying advice and maintenance tips to help you choose and enjoy the right electric bike. Updated weekly.',
+    'Plain-English guides to choosing and riding an e-bike: payload for heavy riders, real-world range, e-bike laws by state, and how to choose.',
   alternates: { canonical: '/blog' },
   openGraph: {
     title: 'E-Bike Blog | Guides, Tips & Buying Advice',
     description:
       'Expert guides, buying advice and maintenance tips for electric bikes.',
     type: 'website',
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
-const CATEGORY_COLORS: Record<string, string> = {
-  Guides: 'var(--accent)',
-  'Buying Advice': 'var(--gold, var(--accent))',
-  Tips: 'var(--accent)',
-};
+const FEATURED: { slug: string; href?: string; tag: string; title: string; body: string }[] = [
+  { slug: 'ebike-laws', href: '/blog/ebike-laws', tag: 'Rules', title: 'E-bike laws by state', body: 'The three classes, your state in one click, and when an "e-bike" is legally a motorcycle.' },
+  { slug: 'best-ebikes-for-heavy-riders', tag: 'Most read', title: 'Payload for heavy riders', body: 'Every major brand compared on how much weight it is rated to carry.' },
+  { slug: 'how-to-choose-an-electric-bike', tag: 'Start here', title: 'How to choose an e-bike', body: 'The numbers that matter, and the ones brands use to distract you.' },
+];
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();
@@ -37,114 +39,53 @@ export default function BlogIndexPage() {
     },
   };
 
+  const featured = FEATURED.filter((f) => f.href || posts.some((p) => p.slug === f.slug));
+  const rest = posts.filter((p) => !FEATURED.some((f) => f.slug === p.slug));
+
   return (
-    <div className="w-full bg-[var(--background)] min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
-      />
+    <div className="mx-auto flex max-w-[1180px] flex-col gap-8 px-4 py-8 sm:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
 
-      {/* Hero */}
-      <section
-        className="border-b border-[var(--border)] py-16"
-        style={{ backgroundColor: 'var(--surface)' }}
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p
-            className="text-xs font-semibold uppercase tracking-[0.18em] mb-3"
-            style={{ color: 'var(--accent)' }}
+      <div className="flex flex-col gap-3">
+        <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">Mile 2 · Know more</span>
+        <h1 className="font-display text-[clamp(48px,6vw,84px)]">Guides worth the read</h1>
+        <p className="max-w-[680px] text-[17px] leading-relaxed">
+          Plain-English guides to choosing and riding an e-bike, written around the questions people actually ask. We don&apos;t test-ride every bike, and we say so.
+        </p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        {featured.map((f, i) => (
+          <Link
+            key={f.slug}
+            href={f.href ?? '/blog/' + f.slug}
+            className={'flex min-h-[230px] flex-col gap-3 rounded-[18px] p-7 ' + (i === 0 ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : i === 1 ? 'border-2 border-[var(--asphalt)] bg-[var(--card-bg)]' : 'bg-[var(--surface)]')}
           >
-            The Blog
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[var(--foreground)]">
-            Guides, Tips & Buying Advice
-          </h1>
-          <p className="mt-3 text-lg text-[var(--muted)] max-w-2xl mx-auto">
-            Everything you need to know about choosing, riding and maintaining an electric bike.
-          </p>
-        </div>
-      </section>
+            <span className="self-start rounded-full bg-[var(--background)] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--foreground)]">{f.tag}</span>
+            <h2 className="font-display text-[34px]">{f.title}</h2>
+            <p className="text-[15px] leading-relaxed">{f.body}</p>
+            <span className="mt-auto font-bold underline decoration-[3px] underline-offset-4">Read the guide</span>
+          </Link>
+        ))}
+      </div>
 
-      {/* Posts grid */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {posts.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="group flex flex-col rounded-xl border border-[var(--border)] bg-[var(--card-bg)] overflow-hidden transition-shadow hover:shadow-lg"
-            >
-              {/* Color strip */}
-              <div
-                className="h-1.5 w-full"
-                style={{
-                  backgroundColor: CATEGORY_COLORS[post.category] ?? 'var(--accent)',
-                }}
-              />
-
-              <div className="flex-1 p-5">
-                <div className="flex items-center gap-2 mb-3">
-                  <span
-                    className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
-                    style={{
-                      backgroundColor: 'var(--accent-soft, var(--surface))',
-                      color: CATEGORY_COLORS[post.category] ?? 'var(--accent)',
-                    }}
-                  >
-                    {post.category}
-                  </span>
-                  <span className="text-xs text-[var(--muted)]">
-                    {post.readingTime} min read
-                  </span>
-                </div>
-
-                <h2 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors leading-snug">
-                  {post.title}
-                </h2>
-
-                <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed line-clamp-3">
-                  {post.description}
-                </p>
-              </div>
-
-              <div className="px-5 pb-4 pt-0">
-                <time className="text-xs text-[var(--muted)]" dateTime={post.publishedAt}>
-                  {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                    month: 'long',
-                    day: 'numeric',
-                    year: 'numeric',
-                  })}
-                </time>
-              </div>
+      <section aria-labelledby="all-guides" className="flex flex-col gap-4">
+        <h2 id="all-guides" className="font-display text-[40px]">All guides</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map((post) => (
+            <Link key={post.slug} href={'/blog/' + post.slug} className="flex flex-col gap-2 rounded-[16px] bg-[var(--card-bg)] p-5 hover:bg-[var(--surface)]">
+              <span className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">{post.category} · {post.readingTime} min</span>
+              <h3 className="text-lg font-bold leading-snug">{post.title}</h3>
+              <p className="line-clamp-3 text-sm leading-relaxed text-[var(--muted)]">{post.description}</p>
             </Link>
           ))}
         </div>
+      </section>
 
-        {/* Quiz CTA */}
-        <div
-          className="mt-16 text-center rounded-2xl p-10"
-          style={{ backgroundColor: 'var(--bordeaux, var(--surface))' }}
-        >
-          <h2
-            className="text-2xl font-bold mb-3"
-            style={{ color: 'var(--on-bordeaux, var(--foreground))' }}
-          >
-            Not sure which e-bike is right for you?
-          </h2>
-          <p
-            className="mb-6"
-            style={{ color: 'var(--muted-on-bordeaux, var(--muted))' }}
-          >
-            Take our 60-second quiz for a personalized top 3.
-          </p>
-          <Link
-            href="/e-bikes/quiz"
-            className="cta-primary inline-flex px-7 py-3 font-bold rounded-lg"
-            style={{ backgroundColor: 'var(--gold, var(--cta))', color: 'var(--cta-ink)' }}
-          >
-            Find My E-Bike →
-          </Link>
-        </div>
+      <section className="flex flex-col items-start gap-4 rounded-[20px] bg-[var(--asphalt)] p-8 text-[var(--on-asphalt)] sm:p-10">
+        <h2 className="font-display text-[clamp(32px,4vw,48px)]">Rather skip the reading?</h2>
+        <p className="text-[var(--on-asphalt-muted)]">Answer 3 questions and get 3 bikes that fit you, checked for payload, battery safety and your state&apos;s rules.</p>
+        <Link href="/fit-check" className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--cta)] px-6 font-bold text-[var(--cta-ink)]">Start the Fit Check</Link>
       </section>
     </div>
   );

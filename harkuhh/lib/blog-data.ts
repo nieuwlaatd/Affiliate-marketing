@@ -20,7 +20,7 @@ const POSTS: BlogPost[] = [
     publishedAt: '2026-05-15',
     readingTime: 12,
     coverAlt: 'Person test-riding an electric bike on a city street',
-    relatedSlugs: ['ebike-classes-explained', 'ebike-battery-range-guide'],
+    relatedSlugs: ['ebike-battery-range-guide'],
     content: `
 Buying an electric bike is one of the best decisions you can make for your commute, fitness and wallet. But with hundreds of models on the market, choosing the right one can feel overwhelming.
 
@@ -64,7 +64,7 @@ In the US, e-bikes fall into three classes:
 - **Class 2:** Pedal-assist plus throttle, up to 20 mph. Great if you want a boost from a stop or up a hill without pedaling.
 - **Class 3:** Pedal-assist only, up to 28 mph. Fastest legal option, ideal for longer commutes. Restricted from some multi-use paths.
 
-Not sure which class you need? Take our [Find My E-Bike quiz](/e-bikes/quiz) and we'll match you.
+Not sure which class you need? Take our [60-second Fit Check](/fit-check) and we'll match you.
 
 ## Frame type matters more than you think
 
@@ -86,63 +86,7 @@ Not sure which class you need? Take our [Find My E-Bike quiz](/e-bikes/quiz) and
 
 Don't overthink it. The best e-bike is the one that matches your actual riding, not the one with the most impressive spec sheet.
 
-Use our [Find My E-Bike quiz](/e-bikes/quiz) to get a personalized top-3 in 60 seconds, or [browse all e-bikes](/e-bikes/overzicht) with filters.
-`,
-  },
-  {
-    slug: 'ebike-classes-explained',
-    title: 'E-Bike Classes Explained: Class 1 vs. Class 2 vs. Class 3',
-    description: 'What do e-bike classes mean, where can you ride each one, and which class is right for you? A clear, no-jargon breakdown.',
-    category: 'Guides',
-    publishedAt: '2026-05-18',
-    readingTime: 7,
-    coverAlt: 'Three electric bikes parked side by side representing different classes',
-    relatedSlugs: ['how-to-choose-an-electric-bike', 'best-ebikes-for-commuting-2026'],
-    content: `
-If you've shopped for an e-bike in the US, you've seen "Class 1," "Class 2," and "Class 3" labels. These aren't marketing gimmicks. They're legal categories that determine how fast the motor assists you and where you're allowed to ride.
-
-## The three classes at a glance
-
-| | Class 1 | Class 2 | Class 3 |
-|---|---------|---------|---------|
-| **Assist type** | Pedal-assist only | Pedal-assist + throttle | Pedal-assist only |
-| **Max assisted speed** | 20 mph | 20 mph | 28 mph |
-| **Bike paths** | Usually allowed | Usually allowed | Often restricted |
-| **Best for** | Recreation, bike paths | Casual riders, stop-and-go | Fast commuters |
-
-## Class 1: the universal pass
-
-Class 1 e-bikes only provide motor assistance when you pedal, and the motor cuts out at 20 mph. They're accepted virtually everywhere regular bikes are allowed: bike lanes, multi-use paths, national parks (where e-bikes are permitted), and roads.
-
-**Choose Class 1 if:** you ride bike paths frequently, want the simplest legal situation, or prefer a natural pedaling feel.
-
-## Class 2: the throttle option
-
-Class 2 adds a thumb or twist throttle, letting you ride without pedaling up to 20 mph. The pedal-assist also works just like Class 1. Most jurisdictions treat Class 2 the same as Class 1, though some bike path systems restrict throttle use.
-
-**Choose Class 2 if:** you want a throttle for starting from stops, climbing short hills, or riding when you're tired. It's popular with commuters and older riders.
-
-## Class 3: speed for commuters
-
-Class 3 e-bikes assist up to 28 mph with pedal-assist only (no throttle in most states). The extra speed is a real advantage on longer commutes. You keep up with traffic and arrive faster.
-
-The downside: Class 3 bikes are restricted from many multi-use paths and bike trails. You're generally limited to roads and bike lanes.
-
-**Choose Class 3 if:** your primary use is commuting on roads and you want to maximize speed. Check your local trail rules first.
-
-## State-by-state: it varies
-
-Most US states follow the three-class system, but enforcement and path access rules differ. A few tips:
-
-- **National parks** increasingly allow Class 1 (and sometimes Class 2) where regular bikes are permitted.
-- **City bike-share paths** often restrict Class 3.
-- **Private trails** set their own rules regardless of state law.
-
-When in doubt, check your local municipality's e-bike ordinance or ask at a nearby bike shop.
-
-## Which class should you pick?
-
-If you're still unsure, our [Find My E-Bike quiz](/e-bikes/quiz) factors in your riding style and routes to recommend the right class. Or compare [all Class 3 e-bikes](/best/class-3-ebikes) if speed is your priority.
+Use our [60-second Fit Check](/fit-check) to get a personalized top-3 in 60 seconds, or [browse all e-bikes](/bikes) with filters.
 `,
   },
   {
@@ -210,7 +154,7 @@ Two numbers matter:
 
 Don't buy an e-bike based on the marketing range. Look at battery capacity (Wh), check our practical range estimates, and think about your actual riding conditions.
 
-Need help picking a bike with enough range? Our [Find My E-Bike quiz](/e-bikes/quiz) asks about your typical distance and recommends bikes that can handle it.
+Need help picking a bike with enough range? Our [60-second Fit Check](/fit-check) asks about your typical distance and recommends bikes that can handle it.
 `,
   },
   {
@@ -221,7 +165,7 @@ Need help picking a bike with enough range? Our [Find My E-Bike quiz](/e-bikes/q
     publishedAt: '2026-05-25',
     readingTime: 9,
     coverAlt: 'Commuter riding an electric bike through a city bike lane',
-    relatedSlugs: ['ebike-classes-explained', 'how-to-choose-an-electric-bike'],
+    relatedSlugs: ['how-to-choose-an-electric-bike'],
     content: `
 A commuter e-bike has one job: get you to work and back, reliably, comfortably, and without showing up drenched in sweat. But "commuter e-bike" means different things depending on your commute.
 
@@ -265,7 +209,7 @@ In wet conditions and when riding at speed, hydraulic discs provide dramatically
 
 We rank the [best commuter e-bikes](/best/commuter-ebikes) using our scoring model that weighs range, comfort, build quality, and value. The list updates as we add new bikes.
 
-If your commute has specific constraints (budget, hills, storage), take our [Find My E-Bike quiz](/e-bikes/quiz) for a personalized recommendation.
+If your commute has specific constraints (budget, hills, storage), take our [60-second Fit Check](/fit-check) for a personalized recommendation.
 `,
   },
   {
@@ -446,23 +390,23 @@ The bikes below are ones we cover in our catalog and do earn a commission on. We
 
 ### Highest capacity we cover: Eunorau FLASH LITE ST
 
-The [Eunorau FLASH LITE ST](/e-bikes/eunorau/eunorau-flash-lite-st) carries a manufacturer-rated **440 lb payload capacity**, among the highest in any non-cargo e-bike, though Eunorau does not publish a separate rider cap. A 750W rear hub motor delivers 92 Nm of torque, enough for flat-to-moderate hills. The step-through frame makes mounting and dismounting easier at higher body weights, without sacrificing the payload rating of a step-over design. Price: around $1,899.
+The [Eunorau FLASH LITE ST](/bikes/eunorau/eunorau-flash-lite-st) carries a manufacturer-rated **440 lb payload capacity**, among the highest in any non-cargo e-bike, though Eunorau does not publish a separate rider cap. A 750W rear hub motor delivers 92 Nm of torque, enough for flat-to-moderate hills. The step-through frame makes mounting and dismounting easier at higher body weights, without sacrificing the payload rating of a step-over design. Price: around $1,899.
 
 ### Best high-capacity cargo option: Eunorau G30
 
-At a **440 lb capacity**, the [Eunorau G30](/e-bikes/eunorau/eunorau-g30-cargo) matches the FLASH LITE ST on payload but adds a cargo rear rack that can itself carry over 100 lbs of gear. If you need to haul groceries, work equipment, or a child seat on top of your own body weight, this is the practical answer. Price: around $1,699.
+At a **440 lb capacity**, the [Eunorau G30](/bikes/eunorau/eunorau-g30-cargo) matches the FLASH LITE ST on payload but adds a cargo rear rack that can itself carry over 100 lbs of gear. If you need to haul groceries, work equipment, or a child seat on top of your own body weight, this is the practical answer. Price: around $1,699.
 
 ### Best for AWD stability: Eunorau FAT-AWD 3.0
 
-The [Eunorau FAT-AWD 3.0](/e-bikes/eunorau/eunorau-fat-awd-3-0) carries 375 lbs and runs front and rear hub motors for all-wheel-drive traction. Dual 110 Nm motors (combined 220 Nm) give this bike serious hill-climbing ability even under load. The 4" fat tires distribute rider weight across a larger contact patch, reducing stress on rims and improving stability. Price: around $1,799.
+The [Eunorau FAT-AWD 3.0](/bikes/eunorau/eunorau-fat-awd-3-0) carries 375 lbs and runs front and rear hub motors for all-wheel-drive traction. Dual 110 Nm motors (combined 220 Nm) give this bike serious hill-climbing ability even under load. The 4" fat tires distribute rider weight across a larger contact patch, reducing stress on rims and improving stability. Price: around $1,799.
 
 ### Best budget option: DUOTTS S26 AWD
 
-If you want a 330 lb capacity bike under $1,400, the [DUOTTS S26 AWD](/e-bikes/duotts/duotts-s26) delivers. Dual hub motors produce 110 Nm of combined torque, which is exceptional at this price point. The AWD traction also helps heavier riders start smoothly on hills where a single rear wheel might spin. Price: around $1,299.
+If you want a 330 lb capacity bike under $1,400, the [DUOTTS S26 AWD](/bikes/duotts/duotts-s26) delivers. Dual hub motors produce 110 Nm of combined torque, which is exceptional at this price point. The AWD traction also helps heavier riders start smoothly on hills where a single rear wheel might spin. Price: around $1,299.
 
 ### Best for power and range (off-road only): Walfisk ET-7 Ultra
 
-The [Walfisk ET-7 Ultra](/e-bikes/walfisk/walfisk-walfisk-electric-bike-et-7-3000w-brushless-motor-60v45ah-big-battery-bla) has a 330 lb capacity and the largest battery in our heavy-rider picks: a 60V 45Ah pack (2,700 Wh). For heavier riders who lose 30-40% of rated range due to extra body weight, a bigger battery is the direct solution, and a 130 Nm motor means it also climbs hills confidently. Important caveat: its 3000W motor is far above the 750W federal limit for a legal e-bike, so it does not qualify as a Class 1-3 e-bike in any US state. It is built for private off-road and trail use only, not for riding on public roads or bike paths. If you need a heavy-duty bike for street commuting, pick one of the four Class-compliant options above instead. Price: around $2,300.
+The [Walfisk ET-7 Ultra](/bikes/walfisk/walfisk-walfisk-electric-bike-et-7-3000w-brushless-motor-60v45ah-big-battery-bla) has a 330 lb capacity and the largest battery in our heavy-rider picks: a 60V 45Ah pack (2,700 Wh). For heavier riders who lose 30-40% of rated range due to extra body weight, a bigger battery is the direct solution, and a 130 Nm motor means it also climbs hills confidently. Important caveat: its 3000W motor is far above the 750W federal limit for a legal e-bike, so it does not qualify as a Class 1-3 e-bike in any US state. It is built for private off-road and trail use only, not for riding on public roads or bike paths. If you need a heavy-duty bike for street commuting, pick one of the four Class-compliant options above instead. Price: around $2,300.
 
 ## Frame types for larger riders
 
@@ -525,13 +469,13 @@ Yes. Expect to lose roughly 5-8% of range per 20 lbs over the baseline test weig
 
 **What is the best e-bike for a 250 lb man?**
 
-Look for a 330+ lb payload rating first, then torque. At 250 lbs you have less margin than lighter riders, so a bike rated exactly at 275 lbs leaves almost no buffer for gear or future weight change. The [Eunorau FLASH LITE ST](/e-bikes/eunorau/eunorau-flash-lite-st) (440 lb capacity, 92 Nm) and [DUOTTS S26 AWD](/e-bikes/duotts/duotts-s26) (330 lb capacity, 110 Nm combined, under $1,300) both clear 250 lbs with real margin to spare.
+Look for a 330+ lb payload rating first, then torque. At 250 lbs you have less margin than lighter riders, so a bike rated exactly at 275 lbs leaves almost no buffer for gear or future weight change. The [Eunorau FLASH LITE ST](/bikes/eunorau/eunorau-flash-lite-st) (440 lb capacity, 92 Nm) and [DUOTTS S26 AWD](/bikes/duotts/duotts-s26) (330 lb capacity, 110 Nm combined, under $1,300) both clear 250 lbs with real margin to spare.
 
 ## Our recommendation
 
 Prioritize payload capacity and braking power above everything else. A bike that handles your weight safely and stops confidently is worth more than one with flashy specs that was not designed for heavier riders.
 
-Browse our [all e-bikes overview](/e-bikes/overzicht) and filter by weight capacity, or take the [Find My E-Bike quiz](/e-bikes/quiz) where we factor in your body weight to match you with capable bikes. You can also check our picks for [best e-bikes under $1,500](/best/ebikes-under-1500), several of which carry 330 lb payloads. For riders who want the widest contact patch and most stability, see our dedicated [best fat tire e-bikes](/best/fat-tire-ebikes) list. And if range anxiety is your main concern due to higher energy consumption at heavier body weights, our [best long-range e-bikes](/best/long-range-ebikes) roundup focuses on bikes with 50+ miles of real-world range.
+Browse our [all e-bikes overview](/bikes) and filter by weight capacity, or take the [60-second Fit Check](/fit-check) where we factor in your body weight to match you with capable bikes. You can also check our picks for [best e-bikes under $1,500](/best/ebikes-under-1500), several of which carry 330 lb payloads. For riders who want the widest contact patch and most stability, see our dedicated [best fat tire e-bikes](/best/fat-tire-ebikes) list. And if range anxiety is your main concern due to higher energy consumption at heavier body weights, our [best long-range e-bikes](/best/long-range-ebikes) roundup focuses on bikes with 50+ miles of real-world range.
 `,
   },
   {
@@ -543,7 +487,7 @@ Browse our [all e-bikes overview](/e-bikes/overzicht) and filter by weight capac
     updatedAt: '2026-07-25',
     readingTime: 11,
     coverAlt: 'Electric bike climbing a steep residential hill',
-    relatedSlugs: ['how-to-choose-an-electric-bike', 'ebike-classes-explained'],
+    relatedSlugs: ['how-to-choose-an-electric-bike'],
     content: `
 A 500W e-bike can cruise on flat ground all day. Put it on a 10% grade, and suddenly you are pedaling hard while the motor struggles. Hills expose the biggest differences between e-bikes.
 
@@ -582,23 +526,23 @@ Look for:
 
 ### Best mid-drive for serious hills: Eunorau Defender-S
 
-The [Eunorau Defender-S](/e-bikes/eunorau/eunorau-defender-s-fat-hs) is the strongest hill climber in our catalog for everyday riders. Its Bafang mid-drive produces 160 Nm of torque and drives through a full gear set, which means it handles sustained 15-20% grades that would overheat lesser motors. Fat tires also help with traction on loose or wet climbs. Best if you tackle serious hills daily. Price: around $2,999.
+The [Eunorau Defender-S](/bikes/eunorau/eunorau-defender-s-fat-hs) is the strongest hill climber in our catalog for everyday riders. Its Bafang mid-drive produces 160 Nm of torque and drives through a full gear set, which means it handles sustained 15-20% grades that would overheat lesser motors. Fat tires also help with traction on loose or wet climbs. Best if you tackle serious hills daily. Price: around $2,999.
 
 ### Best dual-motor value: DUOTTS S26 AWD
 
-The [DUOTTS S26 AWD](/e-bikes/duotts/duotts-s26) combines two hub motors for 110 Nm of combined torque and all-wheel drive at just $1,299. The front motor prevents wheel spin on loose climbs; the rear motor provides the main drive force. For moderate-to-steep hills (8-12% grade) in an urban or suburban setting, this is the most cost-effective option in our tested lineup.
+The [DUOTTS S26 AWD](/bikes/duotts/duotts-s26) combines two hub motors for 110 Nm of combined torque and all-wheel drive at just $1,299. The front motor prevents wheel spin on loose climbs; the rear motor provides the main drive force. For moderate-to-steep hills (8-12% grade) in an urban or suburban setting, this is the most cost-effective option in our tested lineup.
 
 ### Best for power and range on hills: Eunorau FLASH
 
-At 220 Nm from a single rear hub, the [Eunorau FLASH](/e-bikes/eunorau/eunorau-flash-2) is the most powerful single-motor rear-hub bike in our catalog (Eunorau's mid-drive R1 and R1+ flagships produce more torque but at nearly double the price and a different motor architecture). That raw torque makes it less dependent on gear selection for hill climbing, which matters if you are not used to shifting aggressively. A 48V battery provides enough capacity for extended hill-heavy routes. Price: around $2,499.
+At 220 Nm from a single rear hub, the [Eunorau FLASH](/bikes/eunorau/eunorau-flash-2) is the most powerful single-motor rear-hub bike in our catalog (Eunorau's mid-drive R1 and R1+ flagships produce more torque but at nearly double the price and a different motor architecture). That raw torque makes it less dependent on gear selection for hill climbing, which matters if you are not used to shifting aggressively. A 48V battery provides enough capacity for extended hill-heavy routes. Price: around $2,499.
 
 ### Best AWD fat-tire hill climber: Eunorau FAT-AWD 3.0
 
-The [Eunorau FAT-AWD 3.0](/e-bikes/eunorau/eunorau-fat-awd-3-0) runs dual hub motors producing 110 Nm each (220 Nm combined) with 4" fat tires for traction. This matters on steep hills with loose gravel or wet surfaces where a narrower tire with a single rear motor would spin out. The AWD system also distributes the climbing load across two motors, reducing heat buildup on long climbs. Price: around $1,799.
+The [Eunorau FAT-AWD 3.0](/bikes/eunorau/eunorau-fat-awd-3-0) runs dual hub motors producing 110 Nm each (220 Nm combined) with 4" fat tires for traction. This matters on steep hills with loose gravel or wet surfaces where a narrower tire with a single rear motor would spin out. The AWD system also distributes the climbing load across two motors, reducing heat buildup on long climbs. Price: around $1,799.
 
 ### Best budget hill climber: Walfisk WF750 UrbanX
 
-If you want to stay under $1,500 and still handle moderate hills (up to 10% grade), the [Walfisk WF750 UrbanX](/e-bikes/walfisk/walfisk-walfisk-wf750-urbanx-fat-tire-electric-bike-48v-750w-25ah-battery-up-to-) delivers 80 Nm from a 750W motor, paired with a 25Ah battery that handles the extra drain from hill riding. Not a technical climber, but capable for typical suburban terrain. Price: around $1,499.
+If you want to stay under $1,500 and still handle moderate hills (up to 10% grade), the [Walfisk WF750 UrbanX](/bikes/walfisk/walfisk-walfisk-wf750-urbanx-fat-tire-electric-bike-48v-750w-25ah-battery-up-to-) delivers 80 Nm from a 750W motor, paired with a 25Ah battery that handles the extra drain from hill riding. Not a technical climber, but capable for typical suburban terrain. Price: around $1,499.
 
 ## Battery drain on hills
 
@@ -644,9 +588,9 @@ Rear hub motors are better for hills than front hub motors. The weight shift on 
 
 ## Our recommendation
 
-For everyday hill riding, the [DUOTTS S26 AWD](/e-bikes/duotts/duotts-s26) delivers the best value -- dual motors, genuine climbing power, under $1,300. For serious hills or mountain terrain, the [Eunorau Defender-S](/e-bikes/eunorau/eunorau-defender-s-fat-hs) mid-drive is the strongest performer in our catalog.
+For everyday hill riding, the [DUOTTS S26 AWD](/bikes/duotts/duotts-s26) delivers the best value -- dual motors, genuine climbing power, under $1,300. For serious hills or mountain terrain, the [Eunorau Defender-S](/bikes/eunorau/eunorau-defender-s-fat-hs) mid-drive is the strongest performer in our catalog.
 
-Browse [all e-bikes sorted by torque](/e-bikes/overzicht) to compare climbing power directly, or take the [Find My E-Bike quiz](/e-bikes/quiz) -- it factors in your terrain type and recommends bikes with the right motor for your routes. If you also want traction on loose surfaces, our [best fat tire e-bikes](/best/fat-tire-ebikes) list covers the models that combine high torque with 4-inch tires for confident climbing on gravel, dirt and packed snow.
+Browse [all e-bikes sorted by torque](/bikes) to compare climbing power directly, or take the [60-second Fit Check](/fit-check) -- it factors in your terrain type and recommends bikes with the right motor for your routes. If you also want traction on loose surfaces, our [best fat tire e-bikes](/best/fat-tire-ebikes) list covers the models that combine high torque with 4-inch tires for confident climbing on gravel, dirt and packed snow.
 `,
   },
   {
@@ -724,71 +668,7 @@ Be honest with yourself about these scenarios:
 
 An e-bike is worth it if it replaces car trips. The more trips it replaces, the faster it pays for itself. Even at the recreation-only level, it is a better value than most fitness equipment because you will actually use it.
 
-Not sure where to start? Our [Find My E-Bike quiz](/e-bikes/quiz) matches you with bikes based on your budget, commute, and terrain. Or browse our [best e-bikes under $1,000](/best/ebikes-under-1000) for affordable starting points.
-`,
-  },
-  {
-    slug: 'how-fast-do-ebikes-go',
-    title: 'How Fast Do E-Bikes Go? Speed Limits, Classes, and What to Expect',
-    description: 'E-bikes go 20 to 28 mph depending on class. Here is what determines your top speed and what the legal limits mean in practice.',
-    category: 'Guides',
-    publishedAt: '2026-05-29',
-    readingTime: 6,
-    coverAlt: 'Speedometer display on an electric bike handlebar',
-    relatedSlugs: ['ebike-classes-explained', 'best-ebikes-for-commuting-2026'],
-    content: `
-"How fast does it go?" is the first question everyone asks about an e-bike. The short answer: 20 to 28 mph with motor assistance, depending on the class. But there is more to it than that.
-
-## E-bike speed by class
-
-| Class | Motor-assisted top speed | Throttle | Typical use |
-|---|---|---|---|
-| Class 1 | 20 mph | No | Recreation, bike paths, general riding |
-| Class 2 | 20 mph | Yes | Casual commuting, stop-and-go city riding |
-| Class 3 | 28 mph | No (usually) | Fast commuting, keeping up with traffic |
-
-These are the speeds at which the motor stops assisting. You can pedal faster than these limits under your own power, and the motor will not fight you. It just will not help.
-
-## 20 mph vs. 28 mph: does it matter?
-
-On paper, 8 mph does not sound like much. In practice, it makes a significant difference for commuting.
-
-A 10-mile commute at 20 mph takes 30 minutes. The same commute at 28 mph takes about 21 minutes. Over a week, that is nearly an hour saved. Over a year, it adds up to multiple days.
-
-The trade-off: Class 3 bikes are restricted from many bike paths and multi-use trails. If your commute uses these paths, a Class 1 or 2 might be more practical despite the lower speed. See our [e-bike classes explained](/blog/ebike-classes-explained) guide for the full breakdown.
-
-## What determines your actual speed?
-
-The motor's cutoff speed is the ceiling, but several factors determine how fast you actually ride:
-
-**Assist level.** Eco mode might cap you at 12-15 mph to conserve battery. Full power gets you closer to the legal limit.
-
-**Terrain.** Going uphill at full assist, you might only manage 10-12 mph. Downhill, gravity does the work and you can exceed the motor-assist limit.
-
-**Wind.** A strong headwind can reduce your effective speed by 3-5 mph even at full assist. This is where higher-wattage motors show their advantage.
-
-**Rider effort.** E-bikes assist your pedaling. The harder you pedal, the faster you go (up to the assist limit). If you barely pedal, you will be slower than the maximum.
-
-**Tire type.** Fat tires (4"+) create more rolling resistance and typically result in slightly lower speeds than standard tires. The comfort trade-off is usually worth it.
-
-## Can you make an e-bike go faster?
-
-Technically, yes. Some riders "de-restrict" their e-bikes by modifying the controller software. This is:
-- **Illegal** on public roads in most states
-- **Dangerous** because the brakes, frame, and tires were designed for the rated speed
-- **Warranty-voiding** with virtually every manufacturer
-
-The legal speed limits exist for a reason. At 28 mph on a bicycle, you have far less protection than in a car. Wear a helmet, especially on Class 3 bikes.
-
-## Which speed is right for you?
-
-If you commute on roads and want to keep up with traffic: **Class 3 (28 mph)**
-
-If you ride bike paths or want a throttle for starting from stops: **Class 2 (20 mph)**
-
-If you want the fewest legal restrictions and a natural ride feel: **Class 1 (20 mph)**
-
-Not sure? The [Find My E-Bike quiz](/e-bikes/quiz) factors in your commute distance and riding style to recommend the right class. Or [compare all e-bikes](/e-bikes/overzicht) side by side and filter by class.
+Not sure where to start? Our [60-second Fit Check](/fit-check) matches you with bikes based on your budget, commute, and terrain. Or browse our [best e-bikes under $1,000](/best/ebikes-under-1000) for affordable starting points.
 `,
   },
   {
@@ -799,7 +679,7 @@ Not sure? The [Find My E-Bike quiz](/e-bikes/quiz) factors in your commute dista
     publishedAt: '2026-06-30',
     readingTime: 7,
     coverAlt: 'A step-through e-bike leaning against a city building next to a step-over e-bike',
-    relatedSlugs: ['how-to-choose-an-electric-bike', 'best-ebikes-for-commuting-2026', 'ebike-classes-explained'],
+    relatedSlugs: ['how-to-choose-an-electric-bike', 'best-ebikes-for-commuting-2026'],
     content: `
 Choosing a frame style is one of the first decisions you make when buying an e-bike, and it is also one of the most misunderstood. Step-through frames are often labeled "women's bikes," and step-over frames are often called "men's bikes." Neither label is accurate or useful.
 
@@ -875,7 +755,7 @@ Ask yourself three questions:
 
 If none of those filters apply clearly, try both frames at a dealer or rental shop before buying. The mounting difference is immediately obvious in person and often settles the decision on the spot.
 
-Not sure which specific bike to get? Take the [Find My E-Bike quiz](/e-bikes/quiz) to get a top-3 personalized to your commute distance, terrain and riding style in 60 seconds.
+Not sure which specific bike to get? Take the [60-second Fit Check](/fit-check) to get a top-3 personalized to your commute distance, terrain and riding style in 60 seconds.
 `,
   },
   {
@@ -942,15 +822,15 @@ We carry three AWD models covering the main budget points and use cases. For the
 
 **DUOTTS S26 AWD: Best-value AWD pick at $1,299**
 
-The S26 is the most accessible AWD option in our catalog. Dual 750W motors deliver a combined 110 Nm of torque, a 26-inch fat tire platform handles mixed terrain confidently, and real-world range comes in around 55 miles. At $1,299, it undercuts most AWD competition by $300 or more. [Full specs and score for the DUOTTS S26.](/e-bikes/duotts/duotts-s26)
+The S26 is the most accessible AWD option in our catalog. Dual 750W motors deliver a combined 110 Nm of torque, a 26-inch fat tire platform handles mixed terrain confidently, and real-world range comes in around 55 miles. At $1,299, it undercuts most AWD competition by $300 or more. [Full specs and score for the DUOTTS S26.](/bikes/duotts/duotts-s26)
 
 **Eunorau FAT-AWD 3.0: Step-through AWD at $1,699**
 
-If you want AWD capability in a step-through frame, the FAT-AWD 3.0 is the standout option. Same 110 Nm combined torque as the S26, 60 miles of real-world range, and a low step height that suits riders who prioritize easy mounting and dismounting. [Full specs and score for the Eunorau FAT-AWD 3.0.](/e-bikes/eunorau/eunorau-fat-awd-3-0)
+If you want AWD capability in a step-through frame, the FAT-AWD 3.0 is the standout option. Same 110 Nm combined torque as the S26, 60 miles of real-world range, and a low step height that suits riders who prioritize easy mounting and dismounting. [Full specs and score for the Eunorau FAT-AWD 3.0.](/bikes/eunorau/eunorau-fat-awd-3-0)
 
 **Eunorau FAT-AWD 2.0: Previous gen option at $1,699**
 
-The FAT-AWD 2.0 shares the AWD platform with the 3.0 at the same price. Specs are near-identical. Worth considering if you find a sale; otherwise the 3.0 is the better current value. [Full specs for the Eunorau FAT-AWD 2.0.](/e-bikes/eunorau/eunorau-fat-awd-2)
+The FAT-AWD 2.0 shares the AWD platform with the 3.0 at the same price. Specs are near-identical. Worth considering if you find a sale; otherwise the 3.0 is the better current value. [Full specs for the Eunorau FAT-AWD 2.0.](/bikes/eunorau/eunorau-fat-awd-2)
 
 ## Frequently asked questions
 
@@ -972,7 +852,7 @@ AWD fat tire bikes typically weigh 75 to 85 lbs, roughly 8 to 12 lbs more than c
 
 **What is the best AWD e-bike under $1,500?**
 
-The DUOTTS S26 AWD at $1,299 is the strongest option under $1,500. It delivers 110 Nm of combined torque, 55 miles of real-world range, and a 26-inch fat tire platform suited to mixed terrain. [See our full review of the DUOTTS S26.](/e-bikes/duotts/duotts-s26)
+The DUOTTS S26 AWD at $1,299 is the strongest option under $1,500. It delivers 110 Nm of combined torque, 55 miles of real-world range, and a 26-inch fat tire platform suited to mixed terrain. [See the DUOTTS S26 specs and checks.](/bikes/duotts/duotts-s26)
 `,
   },
 ];

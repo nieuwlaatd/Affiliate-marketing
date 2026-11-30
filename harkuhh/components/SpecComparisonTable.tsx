@@ -29,7 +29,7 @@ export default function SpecComparisonTable({ bikes }: { bikes: EBike[] }) {
                 <td className="px-4 py-3 text-[var(--muted)]">{i + 1}</td>
                 <td className="px-4 py-3 font-medium">
                   <Link
-                    href={`/e-bikes/${brandSlug}/${bike.slug}`}
+                    href={`/bikes/${brandSlug}/${bike.slug}`}
                     className="text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
                   >
                     {bike.brand} {bike.model}

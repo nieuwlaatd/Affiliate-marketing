@@ -29,8 +29,8 @@ Read `harkuhh/lib/blog-data.ts` to see all existing posts and their slugs. Avoid
 
 ### Internal link targets (use at least 3 per post)
 
-- `/e-bikes/quiz` - Find My E-Bike quiz (every post MUST link here)
-- `/e-bikes/overzicht` - Browse all e-bikes (every post MUST link here)
+- `/fit-check` - the 3-question Fit Check (every post MUST link here)
+- `/bikes` - Browse all e-bikes (every post MUST link here)
 - `/best/commuter-ebikes` - Best commuter e-bikes
 - `/best/ebikes-under-1000` - Best e-bikes under $1,000
 - `/best/ebikes-under-1500` - Best e-bikes under $1,500
@@ -38,7 +38,7 @@ Read `harkuhh/lib/blog-data.ts` to see all existing posts and their slugs. Avoid
 - `/best/cargo-ebikes` - Best cargo e-bikes
 - `/best/class-3-ebikes` - Best Class 3 e-bikes
 - `/best/ebikes-for-seniors` - Best e-bikes for seniors
-- `/e-bikes/vergelijk` - Compare tool
+- `/compare` - Compare tool
 
 ## Step 2: Write the post
 
@@ -76,8 +76,8 @@ Every post needs:
 - **`##` section headings** that work as a mini table of contents
 - At least one **comparison table** (using markdown `| | |` syntax) when comparing options, specs, or features
 - **Bold text** for key terms and takeaways
-- **Internal links** woven naturally into the text (at minimum: the quiz, the overview page, and one /best/ category)
-- A **closing section** that points the reader to a next step (quiz, browse, compare)
+- **Internal links** woven naturally into the text (at minimum: the Fit Check, the Browse page, and one /best/ category)
+- A **closing section** that points the reader to a next step (Fit Check, browse, compare)
 
 ### Content quality checklist
 
@@ -85,7 +85,7 @@ Every post needs:
 - [ ] Would a real person actually search for this topic?
 - [ ] Does every section give the reader actionable information?
 - [ ] Are there concrete numbers, specs, or examples (not just vague advice)?
-- [ ] Does the article link to at least the quiz, the overview page, and one /best/ page?
+- [ ] Does the article link to at least the Fit Check, the Browse page, and one /best/ page?
 - [ ] Is there a comparison table where it makes sense?
 - [ ] Zero em-dashes in the entire post?
 - [ ] No filler phrases from the banned list?
@@ -161,7 +161,7 @@ Lithium cells degrade fastest when held at 100%. If you charge to full every nig
 
 ## Bottom line
 
-Take care of your battery and it takes care of you. If you're shopping for a new e-bike and range matters, check our [battery range guide](/blog/ebike-battery-range-guide) or take the [Find My E-Bike quiz](/e-bikes/quiz) to find bikes with the range you need.
+Take care of your battery and it takes care of you. If you're shopping for a new e-bike and range matters, check our [battery range guide](/blog/ebike-battery-range-guide) or take the [Fit Check](/fit-check) to find bikes with the range you need.
 ```
 
 Notice: no em-dashes, no filler intros, specific numbers, table where it helps, natural internal links, direct tone.
