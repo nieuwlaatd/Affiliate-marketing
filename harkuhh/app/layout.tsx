@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     "best electric bike",
     "e-bike finder",
     "electric bike comparison",
-    "e-bike reviews",
     "best ebike for commuting",
     "electric bike quiz",
     "compare e-bikes side by side",

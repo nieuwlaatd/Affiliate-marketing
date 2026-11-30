@@ -306,7 +306,7 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
                     Check price
                   </AffiliateLink>
                   <Link href={`/bikes/${bike.brand.toLowerCase().replace(/\s+/g, '-')}/${bike.slug}`} className="px-4 py-2 border text-sm font-medium rounded-lg text-center bg-[var(--card-bg)] hover:bg-[var(--surface)] transition-colors" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
-                    Full review
+                    Bike details
                   </Link>
                 </div>
               ))}

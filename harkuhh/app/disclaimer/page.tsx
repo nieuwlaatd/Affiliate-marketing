@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Disclaimer',
-  description: 'Important disclaimers about the information, reviews, and recommendations on Best Bike For Me.',
+  description: 'Important disclaimers about the information, scores, and recommendations on Best Bike For Me.',
   alternates: { canonical: '/disclaimer' },
 };
 
@@ -21,7 +21,7 @@ export default function DisclaimerPage() {
 
           <h2>Not professional advice</h2>
           <p>
-            The content on this Site does not constitute professional, financial, medical, legal, or safety advice. Our e-bike reviews, scores, and recommendations are based on our own research methodology and should be treated as opinions, not definitive guidance. Always consult with qualified professionals and do your own research before making purchasing decisions.
+            The content on this Site does not constitute professional, financial, medical, legal, or safety advice. Our e-bike scores, checks, and recommendations are based on our own research methodology and should be treated as opinions, not definitive guidance. Always consult with qualified professionals and do your own research before making purchasing decisions.
           </p>
 
           <h2>Product information accuracy</h2>

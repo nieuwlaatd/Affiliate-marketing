@@ -852,7 +852,7 @@ AWD fat tire bikes typically weigh 75 to 85 lbs, roughly 8 to 12 lbs more than c
 
 **What is the best AWD e-bike under $1,500?**
 
-The DUOTTS S26 AWD at $1,299 is the strongest option under $1,500. It delivers 110 Nm of combined torque, 55 miles of real-world range, and a 26-inch fat tire platform suited to mixed terrain. [See our full review of the DUOTTS S26.](/bikes/duotts/duotts-s26)
+The DUOTTS S26 AWD at $1,299 is the strongest option under $1,500. It delivers 110 Nm of combined torque, 55 miles of real-world range, and a 26-inch fat tire platform suited to mixed terrain. [See the DUOTTS S26 specs and checks.](/bikes/duotts/duotts-s26)
 `,
   },
 ];
