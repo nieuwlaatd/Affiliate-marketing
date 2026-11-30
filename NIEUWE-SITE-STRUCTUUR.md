@@ -276,7 +276,7 @@ Ontwerpcanvas met home, Fit Check (klikbaar), resultaten, mobiel, stijlbord en d
 
 ---
 
-## 12. Status fase 1 (2026-11-30, branch `claude/seo-recovery-analysis-31622c`, niet live)
+## 12. Status fase 1 (2026-11-30, niet live; de oude site is weg, zie §14)
 
 **Gebouwd**
 - Designtokens "Asphalt and Signal" in `app/globals.css`. Oude tokennamen (bordeaux, gold) blijven bestaan, zodat bestaande pagina's automatisch meekleuren. Fonts Bricolage Grotesque en DM Sans via `next/font`.
@@ -284,8 +284,8 @@ Ontwerpcanvas met home, Fit Check (klikbaar), resultaten, mobiel, stijlbord en d
 - "Your ride"-store (`lib/ride-context.tsx`, localStorage via `useSyncExternalStore`) en de antwoorden (`lib/ride.ts`).
 - De Fit Check op `/fit-check`: drie vragen, en de route groeit mee terwijl het fietsje meerijdt.
 - `/fit-check/results` (noindex): matching en checks (`lib/fit.ts`). De checks zijn payload, lengte, accu, garantie, legaliteit per staat en gewicht. Daarbij de range als weg, verfijnen (staat, afstand, frame, throttle, tiener, trap) en "Why not the cheapest one?".
-- Nieuwe homepage, en `/how-we-check` (vervangt how-we-score; 308 vanaf `/how-we-test` en `/how-we-score`).
-- `/e-bikes/quiz` geeft een 308 naar `/fit-check`; de oude quiz (HomeFunnel) is verwijderd.
+- Nieuwe homepage, en `/how-we-check` (vervangt how-we-score; 301 vanaf `/how-we-test` en `/how-we-score`).
+- `/e-bikes/quiz` geeft een 301 naar `/fit-check`; de oude quiz (HomeFunnel) is verwijderd.
 - Noindex: 9 van de 12 `/best`-pagina's (de drie budgetlijsten blijven geïndexeerd tot de "Cheap e-bikes you can trust"-gids er is) en 2 blogposts. De sitemap gaat van 36 naar 25 URL's.
 - PostHog-events per stap: `fitcheck_started`, `fitcheck_answered`, `fitcheck_results_shown`, `fitcheck_refined`.
 - Nieuwe optionele datavelden: `battery_cert`, `battery_cert_source`, `payload_source`, `checks_verified_at`. Zonder die kolommen in Supabase toont de site "not verified yet".
@@ -365,7 +365,7 @@ Footer: About · Affiliate disclosure · Privacy · Terms · Disclaimer · Find 
 
 ### 13.5 Gedaan (2026-11-30)
 
-- **URL's in gewoon Engels:** `/bikes` (was `/e-bikes/overzicht`), `/compare` (was `/e-bikes/vergelijk`) en `/bikes/[brand]/[model]` (was `/e-bikes/[brand]/[model]`). Alle oude paden, inclusief `/fietsen`, geven een 308 naar de nieuwe. Interne links, de sitemap en de links in blogteksten zijn bijgewerkt.
+- **URL's in gewoon Engels:** `/bikes` (was `/e-bikes/overzicht`), `/compare` (was `/e-bikes/vergelijk`) en `/bikes/[brand]/[model]` (was `/e-bikes/[brand]/[model]`). Alle oude paden, inclusief `/fietsen`, geven een 301 naar de nieuwe (zie §14). Interne links, de sitemap en de links in blogteksten zijn bijgewerkt.
 - **"Harkuhh" is weg uit alles wat gebruikers zien.** De e-mailafzender komt nu uit `BREVO_SENDER_EMAIL` (standaard `hello@bestbikeforme.com`, dat adres moet in Brevo geverifieerd zijn). De oude templates met een nep-afmeldlink zijn verwijderd. De mapnaam `harkuhh/` en een paar interne CSS-klassen blijven: die ziet niemand.
 - **Browse op `/bikes`:**
   - "Your ride" is de basisfilter, met een schakelaar "Match my ride".
@@ -379,6 +379,37 @@ Footer: About · Affiliate disclosure · Privacy · Terms · Disclaimer · Find 
   - een staatcheck die meteen in "Your ride" wordt opgeslagen;
   - de e-moto-uitleg (Surron, Talaria) met zes herkenningstekens;
   - een sectie voor ouders van tieners.
-  `ebike-classes-explained` en `how-fast-do-ebikes-go` zijn erin opgegaan (308). Er zijn nu 9 posts plus de hub.
+  `ebike-classes-explained` en `how-fast-do-ebikes-go` zijn erin opgegaan (301). Er zijn nu 9 posts plus de hub.
 - **Compare:** "Checks for your ride" bovenaan de vergelijkingstabel.
 - **Try before you buy:** resultaatkaarten en profielen tonen een testrit- of servicepunt in jouw staat, uit `lib/store-data.ts` (`lib/dealers.ts`). Er staan nu 7 Amerikaanse locaties in, alleen van Eunorau en ENGWE.
+
+---
+
+## 14. Oude site verwijderd (2026-11-30, branch `claude/replace-old-site-ee9dc6`)
+
+In de code staat alleen nog de 2.0-site. Verwijderd: de oude routes (`/e-bikes/*`, de quiz, overzicht, vergelijk, `/vs`, `/best-ebikes`), de oude componenten en logo's, ongebruikte lib-bestanden (`ebike-filters.ts`, `supabase/server.ts`, `supabase/middleware.ts`), de ongebruikte CSS-klassen `harkuhh-slider`, `-select` en `-input`, de Next-standaard-svg's, de oude logo-PNG's en `public/logo illustraties/`, `PRODUCT.md` (de oude wijnetiket-richting), de standaard-README, `SEO-LOG.md`, `scratchpad-sync/`, de eenmalige databasescripts uit de root van `harkuhh/` en de dode crons `/api/cron/validate` en `/api/cron/cleanup`. Alles staat nog in de git-geschiedenis.
+
+Wat bewust bleef: de tokennamen `--bordeaux` en `--gold` (2.0-componenten gebruiken ze als alias), `harkuhh-checkbox`, `CATALOG-SYNC-LOG.md` en `scripts/` (GSC, PostHog, catalogus-scraper).
+
+### 14.1 URL-map (oud naar 2.0)
+
+Getoetst aan GSC (2025-08-01 t/m 2026-11-29, per URL) en met curl op `next start` met Supabase. Redirects zijn expliciet **301** (`next.config.ts`).
+
+| Oude URL | Vertoningen / klikken | 2.0 |
+|---|---|---|
+| `/blog/[slug]` (9 posts) | 1892 / 12 | zelfde pad, 200 |
+| `/blog/ebike-classes-explained`, `/blog/how-fast-do-ebikes-go` | | 301 naar `/blog/ebike-laws` |
+| `/best/[category]` (12) | 2610 / 1 | zelfde pad, 200 (alleen under-1000/1500/2000 indexeerbaar) |
+| `/e-bikes/[brand]/[model]` (72 met vertoningen) | 2197 / 28 | 301 naar `/bikes/[brand]/[model]` (200, noindex) |
+| `/e-bikes`, `/e-bikes/overzicht`, overige `/e-bikes/*` | 130 / 0 | 301 naar `/bikes` |
+| `/e-bikes/vergelijk` (ook `?bikes=`) | 41 / 0 | 301 naar `/compare` (query blijft) |
+| `/e-bikes/quiz` | 5 / 0 | 301 naar `/fit-check` |
+| `/how-we-test`, `/how-we-score` | | 301 naar `/how-we-check` |
+| `/fietsen`, `/fietsen/*` | | 301 naar `/bikes`, `/bikes/*` |
+| `/`, `/about`, `/privacy`, `/terms`, `/disclaimer`, `/affiliate-disclosure`, `/blog`, `/compare` | klein | zelfde pad, 200 |
+| `/stores` | | zelfde pad, 200, noindex |
+| `/vs/*`, `/best-ebikes`, `/best-ebikes/*` | 73 / 0 | 410 Gone |
+
+**Bewuste spanning (besloten 2026-11-30: zo laten):** de fietspagina's hadden de meeste klikken van alle typen, maar blijven noindex, en `/best/commuter-ebikes` (1448 vertoningen, 0 klikken) ook. Dat volgt uit de herstelaanpak: sjabloonpagina's waren de oorzaak van de onderdrukking.
+
+**Risico:** de statische catalogus (`data/us-ebikes.json`) bevat maar 23 van de 72 oude fietspagina's met vertoningen. Bouwt de site zonder Supabase, dan geven de andere 49 een 404 na de redirect.

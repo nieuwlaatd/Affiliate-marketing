@@ -188,7 +188,7 @@ export function mapRowToEBike(row: Record<string, unknown>): EBike {
     images: (row.images as string[]) || [],
     motorType: (row.motor_type as EBike['motorType']) || 'rear-hub',
     // "Hub" / "Mid-drive" are leftover motor-type placeholders, not real brand
-    // names (see harkuhh/SEO-LOG.md run 62) -- treat them as unset so the UI
+    // names (SEO-LOG.md run 62, in git history) -- treat them as unset so the UI
     // doesn't show a redundant or blank "Motor brand" row.
     motorBrand: ['Hub', 'Mid-drive'].includes(row.motor_brand as string)
       ? undefined
