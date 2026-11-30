@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { EBike } from './types';
 import catalogSnapshot from '@/data/catalog-snapshot.json';
+import affiliateMap from '@/data/site_affiliate_map.json';
 
 /**
  * Multi-affiliate URL tagging system.
@@ -41,22 +42,6 @@ function appendParams(urlStr: string, params: Record<string, string>): string {
   }
 }
 
-/**
- * Wrap a destination URL in a network deep-link (used by AvantLink / Impact /
- * ShareASale style trackers where the merchant URL is passed as a parameter).
- */
-function deepLink(base: string, destParam: string, destUrl: string, idParam: string, idValue: string): string {
-  if (!idValue || PLACEHOLDER.test(idValue)) return destUrl;
-  try {
-    const u = new URL(base);
-    u.searchParams.set(idParam, idValue);
-    u.searchParams.set(destParam, destUrl);
-    return u.toString();
-  } catch {
-    return destUrl;
-  }
-}
-
 // --- Affiliate IDs ---
 // Direct codes from approved programs are real values.
 // `YOUR_..._ID` placeholders are filled in after each network approves you.
@@ -68,13 +53,57 @@ const AFFILIATE_IDS = {
   samebikeRef: 'ylbjvzes', // active
   dyuRef: 'n2s1jiavyb', // active
   vtuviaRef: 'n2s1jiavyb', // active
-  shareasaleId: 'YOUR_SHAREASALE_ID',
-  impactRadId: 'YOUR_RAD_IMPACT_ID',
-  impactVelotricId: 'YOUR_VELOTRIC_IMPACT_ID',
-  avantlinkId: 'YOUR_AVANTLINK_ID',
-  rakutenId: 'YOUR_RAKUTEN_ID',
-  goaffproId: 'YOUR_GOAFFPRO_ID',
+  // Awin publisher ID (awinaffid), from the Awin dashboard after approval.
+  awinPublisherId: 'YOUR_AWIN_PUBLISHER_ID',
 } as const;
+
+/**
+ * Network programs (Awin, Impact, Rakuten, AvantLink).
+ *
+ * These networks do not work with one ID appended to the merchant URL: each
+ * program has its own tracking link. The old taggers here (irclickid, sscid,
+ * ranMID, AvantLink tt=) set click IDs the network adds itself and would not
+ * have attributed, see affiliate_tools/RESEARCH.md section 6.
+ *
+ * data/site_affiliate_map.json lists the programs you joined, with the exact
+ * tracking link per destination URL. Generate it with
+ * `py -m affiliate_tools export-site` and copy
+ * affiliate_tools/output/site_affiliate_map.json to harkuhh/data/.
+ * Awin links can also be built from the documented cread.php format, so a new
+ * Awin bike is tagged even before the map is regenerated.
+ */
+type NetworkEntry = {
+  brand: string;
+  match: string[];
+  network: string;
+  advertiser_id: string;
+  links: Record<string, string>;
+};
+const NETWORK_ENTRIES = (affiliateMap as unknown as { entries: NetworkEntry[] }).entries ?? [];
+
+function awinLink(destUrl: string, advertiserId: string): string {
+  if (!advertiserId || PLACEHOLDER.test(AFFILIATE_IDS.awinPublisherId)) return destUrl;
+  const u = new URL('https://www.awin1.com/cread.php');
+  u.searchParams.set('awinmid', advertiserId);
+  u.searchParams.set('awinaffid', AFFILIATE_IDS.awinPublisherId);
+  u.searchParams.set('ued', destUrl);
+  return u.toString();
+}
+
+/** Tracking link for a joined network program, or null if the brand has none. */
+function networkLink(urlStr: string, brand?: string): string | null {
+  const haystack = `${urlStr} ${brand || ''}`.toLowerCase();
+  for (const e of NETWORK_ENTRIES) {
+    if (!e.match.some((m) => m && haystack.includes(m))) continue;
+    const exact = e.links?.[urlStr];
+    if (exact) return exact;
+    if (e.network === 'awin') return awinLink(urlStr, e.advertiser_id);
+    // Joined, but no API link for this URL yet: rerun export-site. Until then
+    // the link stays clean instead of guessing a format.
+    return urlStr;
+  }
+  return null;
+}
 
 type Tagger = (url: string) => string;
 
@@ -114,56 +143,16 @@ const AFFILIATE_TAGS: { match: string[]; tag: Tagger; pending?: boolean }[] = [
     match: ['vtuvia', 'vtuviaebike'],
     tag: (url) => appendParam(url, 'ref', AFFILIATE_IDS.vtuviaRef),
   },
-  {
-    match: ['aventon'],
-    tag: (url) =>
-      deepLink(
-        'https://www.avantlink.com/click.php',
-        'url',
-        url,
-        'tt',
-        AFFILIATE_IDS.avantlinkId
-      ),
-  },
-  {
-    match: ['trek', 'trekbikes'],
-    tag: (url) =>
-      deepLink(
-        'https://www.avantlink.com/click.php',
-        'url',
-        url,
-        'tt',
-        AFFILIATE_IDS.avantlinkId
-      ),
-  },
-  {
-    match: ['radpowerbikes', 'rad power', 'radpower'],
-    tag: (url) => appendParam(url, 'irclickid', AFFILIATE_IDS.impactRadId),
-  },
-  {
-    match: ['velotric', 'velotricbike'],
-    tag: (url) => appendParam(url, 'irclickid', AFFILIATE_IDS.impactVelotricId),
-  },
-  {
-    match: ['lectric', 'lectricebikes'],
-    tag: (url) => appendParam(url, 'sscid', AFFILIATE_IDS.shareasaleId),
-  },
-  {
-    match: ['velowave'],
-    tag: (url) => appendParam(url, 'sscid', AFFILIATE_IDS.shareasaleId),
-  },
-  {
-    match: ['specialized'],
-    tag: (url) => appendParam(url, 'ranMID', AFFILIATE_IDS.rakutenId),
-  },
-  {
-    match: ['heybike', 'wallke'],
-    tag: (url) => appendParam(url, 'ref', AFFILIATE_IDS.goaffproId),
-  },
+  // Network brands (Aventon, Trek, Rad, Velotric, Lectric, Velowave,
+  // Specialized, Heybike) are not listed here: see NETWORK_ENTRIES above.
+  // A GoAffPro or UpPromote brand gets its own ref code per shop, never a
+  // shared one.
 ];
 
 function withAffiliateTag(urlStr: string | null | undefined, brand?: string): string {
   if (!urlStr) return '';
+  const network = networkLink(urlStr, brand);
+  if (network) return network;
   const haystack = `${urlStr} ${brand || ''}`.toLowerCase();
   for (const entry of AFFILIATE_TAGS) {
     if (entry.match.some((m) => haystack.includes(m))) {

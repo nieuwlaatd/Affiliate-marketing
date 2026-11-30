@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog-data';
-import { INDEXABLE_BEST, NOINDEX_POSTS } from '@/lib/seo-index';
+import { getAllBikes } from '@/lib/ebike-data';
+import { INDEXABLE_BEST, INDEXABLE_BIKES, NOINDEX_POSTS } from '@/lib/seo-index';
 
 const SITE_URL = 'https://bestbikeforme.com';
 
@@ -26,7 +27,7 @@ const BEST_CATEGORIES = [
   'off-road-ebikes',
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -60,5 +61,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...bestRoutes, ...blogRoutes];
+  // Alleen profielen met eigen inhoud (INDEXABLE_BIKES); de rest is noindex.
+  const bikeRoutes: MetadataRoute.Sitemap = INDEXABLE_BIKES.length
+    ? (await getAllBikes())
+        .filter((b) => INDEXABLE_BIKES.includes(b.slug))
+        .map((b) => ({
+          url: `${SITE_URL}/bikes/${b.brand.toLowerCase().replace(/\s+/g, '-')}/${b.slug}`,
+          lastModified: new Date(b.checksVerifiedAt ?? b.updatedAt ?? now),
+          changeFrequency: 'monthly',
+          priority: 0.7,
+        }))
+    : [];
+
+  return [...staticRoutes, ...bestRoutes, ...blogRoutes, ...bikeRoutes];
 }

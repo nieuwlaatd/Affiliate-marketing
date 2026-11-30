@@ -12,6 +12,7 @@ import SaveButton from '@/components/SaveButton';
 import { Icon, RouteBike } from '@/components/Icon';
 import CompareButton from '@/components/CompareButton';
 import { getAllBikes, getBikeBySlug, getSimilarBikes } from '@/lib/ebike-data';
+import { INDEXABLE_BIKES } from '@/lib/seo-index';
 
 const motorLabels: Record<string, string> = { 'mid-drive': 'Mid-drive', 'front-hub': 'Front hub', 'rear-hub': 'Rear hub' };
 const frameLabels: Record<string, string> = { 'step-through': 'Step-through', 'step-over': 'Step-over', 'sport': 'Sport' };
@@ -45,13 +46,15 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   // waren ~75% van de indexeerbare URL's na de August 2026 spam update. Ze
   // blijven bestaan voor bezoekers vanuit quiz/filters/vergelijker.
   // Zie SEO-RECOVERY-ANALYSE.md in de repo-root.
+  // Uitzondering: profielen met eigen inhoud staan in INDEXABLE_BIKES.
+  const indexable = INDEXABLE_BIKES.includes(bike.slug);
   const title = `${bike.brand} ${bike.model}: Specs, Price & Alternatives`;
   const description = `${bike.brand} ${bike.model} specs at a glance: ${bike.torque} Nm motor, claimed range up to ${bike.rangeManufacturer} mi, $${bike.price.toLocaleString('en-US')}. Compare it with similar e-bikes.`;
   const brandSlug = bike.brand.toLowerCase().replace(/\s+/g, '-');
   return {
     title,
     description,
-    robots: { index: false, follow: true },
+    robots: { index: indexable, follow: true },
     alternates: { canonical: `/bikes/${brandSlug}/${bike.slug}` },
     openGraph: { title, description, images: bike.images?.[0] ? [bike.images[0]] : [DEFAULT_OG_IMAGE], type: 'website' },
     twitter: { card: 'summary_large_image', title, description },

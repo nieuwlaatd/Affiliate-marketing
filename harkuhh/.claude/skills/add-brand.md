@@ -133,7 +133,9 @@ If `cdn.shopify.com` is the hostname, it's likely already configured.
    - Add a new entry in `AFFILIATE_TAGS` array with the correct `match` patterns (brand name + domain keywords) and `tag` function
    - If the program is confirmed active, do NOT set `pending: true`
    - Only set `pending: true` if explicitly told "pending approval"
-2. If no code provided, note this as a TODO for the user
+2. Network programs (Awin, Impact, Rakuten, AvantLink) do NOT go in `AFFILIATE_TAGS`: one appended ID does not attribute there. Once the user is approved, run `py -m affiliate_tools sync`, `links` and `export-site` from the repo root and copy `affiliate_tools/output/site_affiliate_map.json` to `harkuhh/data/`. For Awin, also fill `awinPublisherId` in `AFFILIATE_IDS`.
+3. If no code provided, note this as a TODO for the user
+4. New bikes stay `noindex` (catalog only). Never add their slugs to `INDEXABLE_BIKES` in `lib/seo-index.ts` as part of onboarding.
 
 ### Step 5: Verify & Report
 
