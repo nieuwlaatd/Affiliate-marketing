@@ -1,7 +1,8 @@
 /**
  * Logo B, "Road Sign": the bike on a yellow diamond sign, wordmark in caps on two lines.
  * Geometry from brand/logo/bbfm-mark.svg. Below 64 px the brand guide uses the compact
- * mark (heavier strokes, no inner ring, no saddle), the same one as the Open Graph lockup.
+ * mark (heavier strokes, no inner ring), the same one as the Open Graph lockup. Saddle and
+ * handlebar stay in at every size.
  * The text stays live type in the display font, so it follows currentColor.
  */
 const SIZES = {
@@ -23,7 +24,7 @@ export function SignMark({ size = 40, className = '' }: { size?: number; classNa
       <g transform="translate(25 32) scale(0.78)" stroke="#1D2125" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5.5">
         <circle cx="13" cy="27" r="10" />
         <circle cx="51" cy="27" r="10" />
-        <path d="M45 12 L51 27 M45 12 L43.5 7.5 M41 7.5 H47.5 M13 27 L24 12 L45 12 L30 27 Z M24 12 L30 27" />
+        <path d="M45 12 L51 27 M45 12 L43.5 7.5 M41 7.5 H47.5 M24 12 L23 8 M19.5 8 H27 M13 27 L24 12 L45 12 L30 27 Z M24 12 L30 27" />
       </g>
     </svg>
   );
