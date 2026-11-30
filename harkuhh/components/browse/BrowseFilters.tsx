@@ -4,6 +4,9 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { activeFilterCount, parseBrowse, toQuery, type BrowseFilters as F } from '@/lib/browse';
 import { useRide } from '@/lib/ride-context';
 import { answeredCount } from '@/lib/ride';
+import { BUY_CHANNELS, type BuyChannel } from '@/lib/buy';
+
+const STATE_NAMES: Record<string, string> = { AK: 'Alaska', HI: 'Hawaii' };
 
 /**
  * Browse filters. Rendered in the left rail on desktop (through a portal from
@@ -15,6 +18,8 @@ export default function BrowseFilters({ brands, variant }: { brands: string[]; v
   const f = parseBrowse(new URLSearchParams(sp.toString()));
   const { ride, ready } = useRide();
   const hasRide = ready && answeredCount(ride) > 0;
+  // Alleen Alaska en Hawaii krijgen een eigen label: daar levert een groot deel niet.
+  const homeState = f.useRide && ready && (ride.state === 'AK' || ride.state === 'HI') ? ride.state : undefined;
 
   const set = (patch: Partial<F>) => {
     const q = toQuery({ ...f, ...patch });
@@ -69,6 +74,21 @@ export default function BrowseFilters({ brands, variant }: { brands: string[]; v
           {[500, 750, 1000, 1250, 1500, 2000, 2500, 3500].map((p) => <option key={p} value={p}>Up to ${p.toLocaleString('en-US')}</option>)}
         </select>
       </label>
+
+      <fieldset className="flex flex-col gap-1.5 px-1">
+        <legend className={`${label} mb-1.5`}>Where to buy</legend>
+        <div className="flex flex-wrap gap-1.5">
+          {BUY_CHANNELS.map((c) => {
+            const on = f.buy.includes(c.id);
+            const text = c.id === 'home' && homeState && STATE_NAMES[homeState] ? `Ships to ${STATE_NAMES[homeState]}` : c.label;
+            return (
+              <button key={c.id} type="button" aria-pressed={on} className={chip(on)} onClick={() => set({ buy: toggleIn(f.buy, c.id) as BuyChannel[] })}>
+                {text}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
 
       <fieldset className="flex flex-col gap-1.5 px-1">
         <legend className={`${label} mb-1.5`}>Frame</legend>

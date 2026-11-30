@@ -13,6 +13,8 @@ import { Icon, RouteBike } from '@/components/Icon';
 import CompareButton from '@/components/CompareButton';
 import { getAllBikes, getBikeBySlug, getSimilarBikes } from '@/lib/ebike-data';
 import { INDEXABLE_BIKES } from '@/lib/seo-index';
+import { buyInfoFor } from '@/lib/availability';
+import { RETAILER_NAMES } from '@/lib/buy';
 
 const motorLabels: Record<string, string> = { 'mid-drive': 'Mid-drive', 'front-hub': 'Front hub', 'rear-hub': 'Rear hub' };
 const frameLabels: Record<string, string> = { 'step-through': 'Step-through', 'step-over': 'Step-over', 'sport': 'Sport' };
@@ -103,6 +105,37 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
   if (bike.bikeClass === 'class-3') categoryLinks.push({ href: '/best/class-3-ebikes', label: 'Best Class 3 e-bikes' });
   if (bike.price <= 1000) categoryLinks.push({ href: '/best/ebikes-under-1000', label: 'Best e-bikes under $1,000' });
   else if (bike.price <= 1500) categoryLinks.push({ href: '/best/ebikes-under-1500', label: 'Best e-bikes under $1,500' });
+
+  // Waar je hem kunt kopen (lib/availability.ts, per merk)
+  const buy = buyInfoFor(bike.brand);
+  const buyLines: { text: string; href?: string }[] = [];
+  if (buy) {
+    if (buy.home === true) {
+      buyLines.push({
+        text:
+          buy.shipsAK && buy.shipsHI
+            ? 'Ships to your home in all 50 states (extra fee for Alaska and Hawaii may apply).'
+            : buy.shipsAK === false && buy.shipsHI === false
+              ? 'Ships to your home in the lower 48 states. Not to Alaska or Hawaii.'
+              : buy.shipsAK === false && buy.shipsHI === true
+                ? 'Ships to your home in the lower 48 states and Hawaii. Not to Alaska.'
+                : 'Ships to your home. Check Alaska and Hawaii at checkout.',
+      });
+    } else if (buy.home === false) {
+      buyLines.push({ text: `${bike.brand} does not ship e-bikes to homes: you buy through a local shop or retailer.` });
+    }
+    if (buy.shop) {
+      buyLines.push({
+        text: `Sold at local bike shops${buy.testRides ? ', many with test rides' : ''}${buy.pickup ? '. You can also order online and pick it up there' : ''}.`,
+        href: buy.dealerLocatorUrl ?? undefined,
+      });
+    } else if (buy.pickup) {
+      buyLines.push({ text: 'Order online and pick it up at a shop.' });
+    }
+    if (buy.retailers.length) {
+      buyLines.push({ text: `Also sold at ${buy.retailers.map((r) => RETAILER_NAMES[r] ?? r).join(', ')} (check that the listing is for this model).` });
+    }
+  }
 
   const skipIfItems: string[] = [];
   if (bike.weight > 55) skipIfItems.push(`Need to lift the bike often: at ${bike.weight} lbs it is heavy`);
@@ -217,6 +250,29 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
                   Check availability at {bike.brand}
                   <Icon name="external" size={18} />
                 </AffiliateLink>
+              </div>
+            )}
+
+            {buyLines.length > 0 && (
+              <div className="mt-6 rounded-[14px] bg-[var(--surface)] p-4">
+                <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Where to buy {bike.brand} in the US</p>
+                <ul className="space-y-1.5 text-[15px] text-[var(--foreground)]">
+                  {buyLines.map((line) => (
+                    <li key={line.text} className="flex items-start gap-2.5">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[var(--foreground)]" />
+                      <span>
+                        {line.text}
+                        {line.href && (
+                          <>
+                            {' '}
+                            <a href={line.href} target="_blank" rel="noopener nofollow" className="link-signal font-semibold">Find a shop</a>
+                          </>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs text-[var(--muted)]">From {bike.brand}&apos;s shipping and store pages, checked November 2026.</p>
               </div>
             )}
           </div>

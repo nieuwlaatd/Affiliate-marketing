@@ -5,6 +5,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
 import type { EBike } from '@/lib/types';
+import type { BuyInfo } from '@/lib/buy';
 import type { StateRule } from '@/lib/ride';
 import { answeredCount, budgetOf, formatHeight } from '@/lib/ride';
 import { useRide } from '@/lib/ride-context';
@@ -19,11 +20,21 @@ const noop = () => () => {};
 const getRailSlot = () => document.getElementById('rail-slot');
 const noSlot = () => null;
 
-export default function BrowseClient({ bikes, states, brands }: { bikes: EBike[]; states: StateRule[]; brands: string[] }) {
+export default function BrowseClient({
+  bikes,
+  states,
+  brands,
+  buyMap,
+}: {
+  bikes: EBike[];
+  states: StateRule[];
+  brands: string[];
+  buyMap: Record<string, BuyInfo>;
+}) {
   const sp = useSearchParams();
   const f = useMemo(() => parseBrowse(new URLSearchParams(sp.toString())), [sp]);
   const { ride, ready } = useRide();
-  const items = useMemo(() => applyBrowse(bikes, f, ready ? ride : {}, states), [bikes, f, ride, ready, states]);
+  const items = useMemo(() => applyBrowse(bikes, f, ready ? ride : {}, states, buyMap), [bikes, f, ride, ready, states, buyMap]);
   const [limit, setLimit] = useState(PAGE);
   const [showFilters, setShowFilters] = useState(false);
   // The left rail renders an empty slot; the filters are portalled into it on desktop.

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { BrowseItem } from '@/lib/browse';
+import { buySummary } from '@/lib/buy';
 import SaveButton from '@/components/SaveButton';
 import CheckIcon from '@/components/fitcheck/CheckIcon';
 import CompareButton from '@/components/CompareButton';
@@ -40,6 +41,7 @@ export default function BrowseCard({ item }: { item: BrowseItem }) {
           })}
         </ul>
         {bike.rangePractical > 0 && <span className="text-[13px] text-[var(--muted)]">Real range about {bike.rangePractical} mi · {bike.weight ? `${bike.weight} lb` : 'weight n/a'}</span>}
+        {buySummary(item.buy) && <span className="text-[13px] text-[var(--muted)]">Buy: {buySummary(item.buy)}</span>}
         <div className="mt-auto flex flex-wrap gap-2 pt-1">
           <SaveButton bike={{ slug: bike.slug, brand: bike.brand, model: bike.model, price: bike.price, image: bike.images?.[0], savedAt: '' }} source="browse" className="min-h-10 px-4 text-sm" />
           <CompareButton bike={{ slug: bike.slug, brand: bike.brand, model: bike.model, image: bike.images?.[0] }} className="min-h-10 px-4 text-sm" />
