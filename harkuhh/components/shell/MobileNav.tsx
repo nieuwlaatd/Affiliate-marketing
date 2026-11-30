@@ -7,6 +7,7 @@ import { budgetOf, formatHeight, useOf } from '@/lib/ride';
 import ThemeToggle from '@/components/ThemeToggle';
 import Wordmark from './Wordmark';
 import RideSummary from './RideSummary';
+import RailSaved from './RailSaved';
 import { PRIMARY_NAV } from './nav';
 
 /** Phone and tablet: the left rail becomes a top bar, a ride strip and a menu panel. */
@@ -78,6 +79,7 @@ export default function MobileNav() {
             ))}
           </nav>
           <RideSummary onNavigate={close} />
+          <RailSaved onNavigate={close} />
           <div className="flex items-center justify-between text-sm text-[var(--on-asphalt-muted)]">
             <div className="flex gap-4">
               <Link href="/about" onClick={close}>About</Link>

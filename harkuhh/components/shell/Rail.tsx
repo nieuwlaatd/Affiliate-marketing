@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import ThemeToggle from '@/components/ThemeToggle';
 import Wordmark from './Wordmark';
 import RideSummary from './RideSummary';
+import RailSaved from './RailSaved';
 import { GUIDE_LINKS, PRIMARY_NAV } from './nav';
 
 function isActive(pathname: string, href: string) {
@@ -62,12 +63,15 @@ export default function Rail() {
 
       <RideSummary />
 
-      <div className="mt-auto flex items-center justify-between gap-2 px-1 text-sm text-[var(--on-asphalt-muted)]">
+      <div className="mt-auto flex flex-col gap-4">
+        <RailSaved />
+        <div className="flex items-center justify-between gap-2 px-1 text-sm text-[var(--on-asphalt-muted)]">
         <div className="flex gap-4">
           <Link href="/about" className="hover:text-[var(--on-asphalt)]">About</Link>
           <Link href="/affiliate-disclosure" className="hover:text-[var(--on-asphalt)]">Disclosure</Link>
         </div>
         <ThemeToggle />
+        </div>
       </div>
     </aside>
   );

@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import BikeCard from '@/components/BikeCard';
 import FilterMatchBlock from '@/components/FilterMatchBlock';
 import AffiliateLink from '@/components/AffiliateLink';
+import SaveButton from '@/components/SaveButton';
 import { getAllBikes, getBikeBySlug, getSimilarBikes } from '@/lib/ebike-data';
 
 const motorLabels: Record<string, string> = { 'mid-drive': 'Mid-drive', 'front-hub': 'Front hub', 'rear-hub': 'Rear hub' };
@@ -185,6 +186,10 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
                 <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" className="cta-primary px-6 py-3 font-bold rounded-lg text-center" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
                   Check best price →
                 </AffiliateLink>
+                <SaveButton
+                  source="bike_page"
+                  bike={{ slug: bike.slug, brand: bike.brand, model: bike.model, price: bike.price, image: bike.images?.[0], savedAt: '' }}
+                />
               </div>
             ) : (
               <div className="flex flex-col sm:flex-row gap-3 mt-8">

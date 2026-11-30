@@ -67,3 +67,13 @@ export function trackFitCheckResults(p: { n_results: number; in_budget: number; 
 export function trackFitCheckRefined(p: { chip: string; value: string | number | boolean }) {
   capture("fitcheck_refined", p);
 }
+
+// ── Saved bikes and price alerts ─────────────────────────────
+
+export function trackBikeSaved(p: { slug: string; brand: string; saved: boolean; source: string }) {
+  capture("bike_saved", p);
+}
+
+export function trackPriceAlertsSignup(p: { n_bikes: number; ok: boolean }) {
+  capture("price_alerts_signup", p);
+}
