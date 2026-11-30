@@ -73,13 +73,16 @@ export function Icon({ name, size = 20, strokeWidth, title, className, ...rest }
   );
 }
 
-/** Het merkfietsje (ruit van logo B, de Fit Check-route, lege plekken). Geel met asfalt. */
-export function RouteBike({ width = 44, height = 30 }: { width?: number; height?: number }) {
+/** Het merkfietsje: dezelfde fiets als logo B (brand/logo/bbfm-mark.svg, met zadel
+ *  en stuur), met gele wielen. Fit Check-route, lege plekken. Geel met asfalt. */
+export function RouteBike({ width = 44, height = 28 }: { width?: number; height?: number }) {
   return (
-    <svg width={width} height={height} viewBox="0 0 36 24" fill="none" aria-hidden="true" focusable="false">
-      <circle cx="8" cy="15" r="6" stroke="var(--asphalt)" strokeWidth="2.5" fill="var(--signal)" />
-      <circle cx="28" cy="15" r="6" stroke="var(--asphalt)" strokeWidth="2.5" fill="var(--signal)" />
-      <path d="M8 15 L15 6 H24 L28 15 M15 6 L19 15 H8" stroke="var(--asphalt)" strokeWidth="2.5" strokeLinejoin="round" />
+    <svg width={width} height={height} viewBox="0 0 64 40" fill="none" aria-hidden="true" focusable="false">
+      <g stroke="var(--asphalt)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="13" cy="27" r="10" fill="var(--signal)" />
+        <circle cx="51" cy="27" r="10" fill="var(--signal)" />
+        <path d="M45 12 L51 27 M45 12 L43.5 7.5 M41 7.5 H47.5 M24 12 L23 8 M19.5 8 H27 M13 27 L24 12 L45 12 L30 27 Z M24 12 L30 27" />
+      </g>
     </svg>
   );
 }

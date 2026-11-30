@@ -140,8 +140,9 @@ If `cdn.shopify.com` is the hostname, it's likely already configured.
 After all changes:
 
 1. **Verify Supabase**: Query to confirm bikes were inserted
+   Then run `npm run catalog:snapshot` (in `harkuhh/`) and commit `data/catalog-snapshot.json`, so builds without Supabase and the old /e-bikes/* redirects know the new bikes.
 2. **Restart dev server** if `next.config.ts` was modified (config changes require restart)
-3. **Check for errors**: Load `/e-bikes/overzicht` and verify no runtime errors
+3. **Check for errors**: Load `/bikes` and verify no runtime errors
 4. Provide a summary:
 
 ```

@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { EBike } from './types';
-import staticCatalog from '@/data/us-ebikes.json';
+import catalogSnapshot from '@/data/catalog-snapshot.json';
 
 /**
  * Multi-affiliate URL tagging system.
@@ -252,53 +252,52 @@ function supabase() {
 }
 
 /**
- * Without Supabase env (Vercel Preview deployments, a fresh clone) the build
- * used to crash with "supabaseUrl is required". Fall back to the static
- * catalog in data/us-ebikes.json so previews build and show real bikes.
- * Production has the env vars and always reads Supabase.
+ * Without Supabase env (Vercel Preview deployments, a fresh clone) or when a
+ * query fails, read data/catalog-snapshot.json: the full `ebikes` table as
+ * raw rows (refresh with `npm run catalog:snapshot`). It holds every bike
+ * that ever had a page, so the 301s from the old /e-bikes/[brand]/[model]
+ * URLs never end on a 404. Production has the env vars and reads Supabase.
  */
 function hasSupabaseEnv(): boolean {
   return !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 }
 
 let warned = false;
-function staticBikes(): EBike[] {
+function snapshotBikes(reason: string): EBike[] {
   if (!warned) {
-    console.warn('[ebike-data] Supabase env missing: using data/us-ebikes.json (preview fallback)');
+    console.warn(`[ebike-data] ${reason}: using data/catalog-snapshot.json`);
     warned = true;
   }
-  return (staticCatalog as unknown as EBike[]).map((b) => ({
-    ...b,
-    id: b.id ?? b.slug,
-    affiliateUrl: withAffiliateTag(b.affiliateUrl, b.brand),
-    testRideUrl: b.testRideUrl ?? '',
-  }));
+  return (catalogSnapshot as Record<string, unknown>[]).map(mapRowToEBike);
 }
 
 export async function getAllBikes(): Promise<EBike[]> {
-  if (!hasSupabaseEnv()) return staticBikes();
+  if (!hasSupabaseEnv()) return snapshotBikes('Supabase env missing');
   const { data, error } = await supabase()
     .from('ebikes')
     .select('*')
     .order('score_overall', { ascending: false });
 
-  if (error) {
-    console.error('Error fetching ebikes:', error);
-    return [];
+  if (error || !data?.length) {
+    if (error) console.error('Error fetching ebikes:', error);
+    return snapshotBikes('Supabase query failed');
   }
-  return (data || []).map(mapRowToEBike);
+  return data.map(mapRowToEBike);
 }
 
 export async function getBikeBySlug(slug: string): Promise<EBike | undefined> {
-  if (!hasSupabaseEnv()) return staticBikes().find((b) => b.slug === slug);
+  if (!hasSupabaseEnv()) return snapshotBikes('Supabase env missing').find((b) => b.slug === slug);
   const { data, error } = await supabase()
     .from('ebikes')
     .select('*')
     .eq('slug', slug)
-    .single();
+    .maybeSingle();
 
-  if (error || !data) return undefined;
-  return mapRowToEBike(data);
+  if (data) return mapRowToEBike(data);
+  // A failed query, or a row that was removed from the table: the snapshot
+  // still knows the bike, so its old URL keeps working.
+  if (error) console.error('Error fetching ebike:', error);
+  return (catalogSnapshot as Record<string, unknown>[]).filter((r) => r.slug === slug).map(mapRowToEBike)[0];
 }
 
 export async function getSimilarBikes(bike: EBike, count: number = 3): Promise<EBike[]> {

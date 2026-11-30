@@ -120,7 +120,7 @@ into a component (illustrations like the home hero bike are the exception).
   `shield`, `battery`, `weight`, `ruler`.
 - Check marks always through `<CheckIcon status="ok|warn|unknown">`, which adds
   the right color and label.
-- `<RouteBike>` is the brand bike (yellow wheels, asphalt frame): the Fit Check
+- `<RouteBike>` is the brand bike, the same bike as logo B with saddle and handlebar (yellow wheels, asphalt frame): the Fit Check
   route, empty image slots.
 - Icon-only buttons get an `aria-label`; decorative icons stay `aria-hidden`.
   No emoji as icons.

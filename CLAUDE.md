@@ -9,14 +9,14 @@ Next.js 16 has breaking changes vs 14/15. Check `harkuhh/node_modules/next/dist/
 - `harkuhh/app/`: page.tsx (home), layout.tsx (root layout: fonts, RideProvider, left Rail + MobileNav, Footer), fit-check + fit-check/results (the 3-question Fit Check), bikes (Browse; filters portal into the rail), bikes/[brand]/[model] (bike profile, noindex), compare, saved (saved bikes + price alerts), how-we-check, blog + blog/[slug], best/[category], stores (noindex), api/price-alerts (+ unsubscribe), api/cron/price-alerts; brand (style guide, noindex), blog/ebike-laws (e-bike laws hub); vs/* and best-ebikes/* return 410 (lib/gone.ts)
 - `harkuhh/components/`: shell/ (Rail, MobileNav, Wordmark (logo B), RideSummary, RailSaved, nav.ts), fitcheck/ (FitCheckClient, ResultsClient, ResultCard, RouteProgress, CheckIcon), browse/ (BrowseClient, BrowseFilters, BrowseCard), saved/SavedClient, SaveButton, ProfileChecks, BikeCard, Footer, ShortlistBar, StoreMap, Icon (the only icon set + RouteBike), RollingNumber (per-digit roll for changing counts), Ticker
 - `harkuhh/lib/`: ride.ts + ride-context.tsx ("Your ride" store), fit.ts (checks + scoring), browse.ts (URL filters), saved.ts (saved bikes), price-alerts.ts (server, service role), seo-index.ts (what may be indexed), og.ts (default share image for pages that set their own openGraph), types.ts (EBike, FilterState, enums), ebike-data.ts (Supabase fetch + affiliate URL tagging; networks AvantLink/ShareASale/Impact/Rakuten/GoAffPro/direct, per-brand IDs via appendParam/deepLink), blog-data.ts (POSTS array: slug, title, description, category, publishedAt, readingTime, content markdown, relatedSlugs), store-data.ts + dealers.ts (dealers), state-data.ts, gone.ts (410 response), supabase/client.ts, shortlist-context.tsx
-- `harkuhh/data/`: us-ebikes.json (static catalog, 88+ bikes), curated-overrides.json
+- `harkuhh/data/`: catalog-snapshot.json (full Supabase `ebikes` snapshot, 109 bikes; fallback for builds without Supabase), us-ebikes.json + curated-overrides.json (scraper output/input, `scripts/scrape-us-ebikes.ts`)
 
 EBike key fields: brand, model, slug, price, priceCategory, motorType, frameType, suitableFor[], bikeClass, batteryCapacity, rangeManufacturer, rangePractical, weight, scoreOverall, affiliateUrl, affiliateNetwork, description, highlights[]
 
 ## Task -> file
 
 - Blog post -> `lib/blog-data.ts` POSTS array
-- Add/edit bike -> `data/us-ebikes.json` or Supabase
+- Add/edit bike -> Supabase `ebikes`, then `npm run catalog:snapshot` (refreshes `data/catalog-snapshot.json`, the build fallback)
 - Styling -> Tailwind classes in the component TSX, built from the blocks in `harkuhh/DESIGN.md` section 7
 - New block, icon or motion -> add it to `DESIGN.md`, `app/brand/` and (motion) `globals.css` in the same change
 - New page -> `app/` per App Router conventions (Next 16 docs)
