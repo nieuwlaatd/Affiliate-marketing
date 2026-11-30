@@ -50,6 +50,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/how-we-test',
+        destination: '/how-we-score',
+        permanent: true,
+      },
+      {
         source: '/compare',
         destination: '/e-bikes/vergelijk',
         permanent: true,

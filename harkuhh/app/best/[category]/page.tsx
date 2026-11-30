@@ -586,7 +586,7 @@ export default async function BestCategoryPage({ params }: { params: Promise<{ c
         <div className="mt-6 p-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] text-sm text-[var(--muted)] max-w-3xl">
           <strong className="text-[var(--foreground)]">How we rank:</strong> every bike is scored on value,
           real-world range, power, comfort, build quality and versatility.{' '}
-          <Link href="/how-we-test" className="underline hover:text-[var(--foreground)] transition-colors">See our full methodology.</Link>{' '}
+          <Link href="/how-we-score" className="underline hover:text-[var(--foreground)] transition-colors">See our full methodology.</Link>{' '}
           We earn an affiliate commission if you buy through our links, but it never changes the ranking.
         </div>
 

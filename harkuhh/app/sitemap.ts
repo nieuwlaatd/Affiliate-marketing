@@ -1,5 +1,4 @@
 import type { MetadataRoute } from 'next';
-import { getAllBikes } from '@/lib/ebike-data';
 import { getAllPosts } from '@/lib/blog-data';
 
 const SITE_URL = 'https://bestbikeforme.com';
@@ -7,7 +6,9 @@ const SITE_URL = 'https://bestbikeforme.com';
 // 2026-08-22: /vs/* (51 pagina's) en /best-ebikes/* (54 staten) staan op
 // noindex en zijn hier verwijderd. Samen waren ze 105 van de 250 URL's in
 // deze sitemap en goed voor 70 vertoningen en 0 klikken sinds de lancering.
-// Zie de noindex-toelichting in de betreffende page.tsx-bestanden.
+// 2026-11-30: /vs/* en /best-ebikes/* geven nu 410 Gone (lib/gone.ts).
+// Bike-detailpagina's (~109, templated catalogus-output) staan op noindex en
+// zijn hier ook verwijderd. Zie SEO-RECOVERY-ANALYSE.md in de repo-root.
 
 const BEST_CATEGORIES = [
   'ebikes-under-1000',
@@ -24,7 +25,7 @@ const BEST_CATEGORIES = [
   'off-road-ebikes',
 ];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -35,9 +36,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/stores`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/e-bikes/quiz`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/best-ebikes`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${SITE_URL}/how-we-test`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/how-we-score`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/affiliate-disclosure`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
@@ -51,19 +51,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  let bikeRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const bikes = await getAllBikes();
-    bikeRoutes = bikes.map((b) => ({
-      url: `${SITE_URL}/e-bikes/${b.brand.toLowerCase().replace(/\s+/g, '-')}/${b.slug}`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    }));
-  } catch {
-    // DB unavailable at build time — static routes still ship
-  }
-
   // Echte publicatie/update-datums: Google vertrouwt lastmod alleen als die
   // niet bij elke build verspringt, en pikt nieuwe posts dan sneller op.
   const blogRoutes: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
@@ -73,5 +60,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...bestRoutes, ...blogRoutes, ...bikeRoutes];
+  return [...staticRoutes, ...bestRoutes, ...blogRoutes];
 }

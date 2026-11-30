@@ -63,7 +63,7 @@ export default function AboutPage() {
               <strong>One consistent scoring method.</strong> Every bike is rated
               on the same six axes, so a score means the same thing across brands.
               See exactly how on our{' '}
-              <Link href="/how-we-test">how we test</Link> page.
+              <Link href="/how-we-score">how we score</Link> page.
             </li>
             <li>
               <strong>Real-world range, not lab numbers.</strong> We show the range
@@ -105,7 +105,7 @@ export default function AboutPage() {
             there is no favorite brand, no advertiser pressure and no reviewer
             bias; and the catalog and prices are kept current far more often than a
             small human team could manage. The method itself is documented on our{' '}
-            <Link href="/how-we-test">how we test</Link> page so you can see
+            <Link href="/how-we-score">how we score</Link> page so you can see
             exactly how a ranking is reached.
           </p>
           <p>

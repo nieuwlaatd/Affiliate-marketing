@@ -1,5 +1,5 @@
 /**
- * Central editorial identity, reused across the About page, the How We Test
+ * Central editorial identity, reused across the About page, the How We Score
  * page, article bylines and Article/Organization schema. Keeping this in one
  * place makes the site's attribution consistent.
  *
