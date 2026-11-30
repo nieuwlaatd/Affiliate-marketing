@@ -1,6 +1,7 @@
 import Ticker from '@/components/Ticker';
 import { Icon } from '@/components/Icon';
-import CheckIcon from '@/components/fitcheck/CheckIcon';
+import ExampleResult, { pickExampleBike } from '@/components/home/ExampleResult';
+import { getAllBikes } from '@/lib/ebike-data';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BUDGETS } from '@/lib/ride';
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
     "Tell us your budget, how you ride and your size. Get 3 e-bikes that fit, checked for payload, battery safety, warranty and your state's rules. 3 questions, 60 seconds, no account.",
   alternates: { canonical: '/' },
 };
+
+// Het voorbeeldresultaat komt uit de catalogus; elk uur vers.
+export const revalidate = 3600;
 
 const CHECKS = ['Payload checked', 'Battery certification', 'Real-world range', 'Warranty and service', 'Legal in your state', 'Fits your height'];
 
@@ -31,7 +35,11 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">{children}</span>;
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const bikes = await getAllBikes();
+  const example = pickExampleBike(bikes);
+  const listed = bikes.filter((b) => b.available !== false && b.price > 0).length;
+
   return (
     <div className="mx-auto flex max-w-[1180px] flex-col gap-7 px-4 py-6 sm:px-8 sm:py-8">
       <Eyebrow>Mile 0 · Start here</Eyebrow>
@@ -61,28 +69,15 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+          {/* Risico weg: wat het kost (niets) en wat we niet doen. Hormozi: moeite en twijfel omlaag. */}
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
+            <li className="flex items-center gap-1.5"><span aria-hidden="true" className="h-2 w-2 flex-none rounded-full bg-[var(--asphalt)]" />Free, no account, no email</li>
+            <li className="flex items-center gap-1.5"><span aria-hidden="true" className="h-2 w-2 flex-none rounded-full bg-[var(--asphalt)]" />{listed} bikes, same 6 checks each</li>
+            <li className="flex items-center gap-1.5"><span aria-hidden="true" className="h-2 w-2 flex-none rounded-full bg-[var(--asphalt)]" />Commission never changes the order</li>
+          </ul>
         </section>
 
-        <section aria-label="What a result looks like" className="relative flex min-h-[400px] flex-col justify-between gap-4 overflow-hidden rounded-[20px] bg-[var(--surface)] p-7">
-          <Eyebrow>Example result</Eyebrow>
-          <svg viewBox="0 0 420 260" className="h-[220px] w-full" fill="none" aria-hidden="true">
-            <path d="M-10 244 C 90 204, 160 254, 240 224 S 380 194, 440 214" stroke="var(--asphalt)" strokeWidth="26" strokeLinecap="round" />
-            <path d="M-10 244 C 90 204, 160 254, 240 224 S 380 194, 440 214" stroke="var(--signal)" strokeWidth="4" strokeDasharray="14 12" />
-            <circle cx="110" cy="170" r="54" stroke="var(--foreground)" strokeWidth="7" />
-            <circle cx="310" cy="170" r="54" stroke="var(--foreground)" strokeWidth="7" />
-            <path d="M110 170 L190 170 Q 225 160 272 82 L310 170" stroke="var(--foreground)" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" />
-            <path d="M190 170 L168 94 M110 170 L172 108" stroke="var(--foreground)" strokeWidth="7" strokeLinecap="round" />
-            <path d="M150 88 H190" stroke="var(--foreground)" strokeWidth="9" strokeLinecap="round" />
-            <path d="M272 82 L262 54 H296" stroke="var(--foreground)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-            <rect x="205" y="112" width="44" height="18" rx="6" transform="rotate(-52 227 121)" fill="var(--signal)" />
-          </svg>
-          <div className="flex min-w-[250px] flex-col gap-2.5 self-end rounded-[14px] bg-[var(--card-bg)] p-5 shadow-[var(--shadow-card)]">
-            <span className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Why it fits you</span>
-            <span className="flex items-center gap-2 text-[15px]"><CheckIcon status="ok" size={18} />Carries you and your gear, with room to spare</span>
-            <span className="flex items-center gap-2 text-[15px]"><CheckIcon status="ok" size={18} />Real range covers your ride twice</span>
-            <span className="flex items-center gap-2 text-[15px]"><CheckIcon status="warn" size={18} />Only a 1-year warranty</span>
-          </div>
-        </section>
+        <ExampleResult bike={example} />
       </div>
 
       {/* TICKER: what we check, drifting by like scenery */}
@@ -135,10 +130,38 @@ export default function HomePage() {
         <p className="max-w-[760px] text-base leading-relaxed">
           We don&apos;t test-ride every bike, and we don&apos;t pretend to. We check payload, height range, battery certification, warranty and the rules in your state, and every check shows where it comes from. When we haven&apos;t verified something yet, we say so. Commissions never change the order.
         </p>
+        <ul className="grid gap-3 text-[15px] sm:grid-cols-3">
+          {[
+            ['No paid spots', 'Brands cannot buy a place in your top 3.'],
+            ['No star ratings', 'A check passes, needs a look, or is not verified yet.'],
+            ['No fake tests', 'We never say "we tested it" about a bike we only read up on.'],
+          ].map(([t, b]) => (
+            <li key={t} className="flex flex-col gap-1 rounded-[14px] bg-[var(--asphalt-raised)] p-4">
+              <strong className="text-[var(--on-asphalt)]">{t}</strong>
+              <span className="text-[var(--on-asphalt-muted)]">{b}</span>
+            </li>
+          ))}
+        </ul>
         <div className="flex flex-wrap gap-2.5">
           <Link href="/how-we-check" className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--signal)] px-5 font-semibold text-[#1D2125]">How we check</Link>
           <Link href="/about" className="press inline-flex min-h-12 items-center rounded-full border-2 border-[var(--on-asphalt)] px-5 font-semibold text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]">About us</Link>
         </div>
+      </section>
+
+      {/* PRICE-DROP ALERTS (plan §4.6): geen generieke nieuwsbrief, maar een reden om terug te komen */}
+      <section className="flex flex-wrap items-center gap-5 rounded-[20px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] p-6 sm:p-8">
+        <span className="grid h-14 w-14 flex-none place-items-center rounded-full bg-[var(--surface)] text-[var(--foreground)]">
+          <Icon name="bell" size={26} />
+        </span>
+        <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1.5">
+          <Eyebrow>Finish · Not ready to buy?</Eyebrow>
+          <h2 className="font-display text-[clamp(30px,3.4vw,42px)]">Get an alert when a bike you saved drops in price</h2>
+          <p className="text-[15px] leading-relaxed text-[var(--muted)]">Save a bike, leave your email once, and we tell you when it gets cheaper. Nothing else, and every email has a one-click unsubscribe.</p>
+        </div>
+        <Link href="/saved#alerts" className="press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]">
+          Set up price alerts
+          <Icon name="arrow-right" size={18} />
+        </Link>
       </section>
     </div>
   );

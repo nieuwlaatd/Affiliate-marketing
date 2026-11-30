@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { EBike } from '@/lib/types';
 import type { StateRule } from '@/lib/ride';
 import { useRide } from '@/lib/ride-context';
@@ -11,6 +11,11 @@ import { computeChecks } from '@/lib/fit';
 import { trackPriceAlertsSignup } from '@/lib/analytics';
 import AffiliateLink from '@/components/AffiliateLink';
 import CheckIcon from '@/components/fitcheck/CheckIcon';
+import AsyncLabel from '@/components/AsyncLabel';
+import UndoToast from '@/components/UndoToast';
+import { useDelayedPending } from '@/lib/use-delayed-pending';
+import { haptic } from '@/lib/haptics';
+import type { SavedBike } from '@/lib/saved';
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 
@@ -23,16 +28,40 @@ function PriceSince({ saved, now, savedAt }: { saved: number; now: number; saved
 }
 
 export default function SavedClient({ bikes, states }: { bikes: EBike[]; states: StateRule[] }) {
-  const { ready, items, alertsEmail, remove, setAlertsEmail } = useSaved();
+  const { ready, items, alertsEmail, remove, restore, setAlertsEmail } = useSaved();
   const { ride } = useRide();
   const state = ride.state ? states.find((s) => s.abbr === ride.state) : undefined;
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'not_ready' | 'invalid' | 'error'>('idle');
+  // Async-knop: meteen uit, spinner pas na 300ms, dan minstens 500ms.
+  const busy = useDelayedPending(status === 'sending');
+  const [shaking, setShaking] = useState(false);
+  const emailInput = useRef<HTMLInputElement>(null);
+  // Optimistisch verwijderen met Undo, geen confirm.
+  const [undo, setUndo] = useState<{ id: number; bike: SavedBike; index: number } | null>(null);
+
+  const undoSeq = useRef(0);
+  const removeWithUndo = (bike: SavedBike, index: number) => {
+    remove(bike.slug);
+    undoSeq.current += 1;
+    setUndo({ id: undoSeq.current, bike, index });
+  };
+
+  const failed = (next: 'invalid' | 'error' | 'not_ready') => {
+    setStatus(next);
+    haptic('error');
+    if (next === 'invalid') {
+      setShaking(true);
+      emailInput.current?.focus();
+    }
+  };
 
   async function turnOnAlerts(e: React.FormEvent) {
     e.preventDefault();
     const address = (alertsEmail ?? email).trim();
-    if (!address || items.length === 0) return;
+    if (items.length === 0) return;
+    // Zelf valideren bij submit (noValidate), zodat de fout naast het veld staat en het veld schudt.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return failed('invalid');
     setStatus('sending');
     try {
       const res = await fetch('/api/price-alerts', {
@@ -45,11 +74,12 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
       if (ok) {
         setAlertsEmail(address);
         setStatus('ok');
-      } else if (res.status === 503) setStatus('not_ready');
-      else if (res.status === 400) setStatus('invalid');
-      else setStatus('error');
+        haptic('success');
+      } else if (res.status === 503) failed('not_ready');
+      else if (res.status === 400) failed('invalid');
+      else failed('error');
     } catch {
-      setStatus('error');
+      failed('error');
     }
   }
 
@@ -74,7 +104,7 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
         </div>
       ) : (
         <ul className="flex flex-col gap-4">
-          {items.map((item) => {
+          {items.map((item, index) => {
             const current = bikes.find((b) => b.slug === item.slug);
             const checks = current ? computeChecks(current, ride, state) : [];
             const brandSlug = item.brand.toLowerCase().replace(/\s+/g, '-');
@@ -120,8 +150,9 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
                   )}
                   <button
                     type="button"
-                    onClick={() => remove(item.slug)}
-                    className="inline-flex min-h-12 items-center rounded-full border-2 border-[var(--asphalt)] px-5 text-[15px] font-semibold hover:bg-[var(--surface)]"
+                    onClick={() => removeWithUndo(item, index)}
+                    aria-label={`Remove ${item.brand} ${item.model}`}
+                    className="press inline-flex min-h-12 items-center rounded-full border-2 border-[var(--asphalt)] px-5 text-[15px] font-semibold hover:bg-[var(--surface)]"
                   >
                     Remove
                   </button>
@@ -140,8 +171,8 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
               Alerts are on for <strong>{alertsEmail}</strong>. We email you when a saved bike drops in price. Saved a new bike? Update your alerts so it is included.
             </p>
             <form onSubmit={turnOnAlerts}>
-              <button type="submit" disabled={status === 'sending' || items.length === 0} className="inline-flex min-h-12 items-center rounded-full bg-[var(--signal)] px-6 font-bold text-[#1D2125] disabled:opacity-50">
-                {status === 'sending' ? 'Updating...' : `Update alerts (${items.length} bikes)`}
+              <button type="submit" disabled={status === 'sending' || items.length === 0} className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--signal)] px-6 font-bold text-[#1D2125] disabled:opacity-50">
+                <AsyncLabel busy={busy} busyText="Updating...">Update alerts ({items.length} {items.length === 1 ? 'bike' : 'bikes'})</AsyncLabel>
               </button>
             </form>
           </>
@@ -154,31 +185,48 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
             <p className="max-w-[640px] text-base leading-relaxed">
               Wait for the right price. Leave your email and we tell you when one of your saved bikes gets cheaper. Nothing else, and you can unsubscribe in one click.
             </p>
-            <form onSubmit={turnOnAlerts} className="flex flex-wrap gap-2.5">
+            <form onSubmit={turnOnAlerts} noValidate className="flex flex-wrap gap-2.5">
               <label htmlFor="alerts-email" className="sr-only">Email address</label>
               <input
+                ref={emailInput}
                 id="alerts-email"
+                aria-invalid={status === 'invalid' || undefined}
+                aria-describedby="alerts-msg"
+                onAnimationEnd={() => setShaking(false)}
                 type="email"
                 required
                 autoComplete="email"
                 placeholder="you@email.com"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="min-h-[52px] flex-[1_1_240px] rounded-full border-2 border-[var(--on-asphalt)] bg-[var(--card-bg)] px-5 text-base text-[var(--foreground)]"
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (status === 'invalid') setStatus('idle');
+                }}
+                className={`${shaking ? 'shake ' : ''}min-h-[52px] flex-[1_1_240px] rounded-full border-2 ${status === 'invalid' ? 'border-[var(--heads-up)]' : 'border-[var(--on-asphalt)]'} bg-[var(--card-bg)] px-5 text-base text-[var(--foreground)]`}
               />
-              <button type="submit" disabled={status === 'sending' || items.length === 0} className="inline-flex min-h-[52px] items-center rounded-full bg-[var(--signal)] px-6 font-bold text-[#1D2125] disabled:opacity-50">
-                {status === 'sending' ? 'Turning on...' : 'Turn on alerts'}
+              <button type="submit" disabled={status === 'sending' || items.length === 0} className="cta-primary inline-flex min-h-[52px] items-center rounded-full bg-[var(--signal)] px-6 font-bold text-[#1D2125] disabled:opacity-50">
+                <AsyncLabel busy={busy} busyText="Turning on...">Turn on alerts</AsyncLabel>
               </button>
             </form>
             {items.length === 0 && <p className="text-sm text-[var(--on-asphalt-muted)]">Save a bike first, then turn on alerts for it.</p>}
           </>
         )}
-        <p aria-live="polite" className="text-sm text-[var(--on-asphalt-muted)]">
+        <p id="alerts-msg" aria-live="polite" className={status === 'invalid' || status === 'error' ? 'text-[15px] font-bold text-[var(--on-asphalt)]' : 'text-sm text-[var(--on-asphalt-muted)]'}>
           {status === 'not_ready' && 'Price alerts are not switched on yet on our side. Your bikes stay saved in this browser; please try again later.'}
-          {status === 'invalid' && 'That email address does not look right. Please check it.'}
+          {status === 'invalid' && 'That email address does not look right. Check it, for example name@gmail.com.'}
           {status === 'error' && 'Something went wrong. Please try again in a minute.'}
         </p>
       </section>
+
+      {undo && (
+        <UndoToast
+          key={undo.id}
+          id={undo.id}
+          message={`Removed ${undo.bike.brand} ${undo.bike.model}.`}
+          onUndo={() => restore(undo.bike, undo.index)}
+          onDone={() => setUndo(null)}
+        />
+      )}
     </div>
   );
 }

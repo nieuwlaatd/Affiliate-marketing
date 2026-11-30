@@ -7,6 +7,7 @@ import { BUDGETS, USES, type BudgetId, type UseId } from '@/lib/ride';
 import { trackFitCheckAnswered, trackFitCheckStarted } from '@/lib/analytics';
 import RouteProgress from './RouteProgress';
 import { Icon } from '@/components/Icon';
+import { haptic } from '@/lib/haptics';
 
 const STEP_KEYS = ['budget', 'use', 'you'] as const;
 type StepKey = (typeof STEP_KEYS)[number];
@@ -65,12 +66,14 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
     trackFitCheckStarted({ entry: fromHome ? 'home_budget' : initialStep ? `edit_${initialStep}` : 'direct' });
   }, [fromHome, initialBudget, initialStep, setRide]);
 
-  const pickBudget = (id: BudgetId) => {
+  const pickBudget = (id: BudgetId, e?: React.MouseEvent) => {
+    haptic('tap', e);
     setRide({ budget: id });
     trackFitCheckAnswered({ step: 'budget', value: id });
     setStep(1);
   };
-  const pickUse = (id: UseId) => {
+  const pickUse = (id: UseId, e?: React.MouseEvent) => {
+    haptic('tap', e);
     setRide({ use: id });
     trackFitCheckAnswered({ step: 'use', value: id });
     setStep(2);
@@ -83,13 +86,17 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
   const need = weightOk ? Math.round(weightLb * 1.1) : null;
 
   // Valideren bij submit, nooit tijdens het typen. Fout: veld schudt, krijgt focus, melding ernaast.
-  const finish = () => {
+  // e: de klik; bij Enter { detail: 0 }, zodat toetsenbordinvoer nooit tikt.
+  const finish = (e?: { detail?: number }) => {
     if (!weightOk) {
+      haptic('error', e);
       setWeightError(unitMetric ? 'Enter a weight between 27 and 272 kg, for example 95.' : 'Enter a weight between 60 and 600 lbs, for example 210.');
       setShaking(true);
       weightInput.current?.focus();
       return;
     }
+    // Je 3 fietsen: het hoogtepunt van de Fit Check (peak-end), dus een succes-tik.
+    haptic('success', e);
     try { sessionStorage.setItem('bbfm-ride-to-results', '1'); } catch {}
     setRide({ heightIn, weightLb });
     trackFitCheckAnswered({ step: 'you', value: weightLb });
@@ -108,7 +115,7 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
           <p className="max-w-[620px] text-[17px] leading-relaxed">We show the best bikes inside it. A cheap bike that fails a safety check never gets the top spot.</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {BUDGETS.map((b) => (
-              <button key={b.id} type="button" aria-pressed={ride.budget === b.id} onClick={() => pickBudget(b.id)} className={optionClass(ride.budget === b.id)}>
+              <button key={b.id} type="button" aria-pressed={ride.budget === b.id} onClick={(e) => pickBudget(b.id, e)} className={optionClass(ride.budget === b.id)}>
                 <span className="text-lg font-bold">{b.label}</span>
                 <span className="text-sm opacity-80">{b.hint}</span>
               </button>
@@ -124,7 +131,7 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
           <p className="max-w-[620px] text-[17px] leading-relaxed">Pick the one you&apos;ll do most.</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {USES.map((u) => (
-              <button key={u.id} type="button" aria-pressed={ride.use === u.id} onClick={() => pickUse(u.id)} className={optionClass(ride.use === u.id)}>
+              <button key={u.id} type="button" aria-pressed={ride.use === u.id} onClick={(e) => pickUse(u.id, e)} className={optionClass(ride.use === u.id)}>
                 <span className="text-lg font-bold">{u.label}</span>
                 <span className="text-sm opacity-80">{u.hint}</span>
               </button>
@@ -189,7 +196,7 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
                     setWeight(e.target.value);
                     if (weightError) setWeightError(null);
                   }}
-                  onKeyDown={(e) => { if (e.key === 'Enter') finish(); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter') finish({ detail: 0 }); }}
                   className={`min-h-[52px] w-36 rounded-[10px] border-2 bg-[var(--background)] px-3.5 text-xl text-[var(--foreground)] ${weightError ? 'border-[var(--heads-up)]' : 'border-[var(--border)]'}`}
                 />
                 <span className="text-lg font-semibold">{unitMetric ? 'kg' : 'lbs'}</span>
@@ -208,7 +215,7 @@ function FitCheckFlow({ initialStep, initialBudget }: Props) {
           <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"
-              onClick={finish}
+              onClick={(e) => finish(e)}
               disabled={!weight}
               className="cta-primary inline-flex min-h-14 items-center gap-2.5 rounded-full bg-[var(--cta)] px-7 text-[17px] font-bold text-[var(--cta-ink)] disabled:cursor-not-allowed disabled:opacity-50"
             >

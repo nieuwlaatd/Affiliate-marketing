@@ -3,10 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { BrowseItem } from '@/lib/browse';
-import { useShortlist } from '@/lib/shortlist-context';
-import { trackBikeAddedToComparison } from '@/lib/analytics';
 import SaveButton from '@/components/SaveButton';
 import CheckIcon from '@/components/fitcheck/CheckIcon';
+import CompareButton from '@/components/CompareButton';
 
 const SHOWN = ['payload', 'battery', 'warranty', 'legal'] as const;
 
@@ -14,9 +13,6 @@ export default function BrowseCard({ item }: { item: BrowseItem }) {
   const { bike, checks } = item;
   const brandSlug = bike.brand.toLowerCase().replace(/\s+/g, '-');
   const href = `/bikes/${brandSlug}/${bike.slug}`;
-  const { isInShortlist, addToShortlist, removeFromShortlist, shortlist } = useShortlist();
-  const inCompare = isInShortlist(bike.slug);
-  const compareFull = !inCompare && shortlist.length >= 3;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-[16px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)]">
@@ -46,20 +42,7 @@ export default function BrowseCard({ item }: { item: BrowseItem }) {
         {bike.rangePractical > 0 && <span className="text-[13px] text-[var(--muted)]">Real range about {bike.rangePractical} mi · {bike.weight ? `${bike.weight} lb` : 'weight n/a'}</span>}
         <div className="mt-auto flex flex-wrap gap-2 pt-1">
           <SaveButton bike={{ slug: bike.slug, brand: bike.brand, model: bike.model, price: bike.price, image: bike.images?.[0], savedAt: '' }} source="browse" className="min-h-10 px-4 text-sm" />
-          <button
-            type="button"
-            aria-pressed={inCompare}
-            disabled={compareFull}
-            onClick={() => {
-              if (inCompare) return removeFromShortlist(bike.slug);
-              addToShortlist({ slug: bike.slug, brand: bike.brand, model: bike.model, image: bike.images?.[0] });
-              trackBikeAddedToComparison({ brand: bike.brand, model: bike.model, slug: bike.slug });
-            }}
-            className={`press inline-flex min-h-10 items-center rounded-full border-2 border-[var(--asphalt)] px-4 text-sm font-semibold disabled:opacity-40 ${inCompare ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : ''}`}
-            title={compareFull ? 'You can compare up to 3 bikes' : undefined}
-          >
-            {inCompare ? 'In compare' : 'Compare'}
-          </button>
+          <CompareButton bike={{ slug: bike.slug, brand: bike.brand, model: bike.model, image: bike.images?.[0] }} className="min-h-10 px-4 text-sm" />
         </div>
       </div>
     </article>

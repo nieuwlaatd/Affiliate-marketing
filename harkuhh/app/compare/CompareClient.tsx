@@ -11,6 +11,9 @@ import Link from 'next/link';
 import { useShortlist } from '@/lib/shortlist-context';
 import { EBike } from '@/lib/types';
 import AffiliateLink from '@/components/AffiliateLink';
+import { Icon } from '@/components/Icon';
+import { haptic } from '@/lib/haptics';
+import { trackBikeAddedToComparison } from '@/lib/analytics';
 
 const motorLabels: Record<string, string> = { 'mid-drive': 'Mid-drive', 'front-hub': 'Front hub', 'rear-hub': 'Rear hub' };
 const frameLabels: Record<string, string> = { 'step-through': 'Step-through', 'step-over': 'Step-over', 'sport': 'Sport' };
@@ -23,8 +26,9 @@ const SpecRow = ({ label, values, bestIdx, cols }: { label: string; values: stri
   <div className="grid gap-4" style={{ gridTemplateColumns: `140px repeat(${cols}, 1fr)` }}>
     <div className="text-sm text-[var(--muted)] py-2">{label}</div>
     {values.map((val, i) => (
-      <div key={i} className={`text-sm font-medium py-2 ${bestIdx === i ? 'text-[var(--accent)] font-bold' : 'text-[var(--foreground)]'}`}>
-        {val}
+      <div key={i} className="py-2 text-sm font-medium text-[var(--foreground)]">
+        {/* Beste waarde: vet met een asfaltrand (groen is alleen voor checks, geel is voor CTA's) */}
+        {bestIdx === i ? <span className="rounded-full border-2 border-[var(--foreground)] px-2 py-0.5 font-bold">{val}</span> : val}
       </div>
     ))}
   </div>
@@ -33,7 +37,7 @@ const SpecRow = ({ label, values, bestIdx, cols }: { label: string; values: stri
 const SectionHeader = ({ title }: { title: string }) => (
   <>
     <hr className="my-4 border-[var(--border)]" />
-    <h3 className="text-sm font-bold text-[var(--muted)] opacity-70 uppercase tracking-wide mb-3">{title}</h3>
+    <h3 className="mb-3 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">{title}</h3>
   </>
 );
 
@@ -88,9 +92,12 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
     [initialBikes]
   );
 
-  const addBike = (slug: string) => {
+  const addBike = (slug: string, e?: React.MouseEvent) => {
     if (selectedSlugs.length < 3 && !selectedSlugs.includes(slug)) {
+      haptic('tap', e);
       setSelectedSlugs([...selectedSlugs, slug]);
+      const b = initialBikes.find((x) => x.slug === slug);
+      if (b) trackBikeAddedToComparison({ brand: b.brand, model: b.model, slug: b.slug });
     }
     setSearchQuery('');
   };
@@ -108,8 +115,9 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
   return (
     <div className="w-full bg-[var(--background)] min-h-screen">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="font-display mb-3 text-[clamp(48px,6vw,80px)] text-[var(--foreground)]">Compare e-bikes</h1>
-        <p className="text-[var(--muted)] mb-8">Select up to 3 e-bikes to compare side by side.</p>
+        <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">Mile 2 · Side by side</span>
+        <h1 className="font-display mb-3 mt-2 text-[clamp(48px,6vw,80px)] text-[var(--foreground)]">Compare e-bikes</h1>
+        <p className="mb-8 max-w-[640px] text-[17px] leading-relaxed">Pick up to 3. Your checks come first, then the specs, so the differences that matter to you are on top. Commission never changes anything here.</p>
 
         {/* Search */}
         {selectedSlugs.length < 3 && (
@@ -119,15 +127,17 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search an e-bike to add..."
-              className="w-full px-4 py-3 border border-[var(--border)] rounded-lg bg-[var(--card-bg)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+              aria-label="Search an e-bike to add"
+              className="min-h-12 w-full rounded-[10px] border-2 border-[var(--border)] bg-[var(--card-bg)] px-4 text-base text-[var(--foreground)] focus:border-[var(--asphalt)]"
             />
             {searchResults.length > 0 && (
-              <div className="absolute z-10 w-full mt-1 bg-[var(--card-bg)] rounded-lg shadow-lg border border-[var(--border)] overflow-hidden">
+              <div className="absolute z-10 mt-1 w-full overflow-hidden rounded-[12px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] shadow-[var(--lift-shadow)]">
                 {searchResults.map(bike => (
                   <button
                     key={bike.slug}
-                    onClick={() => addBike(bike.slug)}
-                    className="w-full text-left px-4 py-3 hover:bg-[var(--surface)] transition-colors border-b border-[var(--border)] last:border-0 flex items-center gap-3"
+                    type="button"
+                    onClick={(e) => addBike(bike.slug, e)}
+                    className="flex min-h-12 w-full items-center gap-3 border-b border-[var(--border)] px-4 py-2.5 text-left last:border-0 hover:bg-[var(--surface)]"
                   >
                     {bike.images?.[0] && (
                       <div className="relative w-10 h-10 flex-shrink-0">
@@ -150,9 +160,11 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
         {selectedBikes.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-8">
             {selectedBikes.map(bike => (
-              <span key={bike.slug} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
+              <span key={bike.slug} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--asphalt)] py-1 pl-4 pr-1.5 text-sm font-semibold text-[var(--on-asphalt)]">
                 {bike.brand} {bike.model}
-                <button onClick={() => removeBike(bike.slug)} className="hover:opacity-70">✕</button>
+                <button type="button" onClick={() => removeBike(bike.slug)} aria-label={`Remove ${bike.brand} ${bike.model} from compare`} className="press tap-target grid h-7 w-7 place-items-center rounded-full hover:bg-[var(--asphalt-hover)]">
+                  <Icon name="close" size={14} strokeWidth={3} />
+                </button>
               </span>
             ))}
           </div>
@@ -160,15 +172,16 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
 
         {/* Empty state with popular bikes */}
         {selectedBikes.length === 0 && (
-          <div className="text-center py-12 bg-[var(--card-bg)] rounded-xl border border-[var(--border)]">
-            <p className="text-[var(--muted)] text-lg mb-2">Select e-bikes to compare</p>
-            <p className="text-[var(--muted)] opacity-60 text-sm mb-8">Search above or pick from top-rated models:</p>
+          <div className="rounded-[18px] bg-[var(--card-bg)] py-10 text-center">
+            <p className="mb-2 text-lg font-bold">Pick a bike to start</p>
+            <p className="mb-8 px-4 text-[15px] text-[var(--muted)]">Search above, or start with one of these. Bikes you add from Browse land here too.</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-2xl mx-auto px-6">
               {popularBikes.map(b => (
                 <button
                   key={b.slug}
-                  onClick={() => addBike(b.slug)}
-                  className="flex flex-col items-center gap-2 p-4 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:bg-[var(--surface)] transition-colors"
+                  type="button"
+                  onClick={(e) => addBike(b.slug, e)}
+                  className="option flex flex-col items-center gap-2 rounded-[14px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] p-4"
                 >
                   {b.images?.[0] && (
                     <div className="relative w-20 h-16">
@@ -188,7 +201,7 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
 
         {/* Comparison table — show even with 1 bike selected */}
         {selectedBikes.length >= 1 && (
-          <div className="bg-[var(--card-bg)] rounded-xl border border-[var(--border)] p-6 overflow-x-auto">
+          <div className="overflow-x-auto rounded-[18px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] p-4 sm:p-6">
             {/* Bike headers */}
             <div className="grid gap-4 mb-6" style={{ gridTemplateColumns: `140px repeat(${selectedBikes.length}, 1fr)` }}>
               <div></div>
@@ -200,8 +213,8 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
                     </div>
                   )}
                   <p className="text-xs text-[var(--muted)] opacity-70 uppercase tracking-wide">{bike.brand}</p>
-                  <h3 className="font-bold text-[var(--foreground)]">{bike.model}</h3>
-                  <p className="text-lg font-bold mt-1 text-[var(--foreground)]">${bike.price.toLocaleString('en-US')}</p>
+                  <h3 className="font-display text-[26px] text-[var(--foreground)]">{bike.model}</h3>
+                  <p className="font-display mt-1 text-[24px] text-[var(--foreground)]">${bike.price.toLocaleString('en-US')}</p>
                 </div>
               ))}
             </div>
@@ -209,7 +222,7 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
             <hr className="my-4 border-[var(--border)]" />
 
             {/* Checks for your ride: same checks as the Fit Check */}
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--muted)] opacity-70">Checks for your ride</h3>
+            <h3 className="mb-3 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Checks for your ride</h3>
             {(() => {
               const perBike = selectedBikes.map((b) => computeChecks(b, ready ? ride : {}, rideState));
               return perBike[0].map((c0, row) => (
@@ -226,7 +239,7 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
             })()}
             <hr className="my-4 border-[var(--border)]" />
             {/* Scores */}
-            <h3 className="text-sm font-bold text-[var(--muted)] opacity-70 uppercase tracking-wide mb-3">Scores</h3>
+            <h3 className="mb-3 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Scores from the spec sheet</h3>
             <SpecRow cols={selectedBikes.length} label="Overall score" values={selectedBikes.map(b => `${b.scoreOverall}/10`)} bestIdx={bestValue(b => b.scoreOverall)} />
             <SpecRow cols={selectedBikes.length} label="Value" values={selectedBikes.map(b => `${b.scoreValue}/10`)} bestIdx={bestValue(b => b.scoreValue)} />
             <SpecRow cols={selectedBikes.length} label="Range" values={selectedBikes.map(b => `${b.scoreRange}/10`)} bestIdx={bestValue(b => b.scoreRange)} />
@@ -288,7 +301,7 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
               {selectedBikes.map(bike => (
                 <div key={bike.slug} className="flex flex-wrap gap-1">
                   {bike.suitableFor.map(use => (
-                    <span key={use} className="text-xs px-2 py-0.5 rounded-full bg-[var(--surface)] text-[var(--accent)] border border-[var(--border)]">
+                    <span key={use} className="rounded-full bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--foreground)]">
                       {usageLabels[use] || use}
                     </span>
                   ))}
@@ -302,11 +315,11 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
               <div></div>
               {selectedBikes.map(bike => (
                 <div key={bike.slug} className="flex flex-col gap-2">
-                  <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" className="cta-primary px-4 py-2 text-sm font-bold rounded-lg text-center" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
-                    Check price
+                  <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" source="compare" className="cta-primary inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-[var(--cta)] px-4 text-sm font-bold text-[var(--cta-ink)]">
+                    Check price <Icon name="external" size={16} />
                   </AffiliateLink>
-                  <Link href={`/bikes/${bike.brand.toLowerCase().replace(/\s+/g, '-')}/${bike.slug}`} className="px-4 py-2 border text-sm font-medium rounded-lg text-center bg-[var(--card-bg)] hover:bg-[var(--surface)] transition-colors" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
-                    Full review
+                  <Link href={`/bikes/${bike.brand.toLowerCase().replace(/\s+/g, '-')}/${bike.slug}`} className="press inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-4 text-sm font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]">
+                    Bike details
                   </Link>
                 </div>
               ))}
