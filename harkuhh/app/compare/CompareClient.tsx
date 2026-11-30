@@ -1,6 +1,10 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import type { StateRule } from '@/lib/ride';
+import { useRide } from '@/lib/ride-context';
+import { computeChecks } from '@/lib/fit';
+import CheckIcon from '@/components/fitcheck/CheckIcon';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -33,7 +37,9 @@ const SectionHeader = ({ title }: { title: string }) => (
   </>
 );
 
-export default function CompareClient({ initialBikes }: { initialBikes: EBike[] }) {
+export default function CompareClient({ initialBikes, states }: { initialBikes: EBike[]; states: StateRule[] }) {
+  const { ride, ready } = useRide();
+  const rideState = ready && ride.state ? states.find((s) => s.abbr === ride.state) : undefined;
   const { shortlist, isReady } = useShortlist();
   const searchParams = useSearchParams();
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
@@ -102,7 +108,7 @@ export default function CompareClient({ initialBikes }: { initialBikes: EBike[] 
   return (
     <div className="w-full bg-[var(--background)] min-h-screen">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-[var(--foreground)] mb-2">Compare e-bikes</h1>
+        <h1 className="font-display mb-3 text-[clamp(48px,6vw,80px)] text-[var(--foreground)]">Compare e-bikes</h1>
         <p className="text-[var(--muted)] mb-8">Select up to 3 e-bikes to compare side by side.</p>
 
         {/* Search */}
@@ -202,6 +208,23 @@ export default function CompareClient({ initialBikes }: { initialBikes: EBike[] 
 
             <hr className="my-4 border-[var(--border)]" />
 
+            {/* Checks for your ride: same checks as the Fit Check */}
+            <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--muted)] opacity-70">Checks for your ride</h3>
+            {(() => {
+              const perBike = selectedBikes.map((b) => computeChecks(b, ready ? ride : {}, rideState));
+              return perBike[0].map((c0, row) => (
+                <div key={c0.key} className="grid gap-4 border-b border-[var(--border)] py-2.5" style={{ gridTemplateColumns: `140px repeat(${selectedBikes.length}, 1fr)` }}>
+                  <span className="text-sm font-semibold text-[var(--foreground)]">{c0.label}</span>
+                  {perBike.map((checks, i) => (
+                    <span key={selectedBikes[i].slug} className="flex items-start justify-center gap-1.5 text-center text-sm">
+                      <CheckIcon status={checks[row].status} size={16} />
+                      <span>{checks[row].value}</span>
+                    </span>
+                  ))}
+                </div>
+              ));
+            })()}
+            <hr className="my-4 border-[var(--border)]" />
             {/* Scores */}
             <h3 className="text-sm font-bold text-[var(--muted)] opacity-70 uppercase tracking-wide mb-3">Scores</h3>
             <SpecRow cols={selectedBikes.length} label="Overall score" values={selectedBikes.map(b => `${b.scoreOverall}/10`)} bestIdx={bestValue(b => b.scoreOverall)} />

@@ -7,6 +7,7 @@ import { isComplete } from '@/lib/ride';
 import { useRide } from '@/lib/ride-context';
 import { computeChecks } from '@/lib/fit';
 import CheckIcon from '@/components/fitcheck/CheckIcon';
+import DealerNearYou from '@/components/DealerNearYou';
 
 /** The Fit Check checks on a bike profile, personalised with "Your ride". */
 export default function ProfileChecks({ bike, states }: { bike: EBike; states: StateRule[] }) {
@@ -32,6 +33,9 @@ export default function ProfileChecks({ bike, states }: { bike: EBike; states: S
           </li>
         ))}
       </ul>
+      <div className="mt-4 empty:hidden">
+        <DealerNearYou brand={bike.brand} stateName={state?.name} />
+      </div>
       {!personal && (
         <p className="mt-4 text-[15px]">
           Want these checks against your own size, weight and state?{' '}

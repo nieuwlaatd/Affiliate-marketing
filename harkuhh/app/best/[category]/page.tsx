@@ -97,7 +97,7 @@ const CATEGORIES: CategoryDef[] = [
     lastUpdated: '2026-06-27',
     relatedPosts: [
       { title: 'Best E-Bikes for Commuting in 2026', slug: 'best-ebikes-for-commuting-2026' },
-      { title: 'E-Bike Classes Explained: Class 1 vs. 2 vs. 3', slug: 'ebike-classes-explained' },
+      { title: 'E-Bike Laws by State and E-Bike vs. E-Moto', slug: 'ebike-laws' },
       { title: 'Best E-Bikes for Hills', slug: 'best-ebikes-for-hills' },
     ],
     sections: [

@@ -20,7 +20,7 @@ const POSTS: BlogPost[] = [
     publishedAt: '2026-05-15',
     readingTime: 12,
     coverAlt: 'Person test-riding an electric bike on a city street',
-    relatedSlugs: ['ebike-classes-explained', 'ebike-battery-range-guide'],
+    relatedSlugs: ['ebike-battery-range-guide'],
     content: `
 Buying an electric bike is one of the best decisions you can make for your commute, fitness and wallet. But with hundreds of models on the market, choosing the right one can feel overwhelming.
 
@@ -87,62 +87,6 @@ Not sure which class you need? Take our [60-second Fit Check](/fit-check) and we
 Don't overthink it. The best e-bike is the one that matches your actual riding, not the one with the most impressive spec sheet.
 
 Use our [60-second Fit Check](/fit-check) to get a personalized top-3 in 60 seconds, or [browse all e-bikes](/bikes) with filters.
-`,
-  },
-  {
-    slug: 'ebike-classes-explained',
-    title: 'E-Bike Classes Explained: Class 1 vs. Class 2 vs. Class 3',
-    description: 'What do e-bike classes mean, where can you ride each one, and which class is right for you? A clear, no-jargon breakdown.',
-    category: 'Guides',
-    publishedAt: '2026-05-18',
-    readingTime: 7,
-    coverAlt: 'Three electric bikes parked side by side representing different classes',
-    relatedSlugs: ['how-to-choose-an-electric-bike', 'best-ebikes-for-commuting-2026'],
-    content: `
-If you've shopped for an e-bike in the US, you've seen "Class 1," "Class 2," and "Class 3" labels. These aren't marketing gimmicks. They're legal categories that determine how fast the motor assists you and where you're allowed to ride.
-
-## The three classes at a glance
-
-| | Class 1 | Class 2 | Class 3 |
-|---|---------|---------|---------|
-| **Assist type** | Pedal-assist only | Pedal-assist + throttle | Pedal-assist only |
-| **Max assisted speed** | 20 mph | 20 mph | 28 mph |
-| **Bike paths** | Usually allowed | Usually allowed | Often restricted |
-| **Best for** | Recreation, bike paths | Casual riders, stop-and-go | Fast commuters |
-
-## Class 1: the universal pass
-
-Class 1 e-bikes only provide motor assistance when you pedal, and the motor cuts out at 20 mph. They're accepted virtually everywhere regular bikes are allowed: bike lanes, multi-use paths, national parks (where e-bikes are permitted), and roads.
-
-**Choose Class 1 if:** you ride bike paths frequently, want the simplest legal situation, or prefer a natural pedaling feel.
-
-## Class 2: the throttle option
-
-Class 2 adds a thumb or twist throttle, letting you ride without pedaling up to 20 mph. The pedal-assist also works just like Class 1. Most jurisdictions treat Class 2 the same as Class 1, though some bike path systems restrict throttle use.
-
-**Choose Class 2 if:** you want a throttle for starting from stops, climbing short hills, or riding when you're tired. It's popular with commuters and older riders.
-
-## Class 3: speed for commuters
-
-Class 3 e-bikes assist up to 28 mph with pedal-assist only (no throttle in most states). The extra speed is a real advantage on longer commutes. You keep up with traffic and arrive faster.
-
-The downside: Class 3 bikes are restricted from many multi-use paths and bike trails. You're generally limited to roads and bike lanes.
-
-**Choose Class 3 if:** your primary use is commuting on roads and you want to maximize speed. Check your local trail rules first.
-
-## State-by-state: it varies
-
-Most US states follow the three-class system, but enforcement and path access rules differ. A few tips:
-
-- **National parks** increasingly allow Class 1 (and sometimes Class 2) where regular bikes are permitted.
-- **City bike-share paths** often restrict Class 3.
-- **Private trails** set their own rules regardless of state law.
-
-When in doubt, check your local municipality's e-bike ordinance or ask at a nearby bike shop.
-
-## Which class should you pick?
-
-If you're still unsure, our [60-second Fit Check](/fit-check) factors in your riding style and routes to recommend the right class. Or compare [all Class 3 e-bikes](/best/class-3-ebikes) if speed is your priority.
 `,
   },
   {
@@ -221,7 +165,7 @@ Need help picking a bike with enough range? Our [60-second Fit Check](/fit-check
     publishedAt: '2026-05-25',
     readingTime: 9,
     coverAlt: 'Commuter riding an electric bike through a city bike lane',
-    relatedSlugs: ['ebike-classes-explained', 'how-to-choose-an-electric-bike'],
+    relatedSlugs: ['how-to-choose-an-electric-bike'],
     content: `
 A commuter e-bike has one job: get you to work and back, reliably, comfortably, and without showing up drenched in sweat. But "commuter e-bike" means different things depending on your commute.
 
@@ -543,7 +487,7 @@ Browse our [all e-bikes overview](/bikes) and filter by weight capacity, or take
     updatedAt: '2026-07-25',
     readingTime: 11,
     coverAlt: 'Electric bike climbing a steep residential hill',
-    relatedSlugs: ['how-to-choose-an-electric-bike', 'ebike-classes-explained'],
+    relatedSlugs: ['how-to-choose-an-electric-bike'],
     content: `
 A 500W e-bike can cruise on flat ground all day. Put it on a 10% grade, and suddenly you are pedaling hard while the motor struggles. Hills expose the biggest differences between e-bikes.
 
@@ -728,70 +672,6 @@ Not sure where to start? Our [60-second Fit Check](/fit-check) matches you with 
 `,
   },
   {
-    slug: 'how-fast-do-ebikes-go',
-    title: 'How Fast Do E-Bikes Go? Speed Limits, Classes, and What to Expect',
-    description: 'E-bikes go 20 to 28 mph depending on class. Here is what determines your top speed and what the legal limits mean in practice.',
-    category: 'Guides',
-    publishedAt: '2026-05-29',
-    readingTime: 6,
-    coverAlt: 'Speedometer display on an electric bike handlebar',
-    relatedSlugs: ['ebike-classes-explained', 'best-ebikes-for-commuting-2026'],
-    content: `
-"How fast does it go?" is the first question everyone asks about an e-bike. The short answer: 20 to 28 mph with motor assistance, depending on the class. But there is more to it than that.
-
-## E-bike speed by class
-
-| Class | Motor-assisted top speed | Throttle | Typical use |
-|---|---|---|---|
-| Class 1 | 20 mph | No | Recreation, bike paths, general riding |
-| Class 2 | 20 mph | Yes | Casual commuting, stop-and-go city riding |
-| Class 3 | 28 mph | No (usually) | Fast commuting, keeping up with traffic |
-
-These are the speeds at which the motor stops assisting. You can pedal faster than these limits under your own power, and the motor will not fight you. It just will not help.
-
-## 20 mph vs. 28 mph: does it matter?
-
-On paper, 8 mph does not sound like much. In practice, it makes a significant difference for commuting.
-
-A 10-mile commute at 20 mph takes 30 minutes. The same commute at 28 mph takes about 21 minutes. Over a week, that is nearly an hour saved. Over a year, it adds up to multiple days.
-
-The trade-off: Class 3 bikes are restricted from many bike paths and multi-use trails. If your commute uses these paths, a Class 1 or 2 might be more practical despite the lower speed. See our [e-bike classes explained](/blog/ebike-classes-explained) guide for the full breakdown.
-
-## What determines your actual speed?
-
-The motor's cutoff speed is the ceiling, but several factors determine how fast you actually ride:
-
-**Assist level.** Eco mode might cap you at 12-15 mph to conserve battery. Full power gets you closer to the legal limit.
-
-**Terrain.** Going uphill at full assist, you might only manage 10-12 mph. Downhill, gravity does the work and you can exceed the motor-assist limit.
-
-**Wind.** A strong headwind can reduce your effective speed by 3-5 mph even at full assist. This is where higher-wattage motors show their advantage.
-
-**Rider effort.** E-bikes assist your pedaling. The harder you pedal, the faster you go (up to the assist limit). If you barely pedal, you will be slower than the maximum.
-
-**Tire type.** Fat tires (4"+) create more rolling resistance and typically result in slightly lower speeds than standard tires. The comfort trade-off is usually worth it.
-
-## Can you make an e-bike go faster?
-
-Technically, yes. Some riders "de-restrict" their e-bikes by modifying the controller software. This is:
-- **Illegal** on public roads in most states
-- **Dangerous** because the brakes, frame, and tires were designed for the rated speed
-- **Warranty-voiding** with virtually every manufacturer
-
-The legal speed limits exist for a reason. At 28 mph on a bicycle, you have far less protection than in a car. Wear a helmet, especially on Class 3 bikes.
-
-## Which speed is right for you?
-
-If you commute on roads and want to keep up with traffic: **Class 3 (28 mph)**
-
-If you ride bike paths or want a throttle for starting from stops: **Class 2 (20 mph)**
-
-If you want the fewest legal restrictions and a natural ride feel: **Class 1 (20 mph)**
-
-Not sure? The [60-second Fit Check](/fit-check) factors in your commute distance and riding style to recommend the right class. Or [compare all e-bikes](/bikes) side by side and filter by class.
-`,
-  },
-  {
     slug: 'step-through-vs-step-over-ebike',
     title: 'Step-Through vs. Step-Over E-Bikes: Which Frame Is Right for You?',
     description: 'Step-through and step-over e-bikes look different but perform similarly. Here is how to pick the right frame for your riding style, body and daily routine.',
@@ -799,7 +679,7 @@ Not sure? The [60-second Fit Check](/fit-check) factors in your commute distance
     publishedAt: '2026-06-30',
     readingTime: 7,
     coverAlt: 'A step-through e-bike leaning against a city building next to a step-over e-bike',
-    relatedSlugs: ['how-to-choose-an-electric-bike', 'best-ebikes-for-commuting-2026', 'ebike-classes-explained'],
+    relatedSlugs: ['how-to-choose-an-electric-bike', 'best-ebikes-for-commuting-2026'],
     content: `
 Choosing a frame style is one of the first decisions you make when buying an e-bike, and it is also one of the most misunderstood. Step-through frames are often labeled "women's bikes," and step-over frames are often called "men's bikes." Neither label is accurate or useful.
 

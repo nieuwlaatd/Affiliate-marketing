@@ -5,10 +5,11 @@ import SaveButton from '@/components/SaveButton';
 import { toSavedBike } from '@/lib/saved';
 import type { Match } from '@/lib/fit';
 import CheckIcon from './CheckIcon';
+import DealerNearYou from '@/components/DealerNearYou';
 
 const ROAD_SCALE = 80; // miles shown on the range road
 
-export default function ResultCard({ match, rank, distance }: { match: Match; rank: number; distance?: number }) {
+export default function ResultCard({ match, rank, distance, stateName }: { match: Match; rank: number; distance?: number; stateName?: string }) {
   const { bike, checks, why } = match;
   const brandSlug = bike.brand.toLowerCase().replace(/\s+/g, '-');
   const range = bike.rangePractical || 0;
@@ -56,6 +57,8 @@ export default function ResultCard({ match, rank, distance }: { match: Match; ra
             </li>
           ))}
         </ul>
+
+        <DealerNearYou brand={bike.brand} stateName={stateName} />
 
         {range > 0 && (
           <div className="flex flex-col gap-1.5">

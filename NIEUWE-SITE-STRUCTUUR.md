@@ -373,3 +373,12 @@ Footer: About · Affiliate disclosure · Privacy · Terms · Disclaimer · Find 
   - Elke kaart toont de checks, "Save" en "Compare". De oude KeuzehulpBar en de 660 regels van de overzichtspagina zijn verwijderd.
 - **Fietsprofielen:** bovenaan staat "How it fits your ride", met dezelfde checks als de Fit Check. Dit vervangt het oude FilterMatchBlock.
 - **Kleine fixes uit 13.4:** alle vier gedaan. De privacyverklaring noemt nu PostHog en Vercel Analytics; er stond eerst dat er geen analytics waren.
+- **Gidsen in de nieuwe stijl:** het blogoverzicht ("Guides worth the read", met uitgelichte hubs) en de gids-template (display-koppen, een Fit Check-blok onderaan en "Keep reading") zijn omgezet. De onware belofte "Updated weekly" is weg.
+- **Hub 2 live op de branch:** `/blog/ebike-laws` "E-bike laws by state, and when an 'e-bike' is really a motorcycle". Hierin:
+  - de tabel met de drie klassen;
+  - een staatcheck die meteen in "Your ride" wordt opgeslagen;
+  - de e-moto-uitleg (Surron, Talaria) met zes herkenningstekens;
+  - een sectie voor ouders van tieners.
+  `ebike-classes-explained` en `how-fast-do-ebikes-go` zijn erin opgegaan (308). Er zijn nu 9 posts plus de hub.
+- **Compare:** "Checks for your ride" bovenaan de vergelijkingstabel.
+- **Try before you buy:** resultaatkaarten en profielen tonen een testrit- of servicepunt in jouw staat, uit `lib/store-data.ts` (`lib/dealers.ts`). Er staan nu 7 Amerikaanse locaties in, alleen van Eunorau en ENGWE.

@@ -60,7 +60,7 @@ export default function Footer() {
             <nav className="mt-3 flex flex-col gap-2">
               <Link href="/blog" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">All Articles</Link>
               <Link href="/blog/how-to-choose-an-electric-bike" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Buyer&apos;s Guide</Link>
-              <Link href="/blog/ebike-classes-explained" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bike Classes Explained</Link>
+              <Link href="/blog/ebike-laws" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bike Classes Explained</Link>
               <Link href="/blog/ebike-battery-range-guide" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Battery &amp; Range Guide</Link>
               <Link href="/blog/ebike-maintenance-tips" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Maintenance Tips</Link>
               <Link href="/how-we-check" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">How We Check</Link>

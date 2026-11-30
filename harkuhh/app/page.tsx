@@ -20,7 +20,7 @@ const REGRETS = [
 
 const GUIDES = [
   { href: '/blog/best-ebikes-for-heavy-riders', tag: 'Most read', title: 'Payload for heavy riders', body: 'Every major brand compared on how much weight it is rated to carry.', tone: 'bg-[var(--card-bg)] border-2 border-[var(--asphalt)]' },
-  { href: '/blog/ebike-classes-explained', tag: 'Rules', title: 'E-bike classes and laws', body: 'Class 1, 2 and 3 in plain English, and what changes when a bike goes faster.', tone: 'bg-[var(--surface)]' },
+  { href: '/blog/ebike-laws', tag: 'Rules', title: 'E-bike classes and laws', body: 'Class 1, 2 and 3 in plain English, and what changes when a bike goes faster.', tone: 'bg-[var(--surface)]' },
   { href: '/blog/how-to-choose-an-electric-bike', tag: 'Start here', title: 'How to choose an e-bike', body: 'The numbers that matter, and the ones brands use to distract you.', tone: 'bg-[var(--surface)]' },
 ];
 

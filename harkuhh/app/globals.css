@@ -405,3 +405,20 @@ body {
   color: var(--muted);
 }
 .prose-bbfm tbody tr:last-child td { border-bottom: none; }
+
+/* Guides: headings in the display face (Asphalt and Signal) */
+.prose-bbfm h2 {
+  font-family: var(--font-heading), "Bricolage Grotesque", system-ui, sans-serif;
+  font-stretch: 75%;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin: 2.6rem 0 0.9rem;
+}
+.prose-bbfm h3 { font-size: 1.25rem; font-weight: 700; margin: 1.8rem 0 0.5rem; }
+.prose-bbfm p, .prose-bbfm li { font-size: 1.0625rem; line-height: 1.7; }
+.prose-bbfm table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+.prose-bbfm th { background: var(--asphalt); color: var(--on-asphalt); text-align: left; padding: 0.6rem 0.75rem; }
+.prose-bbfm td { border-bottom: 1px solid var(--border); padding: 0.6rem 0.75rem; }

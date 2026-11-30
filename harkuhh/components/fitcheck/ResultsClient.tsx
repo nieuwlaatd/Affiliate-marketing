@@ -121,7 +121,7 @@ export default function ResultsClient({ bikes, states }: { bikes: EBike[]; state
       )}
 
       {result.matches.map((m, i) => (
-        <ResultCard key={m.bike.slug} match={m} rank={i + 1} distance={ride.distance} />
+        <ResultCard key={m.bike.slug} match={m} rank={i + 1} distance={ride.distance} stateName={states.find((s) => s.abbr === ride.state)?.name} />
       ))}
 
       {result.cheapestNote && (

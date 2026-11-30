@@ -9,7 +9,7 @@ export const PRIMARY_NAV = [
 export const GUIDE_LINKS = [
   { href: '/blog/how-to-choose-an-electric-bike', label: 'How to choose' },
   { href: '/blog/best-ebikes-for-heavy-riders', label: 'Payload for heavy riders' },
-  { href: '/blog/ebike-classes-explained', label: 'E-bike classes and laws' },
+  { href: '/blog/ebike-laws', label: 'E-bike classes and laws' },
 ];
 
 /** Where each "Your ride" row sends you to change it. */

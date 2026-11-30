@@ -67,138 +67,57 @@ export default async function BlogPostPage({
     mainEntityOfPage: `https://bestbikeforme.com/blog/${post.slug}`,
   };
 
-  return (
-    <div className="w-full bg-[var(--background)] min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
+  const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {/* Breadcrumb */}
-        <nav className="text-sm text-[var(--muted)] mb-6">
-          <Link href="/blog" className="hover:text-[var(--foreground)]">
-            Blog
-          </Link>
+  return (
+    <div className="mx-auto max-w-[760px] px-4 py-10 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <article>
+        <nav className="mb-6 text-sm text-[var(--muted)]" aria-label="Breadcrumb">
+          <Link href="/blog" className="hover:text-[var(--foreground)]">Guides</Link>
           <span className="mx-2">›</span>
           <span className="text-[var(--foreground)]">{post.category}</span>
         </nav>
 
-        {/* Header */}
-        <header className="mb-10">
-          <div className="flex items-center gap-3 mb-4">
-            <span
-              className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
-              style={{
-                backgroundColor: 'var(--accent-soft, var(--surface))',
-                color: 'var(--accent)',
-              }}
-            >
-              {post.category}
-            </span>
-            <span className="text-sm text-[var(--muted)]">
-              {post.readingTime} min read
-            </span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl font-bold text-[var(--foreground)] leading-tight">
-            {post.title}
-          </h1>
-
-          <p className="mt-4 text-lg text-[var(--muted)] leading-relaxed">
-            {post.description}
-          </p>
-
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--muted)]">
-            <span>
-              By{' '}
-              <Link href={AUTHOR.url} className="font-medium text-[var(--foreground)] hover:text-[var(--accent)]">
-                {AUTHOR.name}
-              </Link>
-            </span>
-            <span aria-hidden>·</span>
-            <time dateTime={post.publishedAt}>
-              {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric',
-              })}
-            </time>
-            {post.updatedAt && (
-              <span>
-                Updated{' '}
-                <time dateTime={post.updatedAt}>
-                  {new Date(post.updatedAt).toLocaleDateString('en-US', {
-                    month: 'long',
-                    day: 'numeric',
-                    year: 'numeric',
-                  })}
-                </time>
-              </span>
-            )}
+        <header className="mb-10 flex flex-col gap-4">
+          <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">
+            {post.category} · {post.readingTime} min read
+          </span>
+          <h1 className="font-display text-[clamp(40px,5.5vw,68px)]">{post.title}</h1>
+          <p className="text-lg leading-relaxed text-[var(--muted)]">{post.description}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--muted)]">
+            <span>By <Link href={AUTHOR.url} className="link-signal font-medium">{AUTHOR.name}</Link></span>
+            <span aria-hidden="true">·</span>
+            <time dateTime={post.publishedAt}>{fmt(post.publishedAt)}</time>
+            {post.updatedAt && <span>Updated <time dateTime={post.updatedAt}>{fmt(post.updatedAt)}</time></span>}
           </div>
         </header>
 
-        {/* Content */}
-        <div
-          className="prose-bbfm"
-          dangerouslySetInnerHTML={{ __html: contentHtml }}
-        />
+        <div className="prose-bbfm" dangerouslySetInnerHTML={{ __html: contentHtml }} />
 
-        {/* Quiz CTA */}
-        <div
-          className="mt-12 rounded-xl p-8 text-center border"
-          style={{
-            backgroundColor: 'var(--accent-soft, var(--surface))',
-            borderColor: 'var(--accent)',
-          }}
-        >
-          <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">
-            Ready to find your e-bike?
-          </h2>
-          <p className="text-sm text-[var(--muted)] mb-4">
-            Take our 60-second quiz and get a personalized top 3.
-          </p>
-          <Link
-            href="/fit-check"
-            className="cta-primary inline-flex px-6 py-2.5 font-bold rounded-lg"
-            style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}
-          >
-            Find My E-Bike →
+        <aside className="mt-12 flex flex-col items-start gap-4 rounded-[20px] bg-[var(--asphalt)] p-8 text-[var(--on-asphalt)]">
+          <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--on-asphalt-muted)]">Done reading?</span>
+          <h2 className="font-display text-[clamp(32px,4vw,44px)]">Get 3 bikes that fit you</h2>
+          <p className="text-[var(--on-asphalt-muted)]">Budget, how you ride, your size. 60 seconds, no account. Every pick is checked for payload, battery safety, warranty and your state&apos;s rules.</p>
+          <Link href="/fit-check" className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--cta)] px-6 font-bold text-[var(--cta-ink)]">
+            Start the Fit Check
           </Link>
-        </div>
-
-        {/* Related posts */}
-        {related.length > 0 && (
-          <section className="mt-14">
-            <h2 className="text-2xl font-bold text-[var(--foreground)] mb-6">
-              Related articles
-            </h2>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {related.map((r) => (
-                <Link
-                  key={r.slug}
-                  href={`/blog/${r.slug}`}
-                  className="group p-5 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] transition-shadow hover:shadow-md"
-                >
-                  <span
-                    className="text-[11px] font-bold uppercase tracking-wider"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    {r.category}
-                  </span>
-                  <h3 className="mt-1 font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors leading-snug">
-                    {r.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-[var(--muted)]">
-                    {r.readingTime} min read
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        </aside>
       </article>
+
+      {related.length > 0 && (
+        <section className="mt-14" aria-labelledby="related-title">
+          <h2 id="related-title" className="font-display mb-5 text-[36px]">Keep reading</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {related.map((r) => (
+              <Link key={r.slug} href={'/blog/' + r.slug} className="flex flex-col gap-2 rounded-[16px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] p-5 hover:bg-[var(--surface)]">
+                <span className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">{r.category} · {r.readingTime} min</span>
+                <h3 className="text-lg font-bold leading-snug">{r.title}</h3>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

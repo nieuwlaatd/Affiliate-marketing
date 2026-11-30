@@ -49,6 +49,9 @@ const nextConfig: NextConfig = {
       // BestBikeForMe 2.0: the 6-question quiz became the 3-question Fit Check
       { source: '/e-bikes/quiz', destination: '/fit-check', permanent: true },
       { source: '/e-bikes/:brand/:model', destination: '/bikes/:brand/:model', permanent: true },
+      // Folded into the e-bike laws guide (2026-11-30)
+      { source: '/blog/ebike-classes-explained', destination: '/blog/ebike-laws', permanent: true },
+      { source: '/blog/how-fast-do-ebikes-go', destination: '/blog/ebike-laws', permanent: true },
       { source: '/how-we-test', destination: '/how-we-check', permanent: true },
       { source: '/how-we-score', destination: '/how-we-check', permanent: true },
     ];
