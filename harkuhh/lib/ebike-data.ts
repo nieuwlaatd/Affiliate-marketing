@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { EBike } from './types';
+import staticCatalog from '@/data/us-ebikes.json';
 
 /**
  * Multi-affiliate URL tagging system.
@@ -250,7 +251,32 @@ function supabase() {
   );
 }
 
+/**
+ * Without Supabase env (Vercel Preview deployments, a fresh clone) the build
+ * used to crash with "supabaseUrl is required". Fall back to the static
+ * catalog in data/us-ebikes.json so previews build and show real bikes.
+ * Production has the env vars and always reads Supabase.
+ */
+function hasSupabaseEnv(): boolean {
+  return !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+}
+
+let warned = false;
+function staticBikes(): EBike[] {
+  if (!warned) {
+    console.warn('[ebike-data] Supabase env missing: using data/us-ebikes.json (preview fallback)');
+    warned = true;
+  }
+  return (staticCatalog as unknown as EBike[]).map((b) => ({
+    ...b,
+    id: b.id ?? b.slug,
+    affiliateUrl: withAffiliateTag(b.affiliateUrl, b.brand),
+    testRideUrl: b.testRideUrl ?? '',
+  }));
+}
+
 export async function getAllBikes(): Promise<EBike[]> {
+  if (!hasSupabaseEnv()) return staticBikes();
   const { data, error } = await supabase()
     .from('ebikes')
     .select('*')
@@ -264,6 +290,7 @@ export async function getAllBikes(): Promise<EBike[]> {
 }
 
 export async function getBikeBySlug(slug: string): Promise<EBike | undefined> {
+  if (!hasSupabaseEnv()) return staticBikes().find((b) => b.slug === slug);
   const { data, error } = await supabase()
     .from('ebikes')
     .select('*')
