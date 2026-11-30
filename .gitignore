@@ -46,3 +46,9 @@ Thumbs.db
 .vercel
 __pycache__/
 *.pyc
+
+# affiliate_tools: secrets en lokale state nooit committen
+affiliate_tools/.env
+affiliate_tools/state/
+affiliate_tools/output/
+.pytest_cache/
