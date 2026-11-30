@@ -138,7 +138,26 @@ De uitleg over `irclickid`, `sscid` en `ranMID` volgt uit hoe deze netwerken wer
 
 **Voorstel (niet toegepast):** `py -m affiliate_tools export-site` schrijft `output/site_affiliate_map.json` met per merk de exacte, via de API gemaakte links per bestemmings-URL, plus `output/proposed_tagging.ts.txt` met een kleine `networkLink()`-functie die `withAffiliateTag()` eerst raadpleegt. Pas dat pas toe na jouw akkoord.
 
-## 7. Package-overzicht
+## 7. TikTok Shop (bij video's maken)
+
+Onderzocht op 2026-11-30. Conclusie: **nu geen kanaal voor BestBikeForMe.** Video wel, maar via YouTube (en korte versies op TikTok/Shorts) met links naar de site en de bestaande affiliateprogramma's.
+
+| Punt | Bevinding | Bron |
+|---|---|---|
+| US affiliate-creator | Volgens alle gevonden gidsen: 18+, **woonachtig in de VS** met US-adres, identiteits- en adrescontrole. Volgersminimum is onduidelijk (1.000 of 5.000; onder 5.000 eerst een "Creator Pilot" van 30 dagen). Geen officiële TikTok-pagina gevonden, dus in de app controleren. | [Shopify](https://www.shopify.com/blog/tiktok-affiliate-marketing), [Clickanalytic](https://www.clickanalytic.com/tiktok-shop-affiliate-program/), [Creators Agency](https://creatorsagency.co/blog/tiktok-shop-affiliate-requirements-2026) |
+| Gevolg voor Dylan | Vanuit Nederland niet legitiem toegankelijk. Een US-adres, VPN of andermans identiteit gebruiken is precies wat tot blokkade leidt. Niet doen. | |
+| TikTok Shop Nederland | Live sinds 15 juni 2026 (samen met België, Oostenrijk, Polen). Goedgekeurde EU-creators kunnen producten van deelnemende verkopers promoten tegen commissie. Publiek is dan Nederlands/Europees, wat niet aansluit op een Engelstalige US-site. NL-voorwaarden voor creators (volgers, leeftijd) niet officieel gevonden. | [TikTok Newsroom](https://newsroom.tiktok.com/tiktok-introduceert-tiktok-shop-in-nederland?lang=nl-NL), [Twinkle](https://twinklemagazine.nl/2026/05/tiktok-shop-komt-op-15-juni-naar-nederland/), [Metricool](https://metricool.com/nl/tiktok-shop-nederland-belgie/) |
+| E-bikes als product | Producten met lithiumaccu's vallen onder beperkte categorieën met kwalificatiedocumenten voor verkopers; of e-bikes daaronder vallen is niet bevestigd. Een fiets van $1.500 past slecht bij een impulsplatform; accessoires (helm, slot, licht) passen beter. | [ppc.land](https://ppc.land/tiktok-shop-blocks-sellers-in-16-categories-without-qualification-docs/) |
+| Commissie | Ingesteld door de verkoper (gidsen noemen 1-80%); uitbetaling automatisch via TikTok na afrekening. | [Social Snowball](https://www.socialsnowball.io/post/tiktok-shop-affiliate-commissions) |
+| API | Officiële affiliate-API's bestaan (product- en creatorzoeken, promotielinks), maar via TikTok Shop Partner Center voor app-ontwikkelaars. Voor een losse creator niet nodig; daarom geen adapter in dit package. | [TikTok for Developers](https://developers.tiktok.com/blog/2024-tiktok-shop-affiliate-apis-launch-developer-opportunity) |
+| Disclosure | Nederlandse Reclamecode Influencermarketing (per 1 juli 2026) eist duidelijke vermelding van affiliatelinks, kortingscodes en commissies; voor US-kijkers gelden de FTC-regels. | [Twinkle](https://twinklemagazine.nl/2026/05/tiktok-shop-komt-op-15-juni-naar-nederland/) |
+
+**Advies voor video:**
+1. **YouTube eerst.** Eigen testvideo's zijn het soort eigen-werk-content dat de site nodig heeft voor herstel in Google, kunnen op de site worden ingesloten, en de links in de beschrijving gaan naar de programma's uit dit rapport (hogere commissie dan TikTok Shop meestal biedt).
+2. **TikTok en Shorts als korte versies**, met een link in de bio naar de site. Verwachting (niet getest): een account vanuit Nederland bereikt vooral Europese kijkers.
+3. **TikTok Shop NL pas overwegen** als je bewust een Nederlands publiek gaat bedienen, en dan beginnen met accessoires.
+
+## 8. Package-overzicht
 
 | Bestand | Doel |
 |---|---|
