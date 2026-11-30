@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description:
     'Find e-bike dealers and test-ride locations worldwide. Browse our interactive map to locate sales, service, rentals and test rides near you.',
   alternates: { canonical: '/stores' },
+  // 2026-11-30: dealer data is reused as "test ride near you"; the map page itself is not for Google.
+  robots: { index: false, follow: true },
 };
 
 export default function StoresPage() {

@@ -23,10 +23,10 @@ export default function PrivacyPolicyPage() {
 
           <h3>Information you provide</h3>
           <p>
-            <strong>Email address.</strong> If you subscribe to our newsletter or take the Find My E-Bike quiz and choose to receive results by email, we collect your email address. We store this in our database (hosted on Supabase) and use it solely to send you the content you requested.
+            <strong>Email address.</strong> If you subscribe to our newsletter or turn on price-drop alerts for bikes you saved, we collect your email address. For price alerts we also store which bikes you asked us to watch and their price at that moment. We store this in our database (hosted on Supabase) and use it solely to send you the emails you asked for.
           </p>
           <p>
-            <strong>Quiz responses.</strong> When you use our e-bike finder quiz, your answers (terrain, budget, riding style, height preference) are used in real time to generate personalized results. We do not store your individual quiz responses in a way that is linked to your identity.
+            <strong>Fit Check answers and saved bikes.</strong> Your Fit Check answers (budget, what you ride for, height, weight including cargo, state and preferences) and the bikes you save are kept in your own browser's local storage so the site can remember them. They are not sent to our database. You can clear them by clearing your browser's site data.
           </p>
 
           <h3>Information collected automatically</h3>
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Theme preference:</strong> we store your light/dark mode choice in your browser's local storage (not a cookie). This never leaves your device.</li>
           </ul>
           <p>
-            We do not use Google Analytics, Facebook Pixel, or any third-party tracking scripts at this time. If we add analytics in the future, we will update this policy and notify subscribers.
+            <strong>Analytics.</strong> We use PostHog (EU cloud) and Vercel Analytics to understand how the site is used: which pages are visited, which Fit Check steps people complete, and which buttons are clicked. PostHog only creates a personal profile if you identify yourself, which we currently do not ask for. We do not use Google Analytics or the Facebook Pixel.
           </p>
 
           <h3>Affiliate link interactions</h3>
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
           <p>We use the information we collect to:</p>
           <ul>
             <li>Send you newsletter emails with e-bike deals and content (if you subscribed)</li>
-            <li>Send you personalized quiz results by email (if you opted in)</li>
+            <li>Send you price-drop alerts for bikes you saved (if you turned them on)</li>
             <li>Operate and improve the website</li>
           </ul>
           <p>
