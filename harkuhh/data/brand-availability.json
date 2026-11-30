@@ -1,0 +1,1195 @@
+[
+  {
+    "brand": "ENGWE",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii"
+    ],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon",
+      "walmart"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/ENGWE-Foldable-Electric-Anti-Theft-Hydraulic/dp/B0GVHGKQV3",
+      "walmart": "https://www.walmart.com/global/seller/102503512/cp/shopall"
+    },
+    "showrooms": true,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "US store is us.engwe.com (engwe-bikes.com redirects there): free shipping, 'We only ship to the 48 contiguous states'. engwe.com is the EU store with EU shipping terms; catalog affiliate URLs on www.engwe.com may land US visitors on the wrong store. One brand flagship store in Temple City, CA (the store locator lists only that one), test rides there not stated. Walmart proof is ENGWE's own seller storefront (Walmart Global marketplace), not a first-party Walmart listing.",
+    "sources": [
+      "https://us.engwe.com/pages/shipping-policy",
+      "https://us.engwe.com/policies/shipping-policy",
+      "https://us.engwe.com/pages/engwe-offline-flagship-store"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Eunorau",
+    "directOnline": true,
+    "shipsTo": "all-us",
+    "shippingExclusions": [
+      "Remote areas may pay a surcharge"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://eunorau-ebike.com/pages/store-locator",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free FedEx/UPS shipping to the lower 48 from Las Vegas. Hawaii and Alaska: pick the +$500 shipping method at checkout (7-15 days). Store locator and US dealer program exist; locator count and test rides not verified. Amazon has an EUNORAU storefront but the bike listings found were 'currently unavailable', so Amazon is not counted.",
+    "sources": [
+      "https://eunorau-ebike.com/policies/shipping-policy",
+      "https://www.amazon.com/stores/EUNORAUEBIKE/EUNORAUEBIKE/page/69AA7909-A8A3-43CF-A8B0-40ADE7AD50AD"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Walfisk",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii"
+    ],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free shipping in the US, 'we currently do not ship to Alaska or Hawaii'. Arrives 90% assembled (about 15 minutes of assembly). No dealer locator and no Amazon listing found: online only.",
+    "sources": [
+      "https://walfiskebike.com/policies/shipping-policy",
+      "https://walfiskebike.com/pages/faqs"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "DUOTTS",
+    "directOnline": true,
+    "shipsTo": "limited",
+    "shippingExclusions": [
+      "Alaska (missing from the ZIP table)"
+    ],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/DUOTTS-C29-Electric-Mountain-Removable/dp/B0DJRNGQK8"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "US store is us.duotts.com: US warehouse, free ground shipping, 5-10 business days, signature required. Its ZIP-prefix table lists the 48 states plus Hawaii, Guam and Pacific military mail, but not Alaska; confirm at checkout before telling Hawaii visitors yes. duotts.com itself is the EU store (EU shipping only) and catalog affiliate URLs point there: check that US visitors land on us.duotts.com.",
+    "sources": [
+      "https://us.duotts.com/policies/shipping-policy",
+      "https://duotts.com/pages/faq"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "SAMEBIKE",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "Military (APO/FPO) addresses",
+      "PO boxes"
+    ],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon",
+      "walmart"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/SAMEBIKE-Electric-Folding-Removable-Commuter/dp/B0HC2SDDHD",
+      "walmart": "https://www.walmart.com/ip/SAMEBIKE-EBE2-Electric-Bike-for-Adults-24-350W-E-Bike-36V-13AH-20MPH-Electric-Bicycle-UL2849/18904521176"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "US store is us.samebike.com (samebike.store redirects there): free shipping from Pomona, CA warehouses. samebike.com is the EU store (ships from Poland, EU only); catalog affiliate URLs on www.samebike.com may send US visitors to the EU store. Several Walmart and Amazon listings are out of stock, and Walmart listings may come from third-party sellers.",
+    "sources": [
+      "https://us.samebike.com/policies/shipping-policy",
+      "https://samebike.com/policies/shipping-policy",
+      "https://www.walmart.com/c/brand/samebike"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "DYU",
+    "directOnline": false,
+    "shipsTo": "none",
+    "shippingExclusions": [],
+    "dealers": null,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon",
+      "walmart",
+      "bestbuy"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/DYU-Electric-Folding-Commuter-Foldable/dp/B0DJ8XL62K",
+      "walmart": "https://www.walmart.com/ip/DYU-26-Commuter-Electric-Bike-Women-15-5MPH-Cruiser-E-Bike-350W-36V-12-5AH-Pedal-Assist-Shimano-6-Speed-Front-Basket-Step-Through-Frame-Complies-UL28/5098868486",
+      "bestbuy": "https://www.bestbuy.com/product/dyu-26-electric-bike-with-499-2-wh-battery-19-8mph-black/J3Q5QLHY5J"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "IMPORTANT: dyucycle.com (the store the catalog links to) is EU only: prices in EUR, delivery only to EU countries, and switching the store's market to the US changed nothing. No US direct store found. US shoppers get DYU through Amazon, Walmart, Best Buy, Newegg ('DYU Official' store) and eBay, so the catalog's DYU affiliate links should probably move to one of those.",
+    "sources": [
+      "https://dyucycle.com/policies/shipping-policy",
+      "https://www.newegg.com/Seller-Store/DYU-Official"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "VTUVIA",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "Guam",
+      "US Virgin Islands",
+      "APO/FPO"
+    ],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/vtuvia-Electric-Hunting-Removable-Mountain/dp/B0BN5YD429"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free shipping to the US except Alaska, Hawaii, Puerto Rico and territories. Arrives mostly assembled, with tools and a video. Has a 'become a dealer' page but no locator. Some Amazon listings use the 'himio' brand name and several are unavailable.",
+    "sources": [
+      "https://vtuviaebike.com/policies/shipping-policy",
+      "https://vtuviaebike.com/pages/faq",
+      "https://www.amazon.com/stores/VTUVIA/VTUVIA/page/AF975D67-8B26-4548-95F1-7955DDA460A1"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Fiido",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska, Hawaii, Puerto Rico: no free shipping (paid shipping not stated)"
+    ],
+    "dealers": null,
+    "dealerLocatorUrl": "https://fiido.com/pages/test-rides",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/stores/FIIDO/page/30A21FA6-F825-42C1-9786-E4AD4A973149"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Fiido's shipping policy lists US East and US West warehouses for e-bikes and says free shipping is not available to Hawaii, Alaska or Puerto Rico; whether paid shipping there exists is not stated. fiido.com geo-redirects by country, so the US test-ride/dealer page (a Stockist locator) could not be read from here: dealers and test rides unverified. Amazon proof is Fiido's own brand storefront; no single product page was found. Several US models are sold out.",
+    "sources": [
+      "https://fiido.com/policies/shipping-policy",
+      "https://fiido.com/pages/test-rides"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Tenways",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "US territories",
+      "Some remote areas",
+      "PO boxes"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://us.tenways.com/pages/service-center",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": true,
+    "notes": "Free shipping, 48 contiguous states only. Service partners offer test rides, local support and warranty work. The US store sells only 3 bikes right now (AGO T sold out). No Amazon listing found.",
+    "sources": [
+      "https://us.tenways.com/pages/shipping-policy",
+      "https://us.tenways.com/pages/service-center"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Himiway",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "PO boxes",
+      "APO"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://himiwaybike.com/pages/dealers",
+    "dealerCountApprox": 300,
+    "testRides": true,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/Himiway-Electric-80Miles-Battery-Payload/dp/B0D46ZVRGJ"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free shipping to the lower 48 only. Ships partially assembled (handlebar, front wheel, pedals, seat). The dealer page says 300+ US dealers 'by the end of 2022', so the count is dated. Store is himiwaybike.com (himiway.com is parked).",
+    "sources": [
+      "https://himiwaybike.com/pages/shipping-policy",
+      "https://himiwaybike.com/pages/faq",
+      "https://himiwaybike.com/pages/dealers"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Heybike",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "PO boxes",
+      "APO"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.heybike.com/pages/find-a-dealer",
+    "dealerCountApprox": 600,
+    "testRides": true,
+    "retailers": [
+      "amazon",
+      "walmart"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/Heybike-Ranger-S/dp/B0DD4LHTN5",
+      "walmart": "https://www.walmart.com/seller/101118882"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free shipping to the lower 48 on orders of $99+, from CA and NJ warehouses. Dealer page: '600+ Partner Stores' with test rides. Walmart proof is the 'Heybike Direct' seller storefront (it also sells Jasion). Best Buy shows Heybike models (Mars 2.0, Ranger 3.0 Pro) in search snippets, but no product URL was confirmed, so Best Buy is not counted.",
+    "sources": [
+      "https://www.heybike.com/pages/heybike-shipping-policy",
+      "https://www.heybike.com/policies/shipping-policy",
+      "https://www.heybike.com/pages/find-a-dealer"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Velowave",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "US territories",
+      "Armed Forces addresses"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.velowavebikes.com/pages/store-locator",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/VELOWAVE-Electric-Mountain-Removable-Black-Step/dp/B0DN5DDD85"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free FedEx Ground e-bike shipping to the 48 states plus DC from California warehouses; the policy table marks Alaska, Hawaii and territories 'No Delivery'. Some assembly needed. Dealer map plus a test-ride sign-up page. Canonical store domain is www.velowavebikes.com (velowave.com serves the same store).",
+    "sources": [
+      "https://www.velowavebikes.com/policies/shipping-policy",
+      "https://www.velowavebikes.com/pages/faq"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Mokwheel",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Guam",
+      "Puerto Rico",
+      "US territories",
+      "PO boxes",
+      "APO"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.mokwheel.com/pages/our-dealers",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/MOKWHEEL-Electric-Compatible-Inverter-ElectricBike/dp/B0G37WBNBS"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free FedEx shipping (orders under $75 pay $10), 48 contiguous states only. Arrives mostly assembled. Dealers offer test rides on every model they stock. Some catalog models were sold out at push time (Onyx, Mesa Plus ST, Flint ST).",
+    "sources": [
+      "https://www.mokwheel.com/policies/shipping-policy",
+      "https://www.mokwheel.com/pages/faq",
+      "https://www.mokwheel.com/pages/our-dealers"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Velotric",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "PO boxes"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.velotricbike.com/pages/find-a-dealer",
+    "dealerCountApprox": 1600,
+    "testRides": true,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/Discover-3-Ebike-by-Velotric/dp/B0GS3N9VWN"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free bike shipping across the continental US; orders $99 and under pay $10. Dealer page: '1,600+ Retail Stores' with test rides, plus 'Showcase Dealers' with the full lineup. Best Buy lists Velotric as a brand filter, but no listing was confirmed.",
+    "sources": [
+      "https://www.velotricbike.com/policies/shipping-policy",
+      "https://www.velotricbike.com/pages/find-a-dealer"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Aventon",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.aventon.com/pages/electric-bike-shop-dealer-locator",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/Aventon-Current-EXP-Ebike/dp/B0GWKH8LZS"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Terms of service: free shipping on $100+ and 'We ship to addresses in the 48 continental U.S.'. Aventon's shipping blog says it does not ship to Alaska or Hawaii but has bike shops there that sell its bikes. Dealer locator has a 'Book Test Ride' filter for free test rides. Dealer count not shown on the locator (a third-party figure of 1,800+ is unverified). Several Amazon listings show 'currently unavailable'.",
+    "sources": [
+      "https://www.aventon.com/pages/terms-of-service",
+      "https://www.aventon.com/blogs/aventon_bikes/the-abcs-of-electric-bike-shipping",
+      "https://www.aventon.com/pages/electric-bike-shop-dealer-locator"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Lectric",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "APO/FPO/DPO",
+      "PO boxes"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://lectricebikes.com/pages/testride",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [
+      "bestbuy"
+    ],
+    "retailerProof": {
+      "bestbuy": "https://www.bestbuy.com/site/brands/lectric/pcmcat1722030821659.c?id=pcmcat1722030821659"
+    },
+    "showrooms": true,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Ships only to the 48 contiguous states plus DC (and Canada); free shipping from $100. Partner shops and rental fleets offer test rides and rentals. Best Buy sells Lectric in store and online (no test rides at Best Buy). Lectric Rides store in Scottsdale, AZ: test rides, service and open-box bikes. Not sold on Amazon.",
+    "sources": [
+      "https://lectricebikes.com/policies/shipping-policy",
+      "https://lectricebikes.com/pages/testride",
+      "https://lectricebikes.com/pages/lectric-rides-retail-store"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Super73",
+    "directOnline": true,
+    "shipsTo": "limited",
+    "shippingExclusions": [
+      "Alaska",
+      "US territories",
+      "Hawaii: K1D model excluded"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://super73.com/pages/store-locator",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": true,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Ships to the 48 contiguous states and Hawaii (Hawaii by cargo ship, 4-6 weeks, cost at checkout; all models except the K1D), no Alaska. Most bikes arrive by LTL freight with a delivery appointment. Showrooms in Irvine and San Clemente, CA. Test rides are inconsistent: one help article says walk-in test rides at the showrooms, another says no test rides at the retail store; dealers decide their own. No big-box retailer found.",
+    "sources": [
+      "https://support.super73.com/hc/en-us/articles/360041393874-Do-you-ship-to-US-Territories",
+      "https://support.super73.com/hc/en-us/articles/360041127993-Do-you-ship-to-Hawaii",
+      "https://support.super73.com/hc/en-us/articles/360039145914-Where-can-I-buy-a-SUPER73-bike",
+      "https://support.super73.com/hc/en-us/articles/360039639313-Do-you-offer-SUPER73-test-rides"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Rad Power Bikes",
+    "directOnline": true,
+    "shipsTo": "all-us",
+    "shippingExclusions": [
+      "Only select Alaska and Hawaii ZIP codes ($149 per bike)",
+      "Puerto Rico",
+      "US territories",
+      "PO boxes",
+      "APO/FPO"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.radpowerbikes.com/pages/locations",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": true,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Lower 48: free shipping on select orders of $150+; Alaska and Hawaii: select ZIP codes only, $149 per bike. Professional assembly available for a fee. RadRetail stores plus retail partners offer free test rides. Original Rad Power Bikes Inc. went bankrupt (Ch. 11 Dec 2025, Ch. 7 Oct 2026); brand bought by Life EV / Rad Life Mobility (closed Feb 2026), store live and selling. Rad closed two company stores in Jan 2026. Dick's Sporting Goods reportedly lists RadRunner and Radster (search snippet, no URL confirmed).",
+    "sources": [
+      "https://www.radpowerbikes.com/policies/shipping-policy",
+      "https://www.radpowerbikes.com/pages/locations",
+      "https://www.radpowerbikes.com/pages/all-radretail"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Ride1Up",
+    "directOnline": true,
+    "shipsTo": "limited",
+    "shippingExclusions": [
+      "Alaska and Hawaii: only some models, $650 per bike (Revv1, Prodigy v2, CF Racer1, TrailRush, Roadster V3, Vorsa excluded)"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://ride1up.com/locations/",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": true,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free shipping to the contiguous 48 states (FedEx Ground; Revv1 DRT by LTL freight). Alaska and Hawaii $650 per bike, only for models not on the exclusion list (in practice the Portola). Locations map: independent shops, rental fleets and ambassadors, many with test rides. Ride1Up has its own San Diego shop. No big-box retailer found.",
+    "sources": [
+      "https://support.ride1up.com/support/solutions/articles/65000167612-shipping-questions",
+      "https://ride1up.com/locations/"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Tern",
+    "directOnline": false,
+    "shipsTo": "none",
+    "shippingExclusions": [],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.ternbicycles.com/us/dealers/map",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "rei"
+    ],
+    "retailerProof": {
+      "rei": "https://www.rei.com/b/tern/c/electric-bikes"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "Dealer brand. The US online store (store.ternbicycles.com) ships every e-bike to the nearest Tern dealer (or a Bosch-certified shop) for assembly, not to a home address. REI sells Tern e-bikes (proof is REI's Tern brand page). Test rides depend on the dealer.",
+    "sources": [
+      "https://store.ternbicycles.com/pages/shipping-information",
+      "https://www.ternbicycles.com/us/dealers/map"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Specialized",
+    "directOnline": null,
+    "shipsTo": null,
+    "shippingExclusions": [],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.specialized.com/us/en/store-finder",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "US online options per Specialized's US FAQ: Ship to Home (boxed, pre-built), Pick Up In-Store at an authorized retailer, and Specialized Delivery (hand-delivered by a Specialized expert). Whether Turbo e-bikes qualify for Ship to Home in the US, and to which states, could not be verified (the support page did not render; Canada and Australia pages say Turbo eligibility varies or Turbo ships to retailers only).",
+    "sources": [
+      "https://support.specialized.com/usa/en/faqs/how-to-buy-a-bike-online-faqs",
+      "https://www.specialized.com/us/en/store-finder"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Trek",
+    "directOnline": true,
+    "shipsTo": "all-us",
+    "shippingExclusions": [
+      "Freight forwarders"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.trekbikes.com/us/en_US/store-finder/",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": null,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "Includes Electra (catalog rows with brand 'Electra' should use this entry). trekbikes.com offers in-store pickup, retailer home delivery and direct-to-home shipping (partially assembled). Bike shipping: contiguous US $90 standard / $250 Allant+, Fetch+ 2, Loft, Loft Go!, Ponto Go! / $500 Fetch+ 4; Alaska $200 / $350 / $700; Hawaii $225 / $350 / $700. Same-day delivery with assembly ($70) where a local store offers it. REI search results mention Electra e-bikes, but no product URL was confirmed.",
+    "sources": [
+      "https://www.trekbikes.com/us/en_US/customer_service/",
+      "https://trekbikes.com/us/en_US/home-delivery"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Sixthreezero",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska and Hawaii: excluded from free shipping (paid option not specified)"
+    ],
+    "dealers": null,
+    "dealerLocatorUrl": "https://www.sixthreezero.com/pages/find-a-retailer",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/sixthreezero-Destination-Electric-Bicycle-7-Speed/dp/B09KX3ZHX3"
+    },
+    "showrooms": true,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free shipping within the continental US; Alaska and Hawaii are excluded from free shipping (whether paid shipping is offered is not stated). Arrives 80-90% assembled via FedEx, UPS or LTL. Showroom in San Clemente, CA with test rides (Tue and Sat, or by appointment). A 'Find a Retailer' page links partner stores but the list could not be read. Walmart carries sixthreezero non-electric bikes only (not counted).",
+    "sources": [
+      "https://www.sixthreezero.com/pages/shipping",
+      "https://www.sixthreezero.com/pages/visit-our-store",
+      "https://www.sixthreezero.com/pages/find-a-retailer"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Addmotor",
+    "directOnline": true,
+    "shipsTo": "all-us",
+    "shippingExclusions": [
+      "New York City (all five boroughs), suspended until further notice",
+      "Alaska, Hawaii, Puerto Rico: shipping fees apply"
+    ],
+    "dealers": null,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/ADDMOTOR-CITYTRI-Electric-Tricycle-Differential/dp/B0GQB5FYL5"
+    },
+    "showrooms": true,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free shipping to the 48 contiguous states; Puerto Rico, Hawaii and Alaska get shipping fees (amount at checkout), and spare batteries cannot ship to Hawaii or Alaska. E-bike and e-trike shipments to New York City are suspended. Showroom in El Monte, CA with test rides and service. The site has a 'Local Retailers' section, but no readable locator, so dealers are unverified. Mostly e-trikes.",
+    "sources": [
+      "https://www.addmotor.com/pages/shipping-guide",
+      "https://www.addmotor.com/pages/showroom",
+      "https://www.addmotor.com/pages/dealer"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Pedego",
+    "directOnline": true,
+    "shipsTo": null,
+    "shippingExclusions": [],
+    "dealers": true,
+    "dealerLocatorUrl": "https://pedegoelectricbikes.com/pages/find-a-dealer",
+    "dealerCountApprox": 100,
+    "testRides": true,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": true,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "Pedego ships direct to home (free on orders of $100+) or free to a local Pedego dealer; Alaska/Hawaii terms are not stated. Network: 100+ branded Pedego Stores plus 70+ independent certified service centers; free test rides at Pedego Stores and stocking dealers. Pedego Stores are locally owned branded shops, counted here as showrooms. Some stores have closed (Portland, Jan 2026).",
+    "sources": [
+      "https://pedegoelectricbikes.com/policies/shipping-policy",
+      "https://pedegoelectricbikes.com/pages/faq",
+      "https://pedegoelectricbikes.com/dealers/"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Electric Bike Company",
+    "directOnline": false,
+    "shipsTo": "none",
+    "shippingExclusions": [],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": true,
+    "notes": "NOT AVAILABLE: Electric Bike Company (Newport Beach / Costa Mesa, CA) filed Chapter 7 bankruptcy in October 2025; all bikes were out of stock before that and electricbikecompany.com now redirects to an unrelated buyer's-guide site (electricbikes.com). No new EBC bikes can be bought. Remove from the catalog or mark unavailable.",
+    "sources": [
+      "https://electricbikecompany.com/",
+      "https://bicycleretailer.com/industry-news/2025/10/08/domestic-e-bike-assembler-ebc-files-chapter-7-bankruptcy"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Gotrax",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "PO boxes",
+      "APO",
+      "Addresses outside the continental US"
+    ],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon",
+      "walmart",
+      "target",
+      "bestbuy"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/Gotrax-R1-Pedal-assist1-Pedal-Assist-Commuting/dp/B0C1VNBXMM",
+      "walmart": "https://www.walmart.com/brand/gotrax/10018493",
+      "target": "https://www.target.com/p/gotrax-adult-f2v2-20-step-through-electric-folding-bike/-/A-91759026",
+      "bestbuy": "https://www.bestbuy.com/site/electric-transportation/electric-bikes-biking-gear/pcmcat250300050009.c?id=pcmcat250300050009&qp=brand_facet%3DBrand%7EGoTrax"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Ships to the continental US only (no PO boxes, APO, Hawaii or Alaska). No dealer locator, only a 'become a dealer' page. Mass-retail brand: Amazon, Walmart, Target and Best Buy. Walmart and Best Buy proofs are brand/category pages, Target and Amazon are product pages.",
+    "sources": [
+      "https://gotrax.com/policies/shipping-policy",
+      "https://gotrax.com/pages/shipping-info"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Jetson",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "PO boxes",
+      "Outside the continental US"
+    ],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon",
+      "walmart",
+      "costco",
+      "target",
+      "bestbuy",
+      "dicks"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/Jetson-Portable-Folding-Electric-Pneumatic/dp/B0GKG8LYLJ",
+      "walmart": "https://www.walmart.com/browse/sports-outdoors/electric-bikes/jetson/4125_8561687_1806718/YnJhbmQ6SmV0c29u",
+      "costco": "https://www.costco.com/bicycles.html?brand=Jetson&refine=%7C%7CBrand_descriptive-Jetson",
+      "target": "https://www.target.com/c/electric-bikes-cycling-sports-outdoors/jetson/-/N-4ycbbZ4yjxc",
+      "bestbuy": "https://www.bestbuy.com/site/searchpage.jsp?id=pcat17071&st=jetson+electric+bike",
+      "dicks": "https://www.dickssportinggoods.com/p/jetson-bolt-x-ride-on-e-bike-25xafujtsnbltxlctbik/25xafujtsnbltxlctbik"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Direct store does not ship to Hawaii, Alaska, PO boxes or outside the continental US. Sold at every big-box retailer checked (Amazon, Walmart, Costco, Target, Best Buy, Dick's), so in-store pickup is often possible. Several Jetson models are throttle-only ride-ons (12-inch wheels, 15.5 mph), not full-size e-bikes. Walmart, Costco, Target and Best Buy proofs are brand/search pages; Amazon and Dick's are product pages.",
+    "sources": [
+      "https://ridejetson.com/pages/shipping"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Hiboy",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "US Virgin Islands",
+      "Guam",
+      "PO boxes",
+      "APO/FPO"
+    ],
+    "dealers": null,
+    "dealerLocatorUrl": "https://www.hiboy.com/pages/find-a-dealer",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/Hiboy-Electric-Removable-Lightweight-Certified/dp/B0CCJVCQJB"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Ships to street addresses in the contiguous US only. Has a 'Find a Dealer' page (contents not verified). Search snippets show Hiboy e-bikes at Costco (C1) and Best Buy (EX6, P6) and kids' e-bikes at Target, but no adult e-bike product URL was confirmed for those, so only Amazon is counted.",
+    "sources": [
+      "https://www.hiboy.com/pages/shipping-information-for-hiboy",
+      "https://www.hiboy.com/policies/shipping-policy"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Jasion",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "PO boxes",
+      "APO/FPO/DPO",
+      "Offshore and island destinations"
+    ],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "amazon",
+      "walmart"
+    ],
+    "retailerProof": {
+      "amazon": "https://www.amazon.com/Jasion-Electric-Adults-1000W-Motor/dp/B0H7WMK9VK",
+      "walmart": "https://www.walmart.com/ip/Jasion-EB5-Electric-Bicycle-Adults-ebike-26-Tires-Mountain-Bike-350W-Brushless-Motor-20MPH-Commuting-Bike-7-Speed-Front-Fork-Suspension/1943114886"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Free e-bike shipping in the continental US from GA, CA, NJ and FL warehouses. No dealer network found. Walmart listing is sold by the 'Heybike Direct' seller (Jasion appears to be related to Heybike).",
+    "sources": [
+      "https://www.jasionbike.com/pages/shipping-policy",
+      "https://www.jasionbike.com/policies/shipping-policy"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Gazelle",
+    "directOnline": null,
+    "shipsTo": null,
+    "shippingExclusions": [],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.gazellebikes.com/en-us/bike-store",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Dealer brand (Pon). The US site sends buyers to a dealer for a test ride and offers free virtual consultations; product pages show 'Buy From / Finance it From / Lease it From', but whether gazellebikes.com ships new bikes to homes could not be verified. Gazelle North America also distributes Urban Arrow.",
+    "sources": [
+      "https://www.gazellebikes.com/en-us/bike-store",
+      "https://www.gazellebikes.com/en-us/bikes"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Giant",
+    "directOnline": false,
+    "shipsTo": "none",
+    "shippingExclusions": [
+      "No home shipping: bikes go to a Giant retailer",
+      "E-bikes cannot be ordered or fulfilled in the New York City area",
+      "Puerto Rico",
+      "APO/FPO/DPO",
+      "PO boxes"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.giant-bicycles.com/us/stores",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "Buy online, pick up at a Giant retailer: bikes ship only to a local retailer for assembly (fee $75 bike / $95 e-bike, Alaska and Hawaii orders $250, 2-6 weeks extra). Some retailers offer paid home delivery and setup. E-bikes cannot be ordered or fulfilled in the NYC area. Dick's Sporting Goods reportedly lists Giant e-bikes (Talon E+ 3, Roam E+), no URL confirmed.",
+    "sources": [
+      "https://www.giant-bicycles.com/us/shipping",
+      "https://www.giant-bicycles.com/us/how-to-find-a-bike"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Liv",
+    "directOnline": false,
+    "shipsTo": "none",
+    "shippingExclusions": [
+      "No home shipping: bikes go to a Giant/Liv retailer",
+      "E-bikes cannot be ordered or fulfilled in the New York City area"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.liv-cycling.com/us/stores",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "Giant's women's brand, same online system: bikes ship to an authorized retailer ($95 e-bike fee, $250 Alaska and Hawaii), no direct home shipping, no e-bike orders in the NYC area.",
+    "sources": [
+      "https://www.liv-cycling.com/us/contact",
+      "https://www.giant-bicycles.com/us/shipping"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Cannondale",
+    "directOnline": false,
+    "shipsTo": "none",
+    "shippingExclusions": [
+      "No home delivery for bikes",
+      "Electric bikes: contiguous US only, not Alaska or Hawaii"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [
+      "rei"
+    ],
+    "retailerProof": {
+      "rei": "https://www.rei.com/product/184507/cannondale-tesoro-neo-x-2-electric-bike"
+    },
+    "showrooms": false,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "Buy online, pick up in shop: every bike bought on cannondale.com ships free to the chosen authorized retailer and is assembled free (about 10 business days). Bikes are not eligible for home delivery, and electric bikes can only be shipped within the contiguous US. Dealer stock also searchable via 'Find in Store'. REI sells Cannondale e-bikes. Dealer locator URL not confirmed.",
+    "sources": [
+      "https://support.cannondale.com/hc/en-us/articles/51665927416595-Shipping-and-Pickup-Information",
+      "https://www.cannondale.com/en-us/buy-online"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Riese & Muller",
+    "directOnline": false,
+    "shipsTo": "none",
+    "shippingExclusions": [],
+    "dealers": false,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": true,
+    "notes": "NOT AVAILABLE NEW: Riese & Müller withdrew from the US market. US dealers could order until July 31, 2026; after that only leftover dealer stock is sold while supplies last. Warranty, parts and Bosch updates continue for existing owners. Treat as unavailable (or 'leftover stock only').",
+    "sources": [
+      "https://help.r-m.de/en/articles/638540-all-information-regarding-the-withdrawal-from-the-united-states",
+      "https://www.bicycleretailer.com/industry-news/2026/04/20/riese-müller-will-leave-us-market-july"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Yuba",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska and Hawaii not stated"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://yubabikes.com/contact/#dealers",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "yubabikes.com (US, run by Hawley LLC, Lexington SC) ships bikes to a home or office, or to an authorized dealer who contacts you on arrival; free shipping to the lower 48 (one FAQ ties it to $299 in add-ons, date unclear; the site banner says free shipping with any cargo bike). Test rides requested via the product page at a dealer. Alaska/Hawaii terms not found. The site geo-redirects to yubabikes.eu from Europe, so details were partly read from search results.",
+    "sources": [
+      "https://yubabikes.com/usfaqs/faq/what-happens-once-i-order-an-electric-supermarche-online/",
+      "https://yubabikes.com/try-in-shop/"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Xtracycle",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "All delivery options are contiguous USA only"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://xtracycle.com/pages/test-ride-an-xtracycle",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": true,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "Three ways to buy, all contiguous US only: premium home delivery fully assembled ($500 flat), free shipping unassembled for experienced builders, or free shipping to a partner bike shop with $200 local assembly. Flagship store in Mill Valley, CA (shared with Priority Bicycles) and demo rides at the Priority showroom in Tribeca, NYC; partner shops offer demo rides.",
+    "sources": [
+      "https://xtracycle.com/pages/shipping-options",
+      "https://xtracycle.com/pages/visit-our-flagship-store",
+      "https://xtracycle.com/pages/test-ride-an-xtracycle"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Urban Arrow",
+    "directOnline": null,
+    "shipsTo": null,
+    "shippingExclusions": [],
+    "dealers": true,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Sold in the US through authorized dealers (Gazelle North America distributes the Family). Urban Arrow's service center says the best way to test and order is a US dealer; US models use a US-specific motor. A press report claims the Breeze longtail can be bought on urbanarrow.com, unverified. No dealer locator URL confirmed.",
+    "sources": [
+      "https://servicecenter.urbanarrow.com/en/i-am-from-the-us-and-want-to-buy-an-urban-arrow-what-should-i-do",
+      "https://www.urbanarrow.com/en-na/san-francisco-bay-area"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Benno",
+    "directOnline": null,
+    "shipsTo": null,
+    "shippingExclusions": [],
+    "dealers": true,
+    "dealerLocatorUrl": "https://bennobikes.com/where-to-buy/",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Sold through independent bike shops (global dealer locator); no direct US home shipping found. REI carries Benno e-bikes (RemiDemi 9D EVO2 at $3,699 per REI listings), but no REI product URL was confirmed, so REI is not counted. A dated source says 200+ US/Canada stores.",
+    "sources": [
+      "https://bennobikes.com/where-to-buy/",
+      "https://www.rei.com/c/electric-bikes"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "QuietKat",
+    "directOnline": true,
+    "shipsTo": null,
+    "shippingExclusions": [],
+    "dealers": true,
+    "dealerLocatorUrl": "https://quietkat.com/pages/store-locator",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Sells direct on quietkat.com (freight delivery, damage claims within 3 business days) and through dealers (store locator). Shipping area and Alaska/Hawaii terms are not published on the shipping policy page. Site footer shows QuietKat is now owned by Rad Life Mobility Inc. (same owner as Rad Power Bikes).",
+    "sources": [
+      "https://quietkat.com/policies/shipping-policy",
+      "https://quietkat.com/pages/store-locator"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Bakcou",
+    "directOnline": true,
+    "shipsTo": null,
+    "shippingExclusions": [],
+    "dealers": true,
+    "dealerLocatorUrl": "https://bakcou.com/pages/store-locator-ebikes-near-me",
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": false,
+    "notes": "Sells direct on bakcou.com (in-stock items ship within 72 business hours) and through a dealer network (Stockist locator). Shipping area not published on the official site; a reseller (Really Good Ebikes) lists free lower-48 shipping and $500 to Alaska, Hawaii and Canada, which is the reseller's own policy, not Bakcou's.",
+    "sources": [
+      "https://bakcou.com/policies/shipping-policy",
+      "https://bakcou.com/pages/store-locator-ebikes-near-me"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Priority",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Outside the contiguous US: priced at checkout (not verified)",
+      "Warranty and returns valid in the contiguous US only"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": "https://www.prioritybicycles.com/pages/priority-bicycles-dealer-locations",
+    "dealerCountApprox": null,
+    "testRides": true,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": true,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "Ships 95% assembled from Pennsylvania, $39.99 flat per bike to the contiguous US; other regions priced at checkout. Or ship to a Beeline Connect partner shop for professional assembly ($145-220). Stocking dealers marked on the dealer map; showrooms: Priority Adventure Center in Mill Valley, CA (with Xtracycle) and Tribeca, NYC, both with test rides.",
+    "sources": [
+      "https://www.prioritybicycles.com/pages/delivery-options",
+      "https://www.prioritybicycles.com/pages/shipping-returns-faq",
+      "https://www.prioritybicycles.com/pages/priority-bicycles-dealer-locations"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Gocycle",
+    "directOnline": true,
+    "shipsTo": null,
+    "shippingExclusions": [],
+    "dealers": null,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": false,
+    "hardToGet": true,
+    "notes": "Gocycle has a US webstore (gocycle.com/us/webstore) selling bikes and spares, but no current US shipping policy was found. At launch the CXi/CX+ were offered in the US 'excluding Alaska and Hawaii'; a battery listing says it cannot ship to New York City. US service partners in Amherst, NH and Wayzata, MN. No current US dealer list found. Niche premium folding brand with a thin US footprint.",
+    "sources": [
+      "https://gocycle.com/us/webstore/gocycles/",
+      "https://gocycle.com/gocycle-fc/"
+    ],
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Brompton",
+    "directOnline": true,
+    "shipsTo": "contiguous-us",
+    "shippingExclusions": [
+      "Alaska",
+      "Hawaii",
+      "Puerto Rico",
+      "PO boxes",
+      "Freight forwarders",
+      "Hotels"
+    ],
+    "dealers": true,
+    "dealerLocatorUrl": null,
+    "dealerCountApprox": null,
+    "testRides": null,
+    "retailers": [],
+    "retailerProof": {},
+    "showrooms": false,
+    "buyOnlinePickup": true,
+    "hardToGet": false,
+    "notes": "us.brompton.com ships to the contiguous US only (free over $125, signature required) or lets you pick a participating retailer at checkout (buy online, pick up in store). REI sells the Brompton Electric G Line ($4,950 per REI listings), but no REI product URL was confirmed, so REI is not counted. Store locator URL not confirmed.",
+    "sources": [
+      "https://us.brompton.com/delivery-information",
+      "https://us.brompton.com/c/electric-bikes"
+    ],
+    "checkedAt": "2026-11-30"
+  }
+]

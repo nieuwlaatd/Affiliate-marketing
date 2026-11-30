@@ -52,7 +52,16 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'media.trekbikes.com',
-      }
+      },
+      // Tweede ronde (2026-11-30). Gedeelde CDN's alleen op het pad van dat merk.
+      { protocol: 'https', hostname: 'www.addmotor.com', pathname: '/u_file/**' },
+      { protocol: 'https', hostname: 'images.ctfassets.net', pathname: '/ogr4ifihl2yh/**' }, // Sixthreezero
+      { protocol: 'https', hostname: 'resource.pon.bike', pathname: '/by/transform/**' }, // Gazelle
+      { protocol: 'https', hostname: 'images2.giant-bicycles.com' }, // Giant en Liv
+      { protocol: 'https', hostname: 'embed.widencdn.net', pathname: '/img/dorelrl/**' }, // Cannondale
+      { protocol: 'https', hostname: 'yubabikes.com', pathname: '/wp-content/uploads/**' },
+      { protocol: 'https', hostname: 'bennobikes.com', pathname: '/wp-content/uploads/**' },
+      { protocol: 'https', hostname: 'cdn11.bigcommerce.com', pathname: '/s-y6rxtt0m81/**' }, // Brompton
     ],
   },
   async redirects() {
