@@ -51,7 +51,6 @@ export default function Footer() {
               <Link href="/e-bikes/overzicht" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">All E-Bikes</Link>
               <Link href="/e-bikes/vergelijk" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Compare E-Bikes</Link>
               <Link href="/stores" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Find a Dealer</Link>
-              <Link href="/best-ebikes" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bikes by State</Link>
             </nav>
           </div>
 
@@ -64,7 +63,7 @@ export default function Footer() {
               <Link href="/blog/ebike-classes-explained" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">E-Bike Classes Explained</Link>
               <Link href="/blog/ebike-battery-range-guide" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Battery &amp; Range Guide</Link>
               <Link href="/blog/ebike-maintenance-tips" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">Maintenance Tips</Link>
-              <Link href="/how-we-test" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">How We Test</Link>
+              <Link href="/how-we-score" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">How We Score</Link>
               <Link href="/about" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">About Us</Link>
             </nav>
           </div>
@@ -123,7 +122,7 @@ export default function Footer() {
           </p>
           <nav className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
             <Link href="/about" className="hover:text-[var(--foreground)]">About</Link>
-            <Link href="/how-we-test" className="hover:text-[var(--foreground)]">How We Test</Link>
+            <Link href="/how-we-score" className="hover:text-[var(--foreground)]">How We Score</Link>
             <Link href="/privacy" className="hover:text-[var(--foreground)]">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-[var(--foreground)]">Terms of Service</Link>
             <Link href="/affiliate-disclosure" className="hover:text-[var(--foreground)]">Affiliate Disclosure</Link>

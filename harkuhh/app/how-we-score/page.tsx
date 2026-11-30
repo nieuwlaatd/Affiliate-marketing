@@ -3,36 +3,37 @@ import Link from 'next/link';
 import { SITE, SCORING_AXES } from '@/lib/editorial';
 
 export const metadata: Metadata = {
-  title: 'How We Test and Score E-Bikes',
+  title: 'How We Score E-Bikes',
   description:
-    'Our independent, data-driven methodology for ranking electric bikes: six scoring axes, real-world range, and why affiliate commissions never change a ranking.',
-  alternates: { canonical: '/how-we-test' },
+    'How we score electric bikes from published specifications: six scoring axes, estimated real-world range, and why affiliate commissions never change a ranking.',
+  alternates: { canonical: '/how-we-score' },
   openGraph: {
-    title: 'How We Test and Score E-Bikes',
+    title: 'How We Score E-Bikes',
     description:
       'The independent, data-driven methodology behind every Best Bike For Me ranking.',
     type: 'website',
   },
 };
 
-export default function HowWeTestPage() {
+export default function HowWeScorePage() {
   return (
     <div className="w-full bg-[var(--background)] min-h-screen">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <nav className="text-sm text-[var(--muted)] mb-4">
           <Link href="/" className="hover:text-[var(--foreground)]">Home</Link>
           <span className="mx-2">›</span>
-          <span className="text-[var(--foreground)]">How we test</span>
+          <span className="text-[var(--foreground)]">How we score</span>
         </nav>
 
         <h1 className="text-3xl sm:text-4xl font-bold text-[var(--foreground)] mb-3">
-          How we test and score e-bikes
+          How we score e-bikes
         </h1>
         <p className="text-lg text-[var(--muted)] leading-relaxed mb-10 max-w-2xl">
           Every score and ranking on {SITE.name} comes from the same transparent
-          method. Here is exactly how we evaluate each electric bike, where our
-          data comes from, and why our rankings are independent of the
-          commissions we earn.
+          method. We do not test bikes in person: our scores are built from
+          published specifications and compared the same way across brands. Here
+          is exactly how we evaluate each electric bike, where our data comes
+          from, and why our rankings are independent of the commissions we earn.
         </p>
 
         <div className="prose-bbfm">
@@ -59,14 +60,15 @@ export default function HowWeTestPage() {
         </div>
 
         <div className="prose-bbfm mt-12">
-          <h2>We use real-world range, not lab numbers</h2>
+          <h2>We estimate real-world range, not lab numbers</h2>
           <p>
             Manufacturer range claims are measured in ideal conditions: a light
             rider, flat ground, the lowest assist level and a fresh battery. Almost
             nobody rides that way. Wherever we show range, we estimate the
             practical range you can expect on moderate assist with real terrain and
-            a typical rider, which is usually 60 to 70 percent of the headline
-            figure. It is the number we would want before spending our own money.
+            a typical rider. Our estimate is a fixed 60 to 70 percent of the
+            headline figure, not a measured result, so treat it as a planning
+            number rather than a guarantee.
           </p>
 
           <h2>Where our data comes from</h2>

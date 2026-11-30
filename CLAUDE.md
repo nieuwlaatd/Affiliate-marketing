@@ -42,8 +42,14 @@ Therefore, standing rules until this reverses:
 - **Do not generate templated pages in bulk.** No new `/vs/*`, no new `/best-ebikes/*`,
   no programmatic page matrices. Both scheduled tasks (`gsc-seo-optimizer`,
   `weekly-catalog-sync`) are disabled on purpose. Do not re-enable them.
-- `/vs/*` and `/best-ebikes/*` are `noindex, follow` and are excluded from the sitemap.
+- `/vs/*` and `/best-ebikes/*` return **410 Gone** (`lib/gone.ts`, since 2026-11-30).
   Do not add them back.
+- Bike detail pages (`/e-bikes/[brand]/[model]`) are `noindex, follow` and not in the
+  sitemap; no "Review" titles, no Product/AggregateRating/FAQ schema (we do not test
+  bikes, so self-assigned ratings are misleading). Keep it that way.
+- `/how-we-test` 308-redirects to `/how-we-score`. Never claim hands-on testing.
+- Cause and plan: `SEO-RECOVERY-ANALYSE.md` (cause: August 2026 spam update, 18-21 Aug).
+  Decision 2026-11-30: no bikes, so no further investment; hard check on 2027-03-31.
 - New content must be something the catalog cannot generate: first-hand testing,
   original measurement, named authorship. One such page beats fifty generated ones.
 

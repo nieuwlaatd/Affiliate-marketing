@@ -35,12 +35,18 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   const { model } = await params;
   const bike = await getBikeBySlug(model);
   if (!bike) return { title: 'E-Bike not found' };
-  const title = `${bike.brand} ${bike.model} Review ${bike.year} | Specs, Price & Where to Buy`;
-  const description = `${bike.brand} ${bike.model} review: ${bike.rangePractical} mi real-world range, ${bike.torque} Nm motor, $${bike.price.toLocaleString('en-US')}. Score: ${bike.scoreOverall}/10. Full specs and where to buy.`;
+  // 2026-11-30: geen "Review" meer in de titel (er is geen hands-on review) en
+  // noindex: deze pagina's zijn templated catalogus-output (thin affiliate) en
+  // waren ~75% van de indexeerbare URL's na de August 2026 spam update. Ze
+  // blijven bestaan voor bezoekers vanuit quiz/filters/vergelijker.
+  // Zie SEO-RECOVERY-ANALYSE.md in de repo-root.
+  const title = `${bike.brand} ${bike.model}: Specs, Price & Alternatives`;
+  const description = `${bike.brand} ${bike.model} specs at a glance: ${bike.torque} Nm motor, claimed range up to ${bike.rangeManufacturer} mi, $${bike.price.toLocaleString('en-US')}. Compare it with similar e-bikes.`;
   const brandSlug = bike.brand.toLowerCase().replace(/\s+/g, '-');
   return {
     title,
     description,
+    robots: { index: false, follow: true },
     alternates: { canonical: `/e-bikes/${brandSlug}/${bike.slug}` },
     openGraph: { title, description, images: bike.images?.[0] ? [bike.images[0]] : [], type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
@@ -69,43 +75,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
 
   const similar = await getSimilarBikes(bike, 3);
 
-  const brandSlug = bike.brand.toLowerCase().replace(/\s+/g, '-');
   const siteUrl = 'https://bestbikeforme.com';
-
-  const ratingValue = bike.scoreOverall ? (bike.scoreOverall / 2).toFixed(1) : null;
-
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: `${bike.brand} ${bike.model}`,
-    image: bike.images,
-    description: bike.description,
-    brand: { '@type': 'Brand', name: bike.brand },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'USD',
-      price: bike.price,
-      availability: available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      url: bike.affiliateUrl,
-    },
-    ...(ratingValue && {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue,
-        bestRating: '5',
-        worstRating: '1',
-        reviewCount: 1,
-      },
-    }),
-    review: {
-      '@type': 'Review',
-      author: { '@type': 'Organization', name: 'Best Bike For Me' },
-      ...(ratingValue && {
-        reviewRating: { '@type': 'Rating', ratingValue, bestRating: '5', worstRating: '1' },
-      }),
-      reviewBody: bike.description,
-    },
-  };
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -114,47 +84,6 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
       { '@type': 'ListItem', position: 1, name: 'All E-Bikes', item: `${siteUrl}/e-bikes/overzicht` },
       { '@type': 'ListItem', position: 2, name: bike.brand, item: `${siteUrl}/e-bikes/overzicht?brand=${bike.brand}` },
       { '@type': 'ListItem', position: 3, name: bike.model },
-    ],
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: `Is the ${bike.brand} ${bike.model} worth it?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `The ${bike.brand} ${bike.model} earns a ${bike.scoreOverall}/10 overall score. ${bike.description} Priced at $${bike.price.toLocaleString('en-US')}, it ${bike.scoreValue >= 7 ? 'offers solid value for the money' : 'sits in the mid-range value tier'}.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `How far can the ${bike.brand} ${bike.model} go on one charge?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `The manufacturer claims up to ${bike.rangeManufacturer} miles, but real-world range is around ${bike.rangePractical} miles under typical conditions (mixed terrain, moderate assist level, average rider weight).`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `What class is the ${bike.brand} ${bike.model}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: bike.bikeClass
-            ? `The ${bike.brand} ${bike.model} is a ${classLabels[bike.bikeClass]}. ${bike.hasThrottle ? 'It includes a throttle for motor-only power without pedaling.' : 'It is pedal-assist only with no throttle.'}`
-            : `The ${bike.brand} ${bike.model} is rated for up to ${bike.maxSpeedMph ?? 20} mph.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `How heavy is the ${bike.brand} ${bike.model}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `The ${bike.brand} ${bike.model} weighs ${bike.weight} lbs and supports a maximum payload of ${bike.maxWeight} lbs, including rider and cargo.`,
-        },
-      },
     ],
   };
 
@@ -173,9 +102,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
 
   return (
     <div className="w-full bg-[var(--background)] min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
         <nav className="text-sm text-[var(--muted)] mb-6">
@@ -258,9 +185,6 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
                 <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" className="cta-primary px-6 py-3 font-bold rounded-lg text-center" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
                   Check best price →
                 </AffiliateLink>
-                <AffiliateLink href={bike.testRideUrl ?? bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="official_site" className="px-6 py-3 border-2 font-bold rounded-lg text-center transition-colors bg-[var(--card-bg)]" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
-                  Visit official site
-                </AffiliateLink>
               </div>
             ) : (
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
@@ -284,7 +208,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
         <div className="bg-[var(--card-bg)] rounded-xl border border-[var(--border)] p-6 mb-8">
           <div className="flex items-baseline justify-between mb-6">
             <h2 className="text-xl font-bold text-[var(--foreground)]">Scores</h2>
-            <Link href="/how-we-test" className="text-xs text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
+            <Link href="/how-we-score" className="text-xs text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
               How we score →
             </Link>
           </div>
