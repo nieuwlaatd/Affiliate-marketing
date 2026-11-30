@@ -78,7 +78,7 @@ export default function RootLayout({
             "@type": "Organization",
             name: "Best Bike For Me",
             url: "https://bestbikeforme.com",
-            description: "Unbiased, data-driven e-bike reviews and comparison tools to help riders find the right electric bike.",
+            description: "Independent e-bike comparisons and a Fit Check that matches riders to bikes on specs, payload, battery safety and state rules.",
           })}}
         />
       </head>

@@ -41,7 +41,7 @@ export default function Footer() {
               <Wordmark size="lg" />
             </Link>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              Unbiased, data-driven e-bike reviews and comparison tools to help you find the right electric bike.
+              Independent e-bike comparisons and a Fit Check on specs, payload, battery safety and your state's rules, so you find the bike that fits you.
             </p>
           </div>
 
