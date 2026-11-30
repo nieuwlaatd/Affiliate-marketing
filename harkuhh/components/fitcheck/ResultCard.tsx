@@ -19,15 +19,19 @@ export default function ResultCard({ match, rank, distance, stateName }: { match
   return (
     <article className="flex flex-wrap gap-6 rounded-[18px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] p-5 sm:p-6">
       <div className="flex w-full flex-col gap-3 sm:w-[260px] sm:flex-none">
-        <div className={`relative h-[200px] overflow-hidden rounded-[14px] ${rank === 1 ? 'bg-[var(--signal)]' : 'bg-[var(--surface)]'}`}>
-          <span className="font-display absolute left-4 top-3 z-10 text-[56px] text-[var(--asphalt)]">#{rank}</span>
+        <div className="relative h-[200px] overflow-hidden rounded-[14px] bg-[var(--surface)]">
+          <span className="font-display absolute left-4 top-3 z-10 text-[56px] text-[var(--foreground)]">#{rank}</span>
           {bike.images?.[0] && (
             <Image src={bike.images[0]} alt={`${bike.brand} ${bike.model}`} fill sizes="260px" className="object-contain p-4 pt-12" />
           )}
         </div>
         <span
           className={`self-start rounded-full px-3.5 py-2 text-[13px] font-bold ${
-            rank === 1 ? 'bg-[var(--asphalt)] text-[var(--signal)]' : badge === 'Check before you buy' ? 'bg-[#FFE7A3] text-[#1D2125]' : 'bg-[var(--surface)] text-[var(--foreground)]'
+            rank === 1
+              ? 'bg-[var(--foreground)] text-[var(--background)]'
+              : badge === 'Check before you buy'
+                ? 'border-2 border-[var(--heads-up)] bg-[var(--card-bg)] text-[var(--foreground)]'
+                : 'bg-[var(--surface)] text-[var(--foreground)]'
           }`}
         >
           {badge}
@@ -87,7 +91,12 @@ export default function ResultCard({ match, rank, distance, stateName }: { match
             network={bike.affiliateNetwork}
             cta="check_price"
             source={`fitcheck_rank_${rank}`}
-            className="cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--cta)] px-5 text-[15px] font-bold text-[var(--cta-ink)]"
+            // DESIGN.md 4A: alleen #1 krijgt de gele CTA; #2 en #3 dezelfde actie op niveau 2.
+            className={
+              rank === 1
+                ? 'cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--cta)] px-5 text-[15px] font-bold text-[var(--cta-ink)]'
+                : 'press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--foreground)] bg-[var(--foreground)] px-5 text-[15px] font-bold text-[var(--background)]'
+            }
           >
             Check price at {bike.brand}
             <Icon name="external" size={18} />

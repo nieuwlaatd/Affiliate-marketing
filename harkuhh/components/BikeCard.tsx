@@ -141,7 +141,7 @@ export default function BikeCard({ bike, compact = false, userHeight, activeFilt
                 </span>
               )}
               {bike.hasThrottle && (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--gold-soft)] text-[var(--foreground)] border border-[var(--gold)]" style={{ borderColor: 'var(--gold)' }}>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--surface)] text-[var(--foreground)] border border-[var(--border)]">
                   Throttle
                 </span>
               )}

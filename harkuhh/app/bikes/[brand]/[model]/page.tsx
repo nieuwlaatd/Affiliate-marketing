@@ -344,7 +344,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
         <div className="rounded-xl p-6 mb-12 text-center border" style={{ backgroundColor: 'var(--accent-soft)', borderColor: 'var(--accent)' }}>
             <h2 className="text-lg font-bold text-[var(--foreground)] mb-2">Want to compare this bike?</h2>
             <p className="text-sm text-[var(--muted)] mb-4">Compare the {bike.model} against other e-bikes</p>
-          <Link href={`/compare?bikes=${bike.slug}`} className="inline-flex px-6 py-2 font-bold rounded-lg" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
+          <Link href={`/compare?bikes=${bike.slug}`} className="press inline-flex min-h-12 items-center rounded-full border-2 border-[var(--foreground)] bg-[var(--card-bg)] px-6 font-semibold text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)]">
             Open comparison
           </Link>
         </div>

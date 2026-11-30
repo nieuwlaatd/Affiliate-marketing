@@ -29,14 +29,14 @@ export default function BrowseFilters({ brands, variant }: { brands: string[]; v
     : 'min-h-11 w-full rounded-[10px] border-2 border-[var(--border)] bg-[var(--card-bg)] px-3 text-[15px] text-[var(--foreground)]';
   const chip = (on: boolean) =>
     dark
-      ? `press min-h-9 rounded-full px-3 text-[13px] font-semibold ${on ? 'bg-[var(--signal)] text-[#1D2125]' : 'bg-[var(--asphalt-raised)] text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]'}`
+      ? `press min-h-9 rounded-full px-3 text-[13px] font-semibold ${on ? 'bg-[var(--on-asphalt)] text-[var(--asphalt)]' : 'bg-[var(--asphalt-raised)] text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]'}`
       : `press min-h-10 rounded-full border-2 border-[var(--asphalt)] px-3.5 text-sm font-semibold ${on ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)]'}`;
   const n = activeFilterCount(f);
 
   return (
     <section aria-label="Filter bikes" className={`flex flex-col gap-4 ${dark ? '' : 'rounded-[16px] bg-[var(--surface)] p-4'}`}>
       <div className="flex items-baseline justify-between px-1">
-        <h2 className={`font-display text-[22px] ${dark ? 'text-[var(--signal)]' : ''}`}>Filters</h2>
+        <h2 className={`font-display text-[22px] ${dark ? 'text-[var(--on-asphalt)]' : ''}`}>Filters</h2>
         {n > 0 && (
           <button type="button" onClick={() => router.replace(f.useRide ? '/bikes' : '/bikes?ride=off', { scroll: false })} className={`min-h-9 text-xs underline ${dark ? 'text-[var(--on-asphalt-muted)]' : 'text-[var(--muted)]'}`}>
             Clear {n}

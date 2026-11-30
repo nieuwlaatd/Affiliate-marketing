@@ -13,6 +13,7 @@ import {
   RollDemo,
   EntranceDemo,
   CompareBarDemo,
+  AttentionDemo,
 } from './BrandDemos';
 
 // Interne stijlgids: nooit indexeren, staat niet in sitemap.ts. Bron: harkuhh/DESIGN.md.
@@ -26,8 +27,8 @@ const COLORS: { name: string; hex: string; token: string; role: string; dark?: b
   { name: 'Concrete', hex: '#EFEEEA', token: '--concrete', role: 'Page ground' },
   { name: 'Lane white', hex: '#FFFFFF', token: '--card-bg', role: 'Cards' },
   { name: 'Steel', hex: '#DDE1E4', token: '--steel', role: 'Surfaces, inputs' },
-  { name: 'Asphalt', hex: '#1D2125', token: '--asphalt', role: 'Text, the rail, roads', dark: true },
-  { name: 'Center line', hex: '#FFC20E', token: '--signal', role: 'Action, route, active' },
+  { name: 'Asphalt', hex: '#1D2125', token: '--asphalt', role: 'Text, rail, level-2 emphasis', dark: true },
+  { name: 'Center line', hex: '#FFC20E', token: '--cta', role: 'The one CTA per view, only' },
   { name: 'Highway green', hex: '#0B6E4F', token: '--highway', role: 'Checked, only', dark: true },
   { name: 'Signal orange', hex: '#C2410C', token: '--heads-up', role: 'Heads-up, only', dark: true },
   { name: 'Gravel', hex: '#5B636B', token: '--gravel', role: 'Muted text', dark: true },
@@ -35,8 +36,8 @@ const COLORS: { name: string; hex: string; token: string; role: string; dark?: b
 
 const PAIRS: [string, string, string, string, string][] = [
   ['14:1', 'Asphalt on concrete', 'All text', '#EFEEEA', '#1D2125'],
-  ['10:1', 'Asphalt on yellow', 'Buttons, plates', '#FFC20E', '#1D2125'],
-  ['10:1', 'Yellow on asphalt', 'Labels on dark', '#1D2125', '#FFC20E'],
+  ['10:1', 'Asphalt on yellow', 'The CTA', '#FFC20E', '#1D2125'],
+  ['10:1', 'Yellow on asphalt', 'Logo, road line only', '#1D2125', '#FFC20E'],
   ['5.3:1', 'Gravel on concrete', 'Muted text', '#EFEEEA', '#5B636B'],
   ['6.3:1', 'Green on white', 'Checked', '#FFFFFF', '#0B6E4F'],
   ['5.2:1', 'Orange on white', 'Heads-up', '#FFFFFF', '#C2410C'],
@@ -63,12 +64,37 @@ const MOTION_TOKENS: [string, string, string][] = [
 const NAV = [
   ['logo', 'Logo'],
   ['color', 'Color'],
+  ['attention', 'Attention'],
   ['type', 'Type'],
   ['voice', 'Voice'],
   ['icons', 'Icons'],
   ['blocks', 'Blocks'],
   ['motion', 'Motion'],
   ['checklist', 'Checklist'],
+];
+
+const LADDER: [string, string, string][] = [
+  ['1', 'Signal', 'Yellow sign pill with an asphalt border. The one next step. Only this lifts on hover.'],
+  ['2', 'Solid', 'Ink fill. A strong second action, a selected choice, the #1 badge, the current page.'],
+  ['3', 'Outline', '2 px border. Other actions: Save, Compare, Full profile, choices not yet picked.'],
+  ['4', 'Text link', 'Asphalt text with a gravel underline. Links inside copy.'],
+  ['5', 'Quiet', 'Gravel text on steel. Sources, hints, counts, steps still ahead.'],
+];
+
+const LADDER_SAMPLES = [
+  <span key="1" className="cta-primary inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--cta)] px-5 font-bold text-[var(--cta-ink)]">Show my 3 bikes <Icon name="arrow-right" size={18} /></span>,
+  <span key="2" className="inline-flex min-h-11 items-center rounded-full border-2 border-[var(--foreground)] bg-[var(--foreground)] px-5 font-bold text-[var(--background)]">Check price</span>,
+  <span key="3" className="inline-flex min-h-11 items-center rounded-full border-2 border-[var(--foreground)] bg-[var(--card-bg)] px-5 font-semibold">Save</span>,
+  <span key="4" className="link-signal font-semibold">Read the guide</span>,
+  <span key="5" className="text-[13px] text-[var(--muted)]">From the brand&apos;s published specs</span>,
+];
+
+const SHAPES: [string, string][] = [
+  ['Sign pill', 'something you do'],
+  ['Card', 'content you read'],
+  ['Circle', 'status: checks, steps, counts'],
+  ['Diamond', 'the brand, logo only'],
+  ['Road line', 'route, progress, range'],
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -143,7 +169,7 @@ export default function BrandPage() {
         <p className="text-sm text-[var(--muted)]">Files: <code>brand/logo/</code> (full color, dark, mono for yellow, stacked, mark, favicon, avatar). Never stretch, slant, outline or recolor it.</p>
       </Section>
 
-      <Section id="color" mile="Mile 1 · Color" title="Color" intro="The road itself. Yellow is a fill, a line or a sign, with asphalt on it. Green means checked, orange means heads-up, gray means unknown. Nothing else.">
+      <Section id="color" mile="Mile 1 · Color" title="Color" intro="The road itself. Yellow is reserved for the one CTA per view (and the short list under Attention). Green means checked, orange means heads-up, gray means unknown. Nothing else.">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {COLORS.map((c) => (
             <div key={c.name} className="flex flex-col gap-1.5 rounded-[16px] bg-[var(--card-bg)] p-3">
@@ -167,7 +193,38 @@ export default function BrandPage() {
         </div>
       </Section>
 
-      <Section id="type" mile="Mile 2 · Type" title="Type" intro="Bricolage Grotesque for headlines, prices and numbers, like road signage. DM Sans for everything people read, at least 16 px.">
+      <Section id="attention" mile="Mile 2 · Attention" title="Attention" intro="Every view has one job, and the eye should land on it first. Yellow is reserved for that one CTA. Everything else steps down the ladder in color and shape, so the order holds even in grayscale.">
+        <div className="flex flex-col gap-3 rounded-[18px] bg-[var(--card-bg)] p-6">
+          <h3 className="text-[17px] font-bold">Emphasis ladder</h3>
+          <ol className="flex flex-col">
+            {LADDER.map(([level, name, use], i) => (
+              <li key={level} className="grid items-center gap-x-5 gap-y-2 border-b border-[var(--border)] py-3.5 last:border-0 sm:grid-cols-[44px_200px_1fr]">
+                <span className="font-display grid h-9 w-9 place-items-center rounded-full bg-[var(--asphalt)] text-[18px] text-[var(--on-asphalt)]">{level}</span>
+                <span>{LADDER_SAMPLES[i]}</span>
+                <span className="text-[15px]"><strong>{name}.</strong> {use}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
+          <Spec title="Do and don't, with the squint test" recipe="Blur a screenshot (about 8 px). The first thing you see must be the CTA.">
+            <AttentionDemo />
+          </Spec>
+          <div className="flex flex-col gap-3 rounded-[18px] bg-[var(--card-bg)] p-6 text-[15px]">
+            <h3 className="text-[17px] font-bold">Shape carries meaning</h3>
+            {SHAPES.map(([shape, meaning]) => (
+              <span key={shape} className="flex items-start gap-2.5"><CheckIcon status="ok" size={18} /><span><strong>{shape}</strong> = {meaning}</span></span>
+            ))}
+            <h3 className="mt-2 text-[17px] font-bold">Yellow may be</h3>
+            {['The one primary CTA per view', 'The home hero while it holds the first question', 'A thin road line (3 px dashes)', 'The RouteBike wheels on the route', 'The logo (never recolor it)'].map((t) => (
+              <span key={t} className="flex items-start gap-2.5"><CheckIcon status="ok" size={18} />{t}</span>
+            ))}
+            <span className="flex items-start gap-2.5"><CheckIcon status="warn" size={18} />Not: active items, headings, values, chips, badges, counts, link underlines, tickers</span>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="type" mile="Mile 3 · Type" title="Type" intro="Bricolage Grotesque for headlines, prices and numbers, like road signage. DM Sans for everything people read, at least 16 px.">
         <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
           <div className="flex flex-col gap-4 rounded-[18px] bg-[var(--card-bg)] p-6">
             <span className="font-display text-[clamp(56px,7vw,96px)]">Fits your ride.</span>
@@ -198,7 +255,7 @@ export default function BrandPage() {
         </div>
       </Section>
 
-      <Section id="voice" mile="Mile 3 · Voice" title="Voice" intro="Honest, plain, a little dry. Like a friend who reads spec sheets.">
+      <Section id="voice" mile="Mile 4 · Voice" title="Voice" intro="Honest, plain, a little dry. Like a friend who reads spec sheets.">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="flex flex-col gap-3 rounded-[18px] bg-[var(--card-bg)] p-6">
             <Eyebrow>Say</Eyebrow>
@@ -208,14 +265,14 @@ export default function BrandPage() {
           </div>
           <div className="flex flex-col gap-3 rounded-[18px] bg-[var(--asphalt)] p-6 text-[var(--on-asphalt)]">
             <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--on-asphalt-muted)]">Don&apos;t</span>
-            {['"We tested it."', 'Star ratings and "Review" titles', 'Em dashes', 'Orange for sales or hype', 'Yellow text on a light background'].map((t) => (
-              <span key={t} className="flex items-start gap-2.5 text-base"><Icon name="close" size={18} style={{ color: 'var(--signal)' }} />{t}</span>
+            {['"We tested it."', 'Star ratings and "Review" titles', 'Em dashes', 'Orange for sales or hype', 'Yellow for anything but the CTA'].map((t) => (
+              <span key={t} className="flex items-start gap-2.5 text-base"><Icon name="close" size={18} style={{ color: 'var(--on-asphalt-muted)' }} />{t}</span>
             ))}
           </div>
         </div>
       </Section>
 
-      <Section id="icons" mile="Mile 4 · Icons" title="Icons" intro="All icons come from components/Icon.tsx: 24 px grid, currentColor, crisp strokes like road signs. Checks always through CheckIcon.">
+      <Section id="icons" mile="Mile 5 · Icons" title="Icons" intro="All icons come from components/Icon.tsx: 24 px grid, currentColor, crisp strokes like road signs. Checks always through CheckIcon.">
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-8">
           {ICON_NAMES.map((name) => (
             <div key={name} className="flex flex-col items-center gap-2 rounded-[14px] bg-[var(--card-bg)] p-4">
@@ -232,7 +289,7 @@ export default function BrandPage() {
         </div>
       </Section>
 
-      <Section id="blocks" mile="Mile 5 · Blocks" title="Blocks" intro="Build pages from these. Each shows its recipe, and every one here is interactive.">
+      <Section id="blocks" mile="Mile 6 · Blocks" title="Blocks" intro="Build pages from these. Each shows its recipe and its emphasis level (DESIGN.md section 7), and every one here is interactive.">
         <div className="grid gap-4 lg:grid-cols-2">
           <Spec title="Pills: CTA, secondary, choice" recipe="cta-primary · press rounded-full border-2 · choice: aria-pressed, selected = asphalt">
             <PillsDemo />
@@ -245,7 +302,7 @@ export default function BrandPage() {
               <RouteDemo />
             </Spec>
           </div>
-          <Spec title="Save toggle" recipe="<SaveButton>: press + icon-swap, bookmark fills yellow">
+          <Spec title="Save toggle" recipe="<SaveButton>: press + icon-swap, saved = asphalt, bookmark fills in the text color">
             <SaveDemo />
           </Spec>
           <Spec title="Expander" recipe="aria-expanded + chevron · expander[data-open] + inert">
@@ -273,7 +330,7 @@ export default function BrandPage() {
         <Ticker items={['Payload checked', 'Battery certification', 'Real-world range', 'Legal in your state']} label="Ticker example" />
       </Section>
 
-      <Section id="motion" mile="Mile 6 · Motion" title="Motion" intro="Buttons lift 2 px. Everything stands still for reduced motion. Within that: should it move, does it answer at once, where should the eye go, how should it move, can people hit it, can they finish.">
+      <Section id="motion" mile="Mile 7 · Motion" title="Motion" intro="Buttons lift 2 px. Everything stands still for reduced motion. Within that: should it move, does it answer at once, where should the eye go, how should it move, can people hit it, can they finish.">
         <div className="overflow-x-auto rounded-[18px] bg-[var(--card-bg)]">
           <table className="w-full min-w-[34rem] text-[15px]">
             <thead>
@@ -319,7 +376,9 @@ export default function BrandPage() {
         <ol className="grid gap-3 sm:grid-cols-2">
           {[
             'Built from the blocks above. A new variant goes into DESIGN.md and this page first.',
-            'Exactly one yellow CTA per view. Green and orange only for check status.',
+            'Exactly one yellow CTA per view, nothing else yellow. Green and orange only for check status, kept small.',
+            'Every element has a level on the emphasis ladder. Nothing secondary is louder than the CTA.',
+            'Squint test: blur a desktop and a phone screenshot. The first thing you see is the CTA.',
             'Display type for headlines and numbers only. Body DM Sans, 16 px or more.',
             'Icons only from components/Icon.tsx; checks through CheckIcon.',
             'Motion only from the motion classes; walk the six questions.',
@@ -328,7 +387,7 @@ export default function BrandPage() {
             'Voice: plain, no em dashes, no "Review", sources shown, commission disclosed.',
           ].map((item, i) => (
             <li key={item} className="flex gap-3 rounded-[16px] bg-[var(--card-bg)] p-4 text-[15px]">
-              <span className="font-display grid h-9 w-9 flex-none place-items-center rounded-full bg-[var(--asphalt)] text-[18px] text-[var(--signal)]">{i + 1}</span>
+              <span className="font-display grid h-9 w-9 flex-none place-items-center rounded-full bg-[var(--asphalt)] text-[18px] text-[var(--on-asphalt)]">{i + 1}</span>
               {item}
             </li>
           ))}

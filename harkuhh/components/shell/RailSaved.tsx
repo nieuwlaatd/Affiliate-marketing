@@ -15,7 +15,7 @@ export default function RailSaved({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex flex-col gap-2">
       <Link href="/saved" onClick={onNavigate} className={rowClass}>
         <span className="flex items-center gap-2">
-          <Icon name="bookmark" size={16} fill={items.length ? 'var(--signal)' : 'none'} />
+          <Icon name="bookmark" size={16} fill={items.length ? 'currentColor' : 'none'} />
           Saved bikes
         </span>
         <span className="rounded-full bg-[var(--asphalt-hover)] px-2.5 py-0.5 text-[13px] font-bold">{ready ? <RollingNumber value={items.length} /> : ''}</span>
@@ -25,7 +25,7 @@ export default function RailSaved({ onNavigate }: { onNavigate?: () => void }) {
           <Icon name="bell" size={16} />
           Price-drop alerts
         </span>
-        <span className={alertsEmail ? 'font-bold text-[var(--signal)]' : 'text-[var(--on-asphalt-muted)]'}>{ready ? (alertsEmail ? 'On' : 'Off') : ''}</span>
+        <span className={alertsEmail ? 'font-bold text-[var(--on-asphalt)]' : 'text-[var(--on-asphalt-muted)]'}>{ready ? (alertsEmail ? 'On' : 'Off') : ''}</span>
       </Link>
     </div>
   );

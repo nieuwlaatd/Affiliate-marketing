@@ -20,7 +20,7 @@ export default function RideSummary({ onNavigate }: { onNavigate?: () => void })
   return (
     <section aria-label="Your ride" className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between px-1">
-        <h2 className="font-display text-[22px] text-[var(--signal)]">Your ride</h2>
+        <h2 className="font-display text-[22px] text-[var(--on-asphalt)]">Your ride</h2>
         <span className="text-xs text-[var(--on-asphalt-muted)]">{ready ? <><RollingNumber value={answeredCount(ride)} /> of 4 set</> : ''}</span>
       </div>
       {rows.map((r) => (
@@ -32,7 +32,7 @@ export default function RideSummary({ onNavigate }: { onNavigate?: () => void })
         >
           <span>{r.label}</span>
           {r.value ? (
-            <strong className="text-right font-bold text-[var(--signal)]">{r.value}</strong>
+            <strong className="text-right font-bold text-[var(--on-asphalt)]">{r.value}</strong>
           ) : (
             <span className="text-[var(--on-asphalt-muted)]">{ready ? 'Set' : ''}</span>
           )}
@@ -42,7 +42,7 @@ export default function RideSummary({ onNavigate }: { onNavigate?: () => void })
         <Link
           href="/fit-check/results"
           onClick={onNavigate}
-          className="mt-1 flex min-h-11 items-center justify-center rounded-full bg-[var(--signal)] px-4 text-sm font-bold text-[var(--asphalt)] hover:bg-[var(--gold-hover)]"
+          className="press mt-1 flex min-h-11 items-center justify-center rounded-full border-2 border-[var(--on-asphalt)] px-4 text-sm font-bold text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]"
         >
           See your 3 bikes
         </Link>
