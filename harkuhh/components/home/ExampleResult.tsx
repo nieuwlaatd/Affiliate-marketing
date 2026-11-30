@@ -24,7 +24,7 @@ export default function ExampleResult({ bike }: { bike?: EBike }) {
     return (
       <section aria-label="What a result looks like" className="flex min-h-[400px] flex-col justify-center gap-4 rounded-[20px] bg-[var(--surface)] p-7">
         <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">Example result</span>
-        <RouteBike width={132} height={88} />
+        <span className="opacity-40"><RouteBike width={132} height={88} /></span>
         <p className="text-[17px]">Answer 3 questions and you get 3 bikes like this, each with its checks and sources.</p>
       </section>
     );

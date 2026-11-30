@@ -21,7 +21,7 @@ const CHECKS = ['Payload checked', 'Battery certification', 'Real-world range', 
 const REGRETS = [
   { n: '01', title: 'Too heavy to live with', body: 'Stairs, car racks, a small hallway. We weigh it against how you store it.', check: 'Weight check', tone: 'bg-[var(--surface)]' },
   { n: '02', title: 'Range way below the claim', body: 'Brands quote best-case miles. We show what a real rider gets, next to your ride.', check: 'Real-range check', tone: 'bg-[var(--card-bg)]' },
-  { n: '03', title: "A battery or brand you can't trust", body: 'Certification, warranty, who fixes it. Cheap is fine. Risky is not.', check: 'Trust check', tone: 'bg-[var(--signal)] text-[var(--asphalt)]' },
+  { n: '03', title: "A battery or brand you can't trust", body: 'Certification, warranty, who fixes it. Cheap is fine. Risky is not.', check: 'Trust check', tone: 'bg-[var(--card-bg)] border-2 border-[var(--asphalt)]' },
   { n: '04', title: 'Not legal where you ride', body: 'Classes, age limits, and states that now want a license. Checked for your state.', check: 'State check', tone: 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' },
 ];
 
@@ -143,7 +143,7 @@ export default async function HomePage() {
           ))}
         </ul>
         <div className="flex flex-wrap gap-2.5">
-          <Link href="/how-we-check" className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--signal)] px-5 font-semibold text-[#1D2125]">How we check</Link>
+          <Link href="/how-we-check" className="press inline-flex min-h-12 items-center rounded-full bg-[var(--on-asphalt)] px-5 font-bold text-[var(--asphalt)] hover:bg-white">How we check</Link>
           <Link href="/about" className="press inline-flex min-h-12 items-center rounded-full border-2 border-[var(--on-asphalt)] px-5 font-semibold text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]">About us</Link>
         </div>
       </section>

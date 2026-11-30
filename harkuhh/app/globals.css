@@ -156,13 +156,19 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* Links in running text: asphalt with a center-line underline */
+/* Links in lopende tekst: niveau 4 (DESIGN.md 4A). Grind-onderstreping, asfalt op hover; geel is voor de CTA. */
 .prose-bbfm a, .link-signal {
   color: var(--foreground);
   text-decoration: underline;
-  text-decoration-color: var(--signal);
-  text-decoration-thickness: 3px;
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+  transition-property: text-decoration-color;
+  transition-duration: var(--dur-hover);
+  transition-timing-function: ease;
+}
+.prose-bbfm a:hover, .link-signal:hover {
+  text-decoration-color: var(--foreground);
 }
 
 /* The road: asphalt strip with a yellow center line */

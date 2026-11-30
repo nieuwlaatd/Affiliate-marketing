@@ -58,7 +58,8 @@ Therefore, standing rules until this reverses:
 
 - Content in English (US market); code comments/docs may be Dutch
 - Never use em-dashes in content (AI tell)
-- Hover: primary CTAs and option cards lift 2px (`cta-primary`, `option`, pointer devices only), secondary pills change color only, no scale/pulse on hover
+- Attention (`harkuhh/DESIGN.md` 4A): center-line yellow is reserved for the one primary CTA per view (plus the short list in 4A.1; the logo is exempt). Active, selected, "on", headings, values, badges, chips and link underlines are never yellow: use the emphasis ladder (1 yellow sign pill > 2 asphalt solid > 3 outline > 4 text link > 5 gravel). Status green/orange stays small. Run the squint test (blur a screenshot, the CTA must be the first thing you see)
+- Hover: only the level-1 CTA and option cards lift 2px (`cta-primary`, `option`, pointer devices only), secondary pills change color only, no scale/pulse on hover
 - Press: buttons and pills scale to 0.97 (`press`, built into `cta-primary`); wide surfaces (option cards) change fill instead
 - Motion: only the tokens and classes in `globals.css` / DESIGN.md section 8. Never `transition: all`, never animate width/height/top/left, no entrances on first load, every motion needs its reduced-motion line
 - Icons: only from `components/Icon.tsx` (checks via `CheckIcon`), never inline `<svg>`; icon-only buttons get `aria-label` and `tap-target`

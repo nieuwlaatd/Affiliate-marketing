@@ -309,13 +309,13 @@ export default function CompareClient({ initialBikes, states }: { initialBikes: 
               ))}
             </div>
 
-            {/* CTAs */}
+            {/* CTAs: 2 tot 3 dezelfde acties naast elkaar, geen #1, dus allemaal niveau 2 (DESIGN.md 4A) */}
             <hr className="my-6 border-[var(--border)]" />
             <div className="grid gap-4" style={{ gridTemplateColumns: `140px repeat(${selectedBikes.length}, 1fr)` }}>
               <div></div>
               {selectedBikes.map(bike => (
                 <div key={bike.slug} className="flex flex-col gap-2">
-                  <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" source="compare" className="cta-primary inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-[var(--cta)] px-4 text-sm font-bold text-[var(--cta-ink)]">
+                  <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" source="compare" className="press inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full border-2 border-[var(--foreground)] bg-[var(--foreground)] px-4 text-sm font-bold text-[var(--background)]">
                     Check price <Icon name="external" size={16} />
                   </AffiliateLink>
                   <Link href={`/bikes/${bike.brand.toLowerCase().replace(/\s+/g, '-')}/${bike.slug}`} className="press inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-4 text-sm font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]">

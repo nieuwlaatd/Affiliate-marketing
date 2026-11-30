@@ -29,17 +29,15 @@ export default function Rail() {
       <nav aria-label="Primary" className="flex flex-col gap-1">
         {PRIMARY_NAV.map((item) => {
           const active = isActive(pathname, item.href);
-          const highlighted = active || (item.primary && pathname === '/');
+          // DESIGN.md 4A: de rail is chrome, geen geel. Huidige pagina = verhoogd vlak + vet; Fit Check = pill met rand.
           return (
             <div key={item.href}>
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={
-                  highlighted
-                    ? 'flex items-center rounded-full bg-[var(--signal)] px-3.5 py-2.5 text-[15px] font-bold text-[var(--asphalt)]'
-                    : 'flex items-center rounded-full px-3.5 py-2.5 text-[15px] font-medium text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)]'
-                }
+                className={`flex items-center rounded-full px-3.5 text-[15px] text-[var(--on-asphalt)] hover:bg-[var(--asphalt-hover)] ${
+                  item.primary ? 'border-2 border-[var(--on-asphalt)] py-2 font-bold' : 'py-2.5'
+                } ${active ? 'bg-[var(--asphalt-hover)] font-bold' : item.primary ? '' : 'font-medium'}`}
               >
                 {item.label}
               </Link>

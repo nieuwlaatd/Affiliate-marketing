@@ -55,14 +55,10 @@ export default function MobileNav() {
 
       {ready && chips.length > 0 && !open && (
         <Link href="/fit-check/results" className="flex gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" aria-label="Your ride: see your bikes">
-          {chips.map((c, i) => (
+          {chips.map((c) => (
             <span
               key={c}
-              className={
-                i === 0
-                  ? 'flex-none rounded-full bg-[var(--signal)] px-3 py-2 text-[13px] font-semibold text-[var(--asphalt)]'
-                  : 'flex-none rounded-full bg-[var(--asphalt-raised)] px-3 py-2 text-[13px] font-semibold'
-              }
+              className="flex-none rounded-full bg-[var(--asphalt-raised)] px-3 py-2 text-[13px] font-semibold"
             >
               {c}
             </span>
@@ -81,7 +77,7 @@ export default function MobileNav() {
                 onClick={close}
                 className={
                   item.primary
-                    ? 'rounded-full bg-[var(--signal)] px-4 py-3 font-bold text-[var(--asphalt)]'
+                    ? 'rounded-full border-2 border-[var(--on-asphalt)] px-4 py-2.5 font-bold hover:bg-[var(--asphalt-hover)]'
                     : 'rounded-full px-4 py-3 font-medium hover:bg-[var(--asphalt-hover)]'
                 }
               >

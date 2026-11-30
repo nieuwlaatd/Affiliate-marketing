@@ -51,15 +51,15 @@ export default function RouteProgress({ step, arriveFrom }: { step: number; arri
               <span
                 className={`grid h-7 w-7 flex-none place-items-center rounded-full text-[13px] ${
                   done
-                    ? 'bg-[var(--asphalt)] text-[var(--signal)]'
+                    ? 'bg-[var(--foreground)] text-[var(--background)]'
                     : active
-                      ? 'border-2 border-[var(--asphalt)] bg-[var(--signal)] text-[var(--asphalt)]'
-                      : 'border-2 border-[var(--foreground)]'
+                      ? 'bg-[var(--foreground)] text-[var(--background)] ring-2 ring-[var(--foreground)] ring-offset-2 ring-offset-[var(--surface)]'
+                      : 'border-2 border-[var(--muted)] text-[var(--muted)]'
                 }`}
               >
                 {i + 1}
               </span>
-              <span className="hidden sm:inline">{label}</span>
+              <span className={`hidden sm:inline ${i > target ? 'text-[var(--muted)]' : ''}`}>{label}</span>
             </li>
           );
         })}

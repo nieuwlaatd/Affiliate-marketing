@@ -25,7 +25,7 @@ export default function SaveButton({ bike, source, className = '' }: { bike: Sav
     >
       <span className="icon-swap" data-on={saved || undefined}>
         <Icon name="bookmark" size={18} className="swap-off" />
-        <Icon name="bookmark" size={18} className="swap-on" fill="var(--signal)" />
+        <Icon name="bookmark" size={18} className="swap-on" fill="currentColor" />
       </span>
       {saved ? 'Saved' : 'Save'}
     </button>

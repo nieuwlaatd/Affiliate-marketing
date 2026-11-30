@@ -59,7 +59,7 @@ export default function BlogIndexPage() {
           <Link
             key={f.slug}
             href={f.href ?? '/blog/' + f.slug}
-            className={'flex min-h-[230px] flex-col gap-3 rounded-[18px] p-7 ' + (i === 0 ? 'bg-[var(--signal)] text-[#1D2125]' : i === 1 ? 'border-2 border-[var(--asphalt)] bg-[var(--card-bg)]' : 'bg-[var(--surface)]')}
+            className={'flex min-h-[230px] flex-col gap-3 rounded-[18px] p-7 ' + (i === 0 ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : i === 1 ? 'border-2 border-[var(--asphalt)] bg-[var(--card-bg)]' : 'bg-[var(--surface)]')}
           >
             <span className="self-start rounded-full bg-[var(--background)] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--foreground)]">{f.tag}</span>
             <h2 className="font-display text-[34px]">{f.title}</h2>

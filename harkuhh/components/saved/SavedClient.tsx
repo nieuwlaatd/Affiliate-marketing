@@ -143,7 +143,12 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
                       network={current.affiliateNetwork}
                       cta="check_price"
                       source="saved"
-                      className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--cta)] px-5 text-[15px] font-bold text-[var(--cta-ink)]"
+                      // DESIGN.md 4A: één gele CTA per view; de rest dezelfde actie op niveau 2.
+                      className={
+                        index === 0
+                          ? 'cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--cta)] px-5 text-[15px] font-bold text-[var(--cta-ink)]'
+                          : 'press inline-flex min-h-12 items-center rounded-full border-2 border-[var(--foreground)] bg-[var(--foreground)] px-5 text-[15px] font-bold text-[var(--background)]'
+                      }
                     >
                       Check price
                     </AffiliateLink>
@@ -164,14 +169,14 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
       )}
 
       <section id="alerts" aria-labelledby="alerts-title" className="flex scroll-mt-24 flex-col gap-4 rounded-[20px] bg-[var(--asphalt)] p-7 text-[var(--on-asphalt)] sm:p-9">
-        <h2 id="alerts-title" className="font-display text-[clamp(36px,4vw,52px)] text-[var(--signal)]">Price-drop alerts</h2>
+        <h2 id="alerts-title" className="font-display text-[clamp(36px,4vw,52px)] text-[var(--on-asphalt)]">Price-drop alerts</h2>
         {alertsEmail && status !== 'ok' ? (
           <>
             <p className="max-w-[640px] text-base leading-relaxed">
               Alerts are on for <strong>{alertsEmail}</strong>. We email you when a saved bike drops in price. Saved a new bike? Update your alerts so it is included.
             </p>
             <form onSubmit={turnOnAlerts}>
-              <button type="submit" disabled={status === 'sending' || items.length === 0} className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--signal)] px-6 font-bold text-[#1D2125] disabled:opacity-50">
+              <button type="submit" disabled={status === 'sending' || items.length === 0} className="min-h-12 press inline-flex items-center rounded-full bg-[var(--on-asphalt)] px-6 font-bold text-[var(--asphalt)] hover:bg-white disabled:opacity-50">
                 <AsyncLabel busy={busy} busyText="Updating...">Update alerts ({items.length} {items.length === 1 ? 'bike' : 'bikes'})</AsyncLabel>
               </button>
             </form>
@@ -204,7 +209,7 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
                 }}
                 className={`${shaking ? 'shake ' : ''}min-h-[52px] flex-[1_1_240px] rounded-full border-2 ${status === 'invalid' ? 'border-[var(--heads-up)]' : 'border-[var(--on-asphalt)]'} bg-[var(--card-bg)] px-5 text-base text-[var(--foreground)]`}
               />
-              <button type="submit" disabled={status === 'sending' || items.length === 0} className="cta-primary inline-flex min-h-[52px] items-center rounded-full bg-[var(--signal)] px-6 font-bold text-[#1D2125] disabled:opacity-50">
+              <button type="submit" disabled={status === 'sending' || items.length === 0} className="min-h-[52px] press inline-flex items-center rounded-full bg-[var(--on-asphalt)] px-6 font-bold text-[var(--asphalt)] hover:bg-white disabled:opacity-50">
                 <AsyncLabel busy={busy} busyText="Turning on...">Turn on alerts</AsyncLabel>
               </button>
             </form>

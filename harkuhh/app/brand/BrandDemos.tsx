@@ -9,6 +9,7 @@ import AsyncLabel from '@/components/AsyncLabel';
 import UndoToast from '@/components/UndoToast';
 import { useDelayedPending } from '@/lib/use-delayed-pending';
 import { haptic, hapticsSupport } from '@/lib/haptics';
+import CheckIcon from '@/components/fitcheck/CheckIcon';
 
 const secondary =
   'press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 text-[15px] font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]';
@@ -99,7 +100,7 @@ export function SaveDemo() {
     >
       <span className="icon-swap" data-on={saved || undefined}>
         <Icon name="bookmark" size={18} className="swap-off" />
-        <Icon name="bookmark" size={18} className="swap-on" fill="var(--signal)" />
+        <Icon name="bookmark" size={18} className="swap-on" fill="currentColor" />
       </span>
       {saved ? 'Saved' : 'Save'}
     </button>
@@ -208,7 +209,7 @@ export function EntranceDemo() {
         <span className="arrive font-display text-[36px]">3 bikes that fit your ride</span>
         <div className="stagger flex flex-col gap-2" style={{ '--stagger-gap': 'var(--stagger-few)' } as React.CSSProperties}>
           {['#1 Best fit for you', '#2 Good fit', '#3 Check before you buy'].map((x, i) => (
-            <span key={x} className={`rounded-[12px] border-2 border-[var(--asphalt)] px-4 py-3 font-semibold ${i === 0 ? 'bg-[var(--signal)] text-[#1D2125]' : 'bg-[var(--card-bg)]'}`}>
+            <span key={x} className={`rounded-[12px] border-2 border-[var(--asphalt)] px-4 py-3 font-semibold ${i === 0 ? 'bg-[var(--foreground)] text-[var(--background)]' : 'bg-[var(--card-bg)]'}`}>
               {x}
             </span>
           ))}
@@ -346,5 +347,63 @@ export function CompareToggleDemo() {
       </span>
       {on ? 'In compare' : 'Compare'}
     </button>
+  );
+}
+/* Attention: dezelfde mini-view twee keer. Links geel overal (zo was het), rechts alleen de CTA.
+   "Squint test" blurt beide, zodat je ziet waar het oog als eerste landt (DESIGN.md 4A.4). */
+function MiniView({ loud }: { loud: boolean }) {
+  return (
+    <div className="flex overflow-hidden rounded-[14px] border-2 border-[var(--asphalt)] bg-[var(--background)] text-[#1D2125] dark:text-[var(--foreground)]">
+      <div className="flex w-[30%] min-w-[84px] flex-col gap-1.5 bg-[var(--asphalt)] p-2.5 text-[11px] text-[var(--on-asphalt)]">
+        <span className={`rounded-full px-2 py-1 font-bold ${loud ? 'bg-[var(--signal)] text-[#1D2125]' : 'bg-[var(--asphalt-hover)]'}`}>Browse</span>
+        <span className="px-2 py-1">Compare</span>
+        <span className={`font-display mt-1 text-[14px] ${loud ? 'text-[var(--signal)]' : ''}`}>Your ride</span>
+        <span className="rounded-[6px] bg-[var(--asphalt-raised)] px-2 py-1"><b className={loud ? 'text-[var(--signal)]' : ''}>$1,500</b></span>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-3">
+        <div className="flex gap-2">
+          <span className={`h-14 w-16 flex-none rounded-[8px] ${loud ? 'bg-[var(--signal)]' : 'bg-[var(--surface)]'}`} />
+          <div className="flex flex-col gap-1">
+            <span className="font-display text-[16px] text-[var(--foreground)]">C29-K</span>
+            <span className={`self-start rounded-full px-2 py-0.5 text-[10px] font-bold ${loud ? 'bg-[var(--asphalt)] text-[var(--signal)]' : 'bg-[var(--foreground)] text-[var(--background)]'}`}>Best fit</span>
+          </div>
+        </div>
+        <span className="h-1.5 w-[90%] rounded-full bg-[var(--surface)]" />
+        <span className="h-1.5 w-[70%] rounded-full bg-[var(--surface)]" />
+        <div className="mt-1 flex gap-1.5">
+          <span className="rounded-full border-2 border-[#1D2125] bg-[var(--cta)] px-2.5 py-1 text-[11px] font-bold text-[#1D2125]">Check price</span>
+          <span className="rounded-full border-2 border-[var(--foreground)] px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)]">Save</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AttentionDemo() {
+  const [blur, setBlur] = useState(false);
+  return (
+    <div className="flex flex-col gap-4">
+      <button type="button" aria-pressed={blur} onClick={() => setBlur((b) => !b)} className={`${secondary} self-start ${blur ? '!bg-[var(--asphalt)] !text-[var(--on-asphalt)]' : ''}`}>
+        <Icon name="search" size={18} /> {blur ? 'Stop squinting' : 'Squint test'}
+      </button>
+      <div className="grid gap-4 md:grid-cols-2">
+        {[false, true].map((good) => (
+          <figure key={String(good)} className="flex flex-col gap-2.5">
+            <div style={{ filter: blur ? 'blur(6px)' : undefined }}>
+              <MiniView loud={!good} />
+            </div>
+            <figcaption className="flex items-start gap-2 text-[15px]">
+              <CheckIcon status={good ? 'ok' : 'warn'} size={18} />
+              <span>
+                <strong>{good ? 'Do.' : "Don't."}</strong>{' '}
+                {good
+                  ? 'Only the CTA is yellow. Active, values and the #1 badge use asphalt and weight. Blurred, the CTA is the first thing you see.'
+                  : 'Yellow nav item, heading, values, plate and badge. Blurred, the eye lands on the rail and the plate, not on Check price.'}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
   );
 }
