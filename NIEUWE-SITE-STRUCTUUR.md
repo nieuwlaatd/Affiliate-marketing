@@ -248,3 +248,28 @@ De vraag piekt van **april tot juni** (Trends). Fase 1 moet dus vóór half maar
 1. **Wie staat er op `/about`?** Jouw naam en gezicht, met een eerlijke uitleg ("I'm Dylan, I check what most reviews skip"), werkt het best voor vertrouwen. Een merknaam zonder persoon kan ook, maar dan is het vertrouwensblok zwakker.
 2. **Harde standaard of labels?** Een fiets zonder aantoonbare certificering kan uit de resultaten verdwijnen (strenger, minder aanbod) of zichtbaar een `?` krijgen (eerlijk, meer aanbod). Mijn advies: labels in fase 1, en zonder certificering nooit op plek 1.
 3. **Visuele richting:** stuur twee of drie sites of merken die je mooi vindt, ook buiten fietsen. Daarmee doen we de volgende stap: kleuren, typografie en de look van de Fit Check en de resultaatkaart.
+
+---
+
+## 11. Visuele richting: "Sunday Ride" (2026-11-30)
+
+Ontwerpcanvas met home, Fit Check (klikbaar), resultaten, mobiel en stijlbord: https://claude.ai/artifact/NK2N6tsjMP2fenE2i1xxTM (privé; alleen te openen door wie je het deelt).
+
+Afgeleid van de referenties van Dylan (Nexora, Sunday Club, Marigold/Showit, posthog.com):
+
+| Rol | Kleur |
+|---|---|
+| Ondergrond | Cream `#F5EFE2` |
+| Kaarten, invoer | Sand `#EDE4D0` |
+| Actief, highlight | Butter `#F3DF9B` |
+| Rustige vlakken | Sage mist `#DCE4D2` |
+| Tekst, de linkerbalk | Espresso `#241C16` |
+| Knoppen, de route | Sunset `#C2410C` (wit erop: 5,2:1) |
+| Gecontroleerd (✓) | Sage `#4E6747` |
+| Aandachtsvlakken | Peach `#F6D9C4` |
+
+- **Type:** koppen in Bricolage Grotesque (condensed, 800, kapitalen); lopende tekst in DM Sans.
+- **Vorm:** royale afronding (28-32 px), pill-knoppen, een bento-raster.
+- **Layout:** de linkerbalk staat altijd in beeld, met het menu bovenin en "Your ride" (de antwoorden van de Fit Check, die als filters werken) eronder. Op de telefoon wordt de balk een strip met chips plus een vaste onderbalk "Your ride / Compare / Saved".
+- **De flow van het rijden:** de Fit Check is een route met haltes waar het fietsje naartoe rijdt; de tickerband trekt voorbij als landschap; secties zijn mijlpalen (Mile 0, Mile 1, Finish); de range staat als weg met jouw rit erop.
+- **Beweging:** knoppen tillen 2 px op, en bij `prefers-reduced-motion` staat alles stil.
