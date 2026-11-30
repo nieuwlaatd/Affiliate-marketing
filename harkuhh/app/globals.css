@@ -422,6 +422,33 @@ body {
   .harkuhh-checkbox::before { scale: 1; filter: none; }
 }
 
+/* ── Toevoegingen 2.0-optimalisatie (DESIGN.md 8.3 en 8.5) ── */
+@keyframes bb-toast-out { to { opacity: 0; translate: 0 8px; } }
+@keyframes bb-spin { to { rotate: 360deg; } }
+/* Toast die vertrekt: 170ms, 8px omlaag (vertrek 20-30% korter dan binnenkomst) */
+.toast-out { animation: bb-toast-out var(--dur-toast-out) var(--ease-out) both; }
+/* Spinner in een async-knop: alleen na 300ms zichtbaar (useDelayedPending) */
+.spin { animation: bb-spin 700ms linear infinite; }
+/* Async-knop: label en bezig-label in 1 gridcel, dus de knop verandert nooit van breedte */
+.async-label { display: inline-grid; place-items: center; }
+.async-label > * {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition-property: opacity, scale;
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+.async-label:not([data-busy]) > .al-busy,
+.async-label[data-busy] > .al-idle { opacity: 0; scale: 0.9; }
+@media (prefers-reduced-motion: reduce) {
+  .toast-out { animation-name: bb-fade-out; }
+  /* Merkregel: niets draait. De tekst "Turning on..." zegt al dat het bezig is. */
+  .spin { animation: none; }
+  .async-label > * { scale: none !important; }
+}
+
 /* Custom Checkbox: het vinkje swapt in (schaal 0.3 → 1 door 2px blur), nooit vanaf 0 */
 .harkuhh-checkbox {
   -webkit-appearance: none;

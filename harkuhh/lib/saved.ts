@@ -90,6 +90,15 @@ export function useSaved() {
     write({ ...cur, items: cur.items.filter((i) => i.slug !== slug) });
   }, []);
 
+  /** Undo for remove: put the bike back where it was, with its saved price and date. */
+  const restore = useCallback((bike: SavedBike, index: number) => {
+    const cur = read();
+    if (cur.items.some((i) => i.slug === bike.slug)) return;
+    const items = [...cur.items];
+    items.splice(Math.min(Math.max(index, 0), items.length), 0, bike);
+    write({ ...cur, items });
+  }, []);
+
   const setAlertsEmail = useCallback((email: string | undefined) => {
     write({ ...read(), alertsEmail: email });
   }, []);
@@ -101,6 +110,7 @@ export function useSaved() {
     isSaved,
     toggle,
     remove,
+    restore,
     setAlertsEmail,
   };
 }

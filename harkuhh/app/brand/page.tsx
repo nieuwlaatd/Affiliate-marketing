@@ -13,6 +13,10 @@ import {
   RollDemo,
   EntranceDemo,
   CompareBarDemo,
+  HapticsDemo,
+  AsyncDemo,
+  UndoDemo,
+  CompareToggleDemo,
 } from './BrandDemos';
 
 // Interne stijlgids: nooit indexeren, staat niet in sitemap.ts. Bron: harkuhh/DESIGN.md.
@@ -245,8 +249,17 @@ export default function BrandPage() {
               <RouteDemo />
             </Spec>
           </div>
-          <Spec title="Save toggle" recipe="<SaveButton>: press + icon-swap, bookmark fills yellow">
+          <Spec title="Save toggle" recipe="<SaveButton>: press + icon-swap, bookmark fills yellow, haptic tap">
             <SaveDemo />
+          </Spec>
+          <Spec title="Compare toggle" recipe="<CompareButton bike>: press + icon-swap plus → check, asphalt when on, haptic tap">
+            <CompareToggleDemo />
+          </Spec>
+          <Spec title="Async button" recipe="disable at once · <AsyncLabel busy={useDelayedPending(pending)} busyText> · 300 ms delay, 500 ms minimum">
+            <AsyncDemo />
+          </Spec>
+          <Spec title="Undo toast" recipe="remove at once · <UndoToast id message onUndo onDone> · toast-in / toast-out, 6 s, pauses on hover">
+            <UndoDemo />
           </Spec>
           <Spec title="Expander" recipe="aria-expanded + chevron · expander[data-open] + inert">
             <ExpanderDemo />
@@ -298,6 +311,9 @@ export default function BrandPage() {
           <Spec title="Arriving after an action" recipe="arrive + --order (90ms) · stagger + --stagger-gap (70ms for 3)">
             <EntranceDemo />
           </Spec>
+          <Spec title="Haptics (8.5)" recipe="haptic('tap' | 'success' | 'error', event) · vibrate on Android, switch tick on iOS 18+, never from the keyboard">
+            <HapticsDemo />
+          </Spec>
           <div className="flex flex-col gap-3 rounded-[18px] bg-[var(--card-bg)] p-6 text-[15px]">
             <h3 className="text-[17px] font-bold">Never</h3>
             {[
@@ -308,6 +324,9 @@ export default function BrandPage() {
               'Hover motion on touch screens',
               'Shake on blur, or on anything but a failed submit',
               'Motion that ignores reduced motion',
+              'A confirm dialog for something Undo can fix',
+              'A spinner before 300 ms, or one that flashes for less than 500 ms',
+              'Haptics on keyboard input, hover, typing or every tap',
             ].map((r) => (
               <span key={r} className="flex items-start gap-2.5"><CheckIcon status="warn" size={18} />{r}</span>
             ))}

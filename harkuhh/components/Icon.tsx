@@ -37,6 +37,9 @@ const ICONS = {
   battery: { stroke: 2, body: <><rect x="2" y="7" width="17" height="10" rx="2" /><path d="M22 11v2M6 10.5v3M10 10.5v3" /></> },
   weight: { stroke: 2, body: <><path d="M6 9h12l2 11H4L6 9z" /><path d="M9.5 9a2.5 2.5 0 1 1 5 0" /></> },
   ruler: { stroke: 2, body: <path d="M8 3h6v18H8zM8 7h3M8 11h4M8 15h3" /> },
+  // Busy: a three-quarter ring. Spins with the `spin` class, only after 300 ms (DESIGN.md 8.5).
+  loader: { stroke: 2.5, body: <path d="M12 3a9 9 0 1 1-9 9" /> },
+  undo: { stroke: 2.5, body: <path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" /> },
 } satisfies Record<string, Def>;
 
 export type IconName = keyof typeof ICONS;

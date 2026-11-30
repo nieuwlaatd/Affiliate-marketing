@@ -117,7 +117,8 @@ into a component (illustrations like the home hero bike are the exception).
   forward · `external` = leaves the site (affiliate) · `bookmark` = save ·
   `bell` = price-drop alert · `map-pin` = dealer · `filter`, `compare`,
   `search`, `menu`, `close`, `plus`, `chevron-down`, `sun`, `moon`, `reset`,
-  `shield`, `battery`, `weight`, `ruler`.
+  `shield`, `battery`, `weight`, `ruler`, `loader` (busy, only in an async
+  button), `undo` (the Undo in a toast).
 - Check marks always through `<CheckIcon status="ok|warn|unknown">`, which adds
   the right color and label.
 - `<RouteBike>` is the brand bike, the same bike as logo B with saddle and handlebar (yellow wheels, asphalt frame): the Fit Check
@@ -152,7 +153,11 @@ into a component (illustrations like the home hero bike are the exception).
 | **Check list** | `<CheckIcon>` + bold label + value + source line in gravel | None. |
 | **Range road** | `road` strip on steel, your ride as an orange marker | None. |
 | **Browse card** | `<BrowseCard>`: 2 px asphalt border, image on steel, display model + price, 4 checks, Save + Compare | Buttons press. |
-| **Save toggle** | `<SaveButton>`: secondary pill, bookmark fills yellow when saved | Icon swap, 0.97 press. |
+| **Save toggle** | `<SaveButton>`: secondary pill, bookmark fills yellow when saved | Icon swap, 0.97 press, haptic tap. |
+| **Compare toggle** | `<CompareButton bike>`: secondary pill, plus swaps to a check, selected = asphalt fill, max 3 | Icon swap, 0.97 press, haptic tap. |
+| **Async button** | Disable at once; label in `<AsyncLabel busy busyText>` with `busy = useDelayedPending(pending)` | Busy label only after 300 ms, then at least 500 ms; label and spinner share one grid cell (no width jump). |
+| **Undo toast** | `<UndoToast id message onUndo onDone>`: asphalt pill at the bottom, Undo as pill on asphalt. Remove first, offer Undo; never a confirm dialog for something you can undo | `toast-in` / `toast-out`, at least 5 s (6 s default), pauses on hover, focus and hidden tab. |
+| **Example result** (home) | `components/home/ExampleResult.tsx`: a real catalog bike (highest-payload ENGWE with an affiliate link), real checks from `lib/fit.ts`, unknown shown as "Not verified yet", links to its profile | None. |
 | **Rail row** | `rounded-[12px] bg-[var(--asphalt-raised)] px-3 py-2.5`, value in yellow | Color on hover. Counts roll. |
 | **Ride chips** (phone) | `rounded-full`, first chip yellow, rest asphalt-raised | None. |
 | **Ticker** | `<Ticker items label>`: asphalt pill, display type in yellow, drifts like scenery | Linear loop, pauses off screen and under the cursor, stops for reduced motion. |
@@ -162,7 +167,7 @@ into a component (illustrations like the home hero bike are the exception).
 | **Link in text** | `link-signal`: asphalt text, 3 px yellow underline | Color only. |
 | **Expander** | Trigger with `aria-expanded`; panel `expander` + `data-open` + `inert` when closed | Grid rows, 250 ms open / 190 ms close. |
 | **Form field** | 2 px steel border, `rounded-[10px]`, min height 44 to 52 px; error: `aria-invalid`, orange border, `role="alert"` message beside it | Error on submit: `shake`. |
-| **Floating compare bar** | Fixed bottom; the inner layer gets `toast-in` | Rises 16 px, 240 ms. |
+| **Floating compare bar** | Fixed bottom; 2 px asphalt border, no glass; the inner layer gets `toast-in`. Clear empties at once with an Undo toast | Rises 16 px, 240 ms. |
 | **Rolling number** | `<RollingNumber value>` for counts that change while visible | Changed digits roll in the value's direction. |
 | **Empty state** | One sentence that says what to change + one action | None. |
 
@@ -229,6 +234,9 @@ Motion library for anything CSS can do.
 | `stagger` (+ `--stagger-gap`) | Children arrive one after another, first 6 only |
 | `step-in` / `step-in-back` | Fit Check question: forward from the right (riding on), back from the left |
 | `toast-in` | Rise 16 px from the bottom edge |
+| `toast-out` | Leave: fade and drop 8 px, 170 ms (exits 20 to 30% shorter than entrances) |
+| `async-label` (+ `data-busy`, `.al-idle`, `.al-busy`) | Label and busy label in one grid cell, cross-fade with scale 0.9 → 1 in 150 ms |
+| `spin` | The `loader` icon turning, only inside a busy label; stops for reduced motion (the busy text says it) |
 | `shake` | Error on submit, always with focus on the field and a message beside it |
 | `ticker` / `ticker-track` | The scenery loop |
 | `theme-changing` | Set by ThemeToggle so all colors land in one frame |
@@ -255,6 +263,33 @@ Motion library for anything CSS can do.
   state change may still cross-fade briefly. Every new motion class adds its
   line to the reduced-motion block in `globals.css`.
 - Theme switch: no color transitions fire across the page.
+
+### 8.5 Haptics, async and undo
+
+**Haptics** (`lib/haptics.ts`, `haptic(kind, event)`). A tick on the phone for the
+few moments that matter, never for every tap.
+
+| Kind | Android (`navigator.vibrate`) | iOS 18+ Safari | Used for |
+|---|---|---|---|
+| `tap` | 12 ms | 1 switch tick | Picking a Fit Check answer, Save/unsave, add to or remove from compare |
+| `success` | 14, pause 70, 18 ms | 1 tick | "Show my 3 bikes" passes (reaching your 3 bikes), price alerts turned on |
+| `error` | 20, 60, 20, 60, 20 ms | 2 ticks, 90 ms apart | A failed submit (with `shake`, focus and the message beside the field) |
+
+- iOS has no `vibrate()`. Toggling an `<input type="checkbox" switch>` gives the
+  system haptic, so `haptic()` keeps one visually hidden switch with a `<label>`
+  and clicks the label inside the user's gesture. Elsewhere it is a no-op.
+- **Never on keyboard input.** Pass the click event: a click from Enter or Space
+  has `detail === 0` and stays silent. For an Enter handler pass `{ detail: 0 }`.
+- Not for: hover, scrolling, typing, filters, sort, rail rows, navigation links.
+- Haptics are not motion, so reduced motion does not switch them off.
+
+**Async buttons.** Disable on press. Show the busy label (spinner + "Turning on...")
+only after 300 ms, then keep it at least 500 ms (`useDelayedPending`). On error,
+swap back to the label and put the message beside the field, in `aria-live`.
+
+**Undo, not confirm.** Removing a saved bike or clearing compare happens at once,
+with an Undo toast for at least 5 s. Confirm dialogs are only for things that
+cannot be undone, and then the button names the action.
 
 ## 9. UX laws (every page)
 
@@ -285,7 +320,9 @@ Motion library for anything CSS can do.
 ## 11. Do and don't
 
 - Do use yellow as a fill, a line or a sign, with asphalt on it.
-- Do keep green for checked and orange for heads-up. Gray when unknown.
+- Do keep green for checked and orange for heads-up. Gray when unknown. A brand's
+  own claims (highlights) and "best value" in a table are not checks: plain dot
+  bullets and a bold outline, never a green check.
 - Do place the logo on concrete, white or asphalt, with clear space.
 - Do use the road: yellow dashes on asphalt for routes, progress and range.
 - Don't set yellow text on a light background.

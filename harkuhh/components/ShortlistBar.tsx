@@ -6,19 +6,35 @@ import { useShortlist } from '@/lib/shortlist-context';
 import { usePathname } from 'next/navigation';
 import { Icon } from './Icon';
 import RollingNumber from './RollingNumber';
+import UndoToast from './UndoToast';
+import { useState } from 'react';
 
 export default function ShortlistBar() {
-  const { shortlist, removeFromShortlist, clearShortlist } = useShortlist();
+  const { shortlist, removeFromShortlist, clearShortlist, restoreShortlist } = useShortlist();
   const pathname = usePathname();
+  // Wissen gebeurt meteen; Undo zet de lijst terug (geen confirm).
+  const [undo, setUndo] = useState<{ id: number; list: typeof shortlist } | null>(null);
 
-  if (shortlist.length === 0 || pathname === '/compare' || pathname === '/compare') {
-    return null;
+  const toast = undo && (
+    <UndoToast
+      key={undo.id}
+      id={undo.id}
+      message={undo.list.length === 1 ? 'Removed 1 bike from compare.' : `Cleared ${undo.list.length} bikes from compare.`}
+      onUndo={() => restoreShortlist(undo.list)}
+      onDone={() => setUndo(null)}
+    />
+  );
+
+  if (shortlist.length === 0 || pathname === '/compare') {
+    return toast || null;
   }
 
   return (
-    // Buitenste laag centreert (translate); de binnenste laag animeert, zodat ze elkaar niet overschrijven.
+    <>
+
+    {/* Buitenste laag centreert (translate); de binnenste laag animeert, zodat ze elkaar niet overschrijven. */}
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-2xl px-4">
-      <div role="region" aria-label="Comparison shortlist" className="toast-in bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl shadow-2xl p-4 flex items-center justify-between gap-4 backdrop-blur-md bg-opacity-90">
+      <div role="region" aria-label="Comparison shortlist" className="toast-in flex items-center justify-between gap-4 rounded-[18px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] p-4 shadow-[var(--lift-shadow)]">
         <div className="flex items-center gap-3 overflow-x-auto pt-2 pr-2 pb-1 scrollbar-hide">
           {shortlist.map((bike, i) => (
             // De eerste rijdt mee met de balk; latere toevoegingen komen zelf binnen.
@@ -31,7 +47,10 @@ export default function ShortlistBar() {
                 )}
               </div>
               <button
-                onClick={() => removeFromShortlist(bike.slug)}
+                onClick={() => {
+                  if (shortlist.length === 1) setUndo({ id: Date.now(), list: shortlist });
+                  removeFromShortlist(bike.slug);
+                }}
                 aria-label={`Remove ${bike.brand} ${bike.model} from comparison`}
                 className="press tap-target absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full flex items-center justify-center shadow-sm bg-[var(--asphalt)] text-[var(--on-asphalt)]"
               >
@@ -50,8 +69,12 @@ export default function ShortlistBar() {
           <div className="hidden sm:block text-right">
             <div className="flex items-center gap-2 justify-end">
               <button
-                onClick={clearShortlist}
-                className="text-[10px] text-red-600 hover:underline uppercase font-bold tracking-tight"
+                type="button"
+                onClick={() => {
+                  setUndo({ id: Date.now(), list: shortlist });
+                  clearShortlist();
+                }}
+                className="tap-target text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)] hover:text-[var(--foreground)] hover:underline"
               >
                 Clear
               </button>
@@ -59,7 +82,7 @@ export default function ShortlistBar() {
                 <RollingNumber value={shortlist.length} /> {shortlist.length === 1 ? 'bike' : 'bikes'}
               </p>
             </div>
-            <p className="text-[10px] text-[var(--muted)]">Compare for the best choice</p>
+            <p className="text-xs text-[var(--muted)]">Side by side, with your checks</p>
           </div>
           <Link
             href="/compare"
@@ -71,5 +94,7 @@ export default function ShortlistBar() {
         </div>
       </div>
     </div>
+    {toast}
+    </>
   );
 }

@@ -41,7 +41,7 @@ const SAFETY_MARGIN = 1.1;
 
 function payloadCheck(bike: EBike, ride: RideProfile): Check {
   const label = 'Payload';
-  if (!bike.maxWeight) return { key: 'payload', label, status: 'unknown', value: 'not published by the brand' };
+  if (!bike.maxWeight) return { key: 'payload', label, status: 'unknown', value: 'not verified yet' };
   if (!ride.weightLb) return { key: 'payload', label, status: 'ok', value: `rated for ${bike.maxWeight} lb`, source: bike.payloadSource ?? "From the brand's published specs" };
   const margin = bike.maxWeight - ride.weightLb;
   if (bike.maxWeight >= ride.weightLb * SAFETY_MARGIN) {
@@ -53,7 +53,7 @@ function payloadCheck(bike: EBike, ride: RideProfile): Check {
 
 function heightCheck(bike: EBike, ride: RideProfile): Check {
   const label = 'Fits your height';
-  if (!bike.minRiderHeight || !bike.maxRiderHeight) return { key: 'height', label, status: 'unknown', value: 'rider height range not published' };
+  if (!bike.minRiderHeight || !bike.maxRiderHeight) return { key: 'height', label, status: 'unknown', value: 'rider height range not verified yet' };
   const lo = `${Math.floor(bike.minRiderHeight / 12)}'${bike.minRiderHeight % 12}"`;
   const hi = `${Math.floor(bike.maxRiderHeight / 12)}'${bike.maxRiderHeight % 12}"`;
   if (!ride.heightIn) return { key: 'height', label, status: 'ok', value: `${lo} to ${hi}`, source: "From the brand's sizing chart" };
@@ -79,7 +79,7 @@ function batteryCheck(bike: EBike): Check {
 
 function warrantyCheck(bike: EBike): Check {
   const label = 'Warranty';
-  if (!bike.warrantyYears) return { key: 'warranty', label, status: 'unknown', value: 'not published' };
+  if (!bike.warrantyYears) return { key: 'warranty', label, status: 'unknown', value: 'not verified yet' };
   if (bike.warrantyYears >= 2) return { key: 'warranty', label, status: 'ok', value: `${bike.warrantyYears} years`, source: "From the brand's published warranty" };
   return { key: 'warranty', label, status: 'warn', value: '1 year', source: "From the brand's published warranty" };
 }
@@ -88,7 +88,7 @@ const CLASS_LABEL: Record<string, string> = { 'class-1': 'Class 1', 'class-2': '
 
 function legalCheck(bike: EBike, ride: RideProfile, state?: StateRule): Check {
   const label = state ? `Legal in ${state.abbr}` : 'Legal where you ride';
-  if (!bike.bikeClass) return { key: 'legal', label, status: 'unknown', value: 'class not published' };
+  if (!bike.bikeClass) return { key: 'legal', label, status: 'unknown', value: 'class not verified yet' };
   const cls = CLASS_LABEL[bike.bikeClass];
   if (bike.maxSpeedMph && bike.maxSpeedMph > 28) return { key: 'legal', label, status: 'warn', value: `top speed ${bike.maxSpeedMph} mph: may count as a moped` };
   if (bike.bikeClass === 'class-3' && bike.hasThrottle) return { key: 'legal', label, status: 'warn', value: 'sold as Class 3 with a throttle: not allowed in many states' };
@@ -101,7 +101,7 @@ function legalCheck(bike: EBike, ride: RideProfile, state?: StateRule): Check {
 
 function weightCheck(bike: EBike, ride: RideProfile): Check {
   const label = 'Bike weight';
-  if (!bike.weight) return { key: 'weight', label, status: 'unknown', value: 'not published' };
+  if (!bike.weight) return { key: 'weight', label, status: 'unknown', value: 'not verified yet' };
   if (ride.stairs) {
     return bike.weight <= 55
       ? { key: 'weight', label, status: 'ok', value: `${bike.weight} lb, manageable on stairs` }
@@ -177,7 +177,7 @@ export function matchBikes(bikes: EBike[], ride: RideProfile, states: StateRule[
   const rejected: { bike: EBike; reason: string }[] = [];
   const passed = inBudget.filter((b) => {
     if (ride.weightLb) {
-      if (!b.maxWeight) { rejected.push({ bike: b, reason: 'the brand does not publish how much weight it can carry' }); return false; }
+      if (!b.maxWeight) { rejected.push({ bike: b, reason: 'we have not verified how much weight it can carry yet' }); return false; }
       if (b.maxWeight < ride.weightLb * SAFETY_MARGIN) { rejected.push({ bike: b, reason: `it is rated for ${b.maxWeight} lb, below the ${Math.round(ride.weightLb * SAFETY_MARGIN)} lb you need with a safety margin` }); return false; }
     }
     if (ride.frame === 'step-through' && b.frameType !== 'step-through') return false;

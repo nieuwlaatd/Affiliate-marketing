@@ -9,7 +9,8 @@ import { STATES } from '@/lib/state-data';
 import type { StateRule } from '@/lib/ride';
 import AffiliateLink from '@/components/AffiliateLink';
 import SaveButton from '@/components/SaveButton';
-import { RouteBike } from '@/components/Icon';
+import { Icon, RouteBike } from '@/components/Icon';
+import CompareButton from '@/components/CompareButton';
 import { getAllBikes, getBikeBySlug, getSimilarBikes } from '@/lib/ebike-data';
 
 const motorLabels: Record<string, string> = { 'mid-drive': 'Mid-drive', 'front-hub': 'Front hub', 'rear-hub': 'Rear hub' };
@@ -61,7 +62,8 @@ const ScoreBar = ({ score, label }: { score: number; label: string }) => (
   <div className="flex items-center gap-3">
     <span className="text-sm text-[var(--muted)] w-28 shrink-0">{label}</span>
     <div className="flex-1 bg-[var(--surface)] rounded-full h-2.5">
-      <div className="h-2.5 rounded-full" style={{ width: `${score * 10}%`, backgroundColor: 'var(--accent)' }} />
+      {/* Asfalt, niet groen: groen betekent alleen "gecontroleerd" */}
+      <div className="h-2.5 rounded-full bg-[var(--foreground)]" style={{ width: `${score * 10}%` }} />
     </div>
     <span className="text-sm font-bold w-8 text-right text-[var(--foreground)]">{score}</span>
   </div>
@@ -100,7 +102,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
   else if (bike.price <= 1500) categoryLinks.push({ href: '/best/ebikes-under-1500', label: 'Best e-bikes under $1,500' });
 
   const skipIfItems: string[] = [];
-  if (bike.weight > 55) skipIfItems.push(`Need to lift the bike frequently — at ${bike.weight} lbs it is heavy`);
+  if (bike.weight > 55) skipIfItems.push(`Need to lift the bike often: at ${bike.weight} lbs it is heavy`);
   if (bike.motorType !== 'mid-drive' && bike.torque < 80) skipIfItems.push('Ride steep hills regularly (a mid-drive motor handles climbs better)');
   if (bike.scoreOverall < 7) skipIfItems.push('Want premium components across every spec');
   if (!bike.hasThrottle) skipIfItems.push('Want throttle-only riding without pedaling');
@@ -120,7 +122,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
 
         <div className="grid lg:grid-cols-2 gap-8 mb-12">
           {/* Image */}
-          <div className="bg-[var(--card-bg)] rounded-xl border border-[var(--border)] aspect-[4/3] flex items-center justify-center relative overflow-hidden">
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[20px] bg-[var(--surface)]">
             {bike.images && bike.images.length > 0 ? (
               <Image
                 src={bike.images[0]}
@@ -138,68 +140,80 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
           {/* Info */}
           <div>
             {!available && (
-              <div className="mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3">
-                <p className="text-sm font-bold text-amber-700 dark:text-amber-400">Temporarily out of stock</p>
+              <div className="mb-4 rounded-[14px] border-2 border-[var(--heads-up)] bg-[var(--card-bg)] p-4">
+                <p className="flex items-center gap-2 text-[15px] font-bold"><Icon name="warn" size={18} style={{ color: 'var(--heads-up)' }} />Temporarily out of stock</p>
                 <p className="text-sm text-[var(--muted)] mt-1">
                   {bike.brand} has paused new orders for the {bike.model} while it restocks. Check the official
                   site below for the latest availability, or see similar picks for current alternatives.
                 </p>
               </div>
             )}
-            <p className="text-sm font-medium text-[var(--muted)] uppercase tracking-wide">{bike.brand}</p>
-            <h1 className="text-3xl font-bold text-[var(--foreground)] mt-1">{bike.model}</h1>
+            <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">{bike.brand}</p>
+            <h1 className="font-display mt-1 text-[clamp(48px,6vw,72px)] text-[var(--foreground)]">{bike.model}</h1>
             <p className="text-sm text-[var(--muted)] mt-1">Model year {bike.year}</p>
 
             <div className="flex items-baseline gap-4 mt-4">
-              <span className="text-3xl font-bold text-[var(--foreground)]">${bike.price.toLocaleString('en-US')}</span>
-              <span className="text-sm px-2 py-0.5 rounded-full font-medium" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
-                {bike.scoreOverall}
-              </span>
+              <span className="font-display text-[44px] text-[var(--foreground)]">${bike.price.toLocaleString('en-US')}</span>
             </div>
             {freshness && (
               <p className="text-xs text-[var(--muted)] mt-1.5">
                 {freshness.stale
-                  ? `Price and specs last reviewed ${freshness.label} — confirm the current price on the official site before buying.`
-                  : `Price and specs last reviewed ${freshness.label}`}
+                  ? `Price and specs last checked ${freshness.label}. Confirm the current price on ${bike.brand}'s site before you buy.`
+                  : `Price and specs last checked ${freshness.label}`}
               </p>
             )}
 
             <p className="text-[var(--muted)] mt-4 leading-relaxed">{bike.description}</p>
 
-            <ul className="mt-6 space-y-2">
-              {bike.highlights.map((h, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-[var(--foreground)]">
-                  <span style={{ color: 'var(--accent)' }}>✓</span> {h}
-                </li>
-              ))}
-            </ul>
+            {bike.highlights.length > 0 && (
+              <div className="mt-6">
+                {/* Claims van het merk, geen checks van ons: dus geen groen vinkje */}
+                <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">What {bike.brand} says</p>
+                <ul className="space-y-2">
+                  {bike.highlights.map((h, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-[15px] text-[var(--foreground)]">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[var(--foreground)]" /> {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="flex flex-wrap gap-2 mt-6">
               {bike.suitableFor.map(use => (
-                <span key={use} className="text-xs px-3 py-1 rounded-full bg-[var(--surface)] text-[var(--accent)] border border-[var(--border)]">
+                <span key={use} className="rounded-full bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)]">
                   {usageLabels[use]}
                 </span>
               ))}
             </div>
 
             {available ? (
-              <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" className="cta-primary px-6 py-3 font-bold rounded-lg text-center" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
-                  Check best price →
-                </AffiliateLink>
-                <SaveButton
-                  source="bike_page"
-                  bike={{ slug: bike.slug, brand: bike.brand, model: bike.model, price: bike.price, image: bike.images?.[0], savedAt: '' }}
-                />
+              <div className="mt-8 flex flex-col gap-3">
+                <div className="flex flex-wrap gap-2.5">
+                  <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" source="bike_page" className="cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--cta)] px-6 font-bold text-[var(--cta-ink)]">
+                    Check price at {bike.brand}
+                    <Icon name="external" size={18} />
+                  </AffiliateLink>
+                  <SaveButton
+                    source="bike_page"
+                    bike={{ slug: bike.slug, brand: bike.brand, model: bike.model, price: bike.price, image: bike.images?.[0], savedAt: '' }}
+                  />
+                  <CompareButton bike={{ slug: bike.slug, brand: bike.brand, model: bike.model, image: bike.images?.[0] }} />
+                </div>
+                <p className="text-[13px] leading-relaxed text-[var(--muted)]">
+                  Save it and we can email you when the price drops. We may earn a commission if you buy; it never changes our checks.
+                </p>
               </div>
             ) : (
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="official_site" className="px-6 py-3 border-2 font-bold rounded-lg text-center transition-colors bg-[var(--card-bg)]" style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}>
-                  Check current availability →
-                </AffiliateLink>
-                <Link href={`/bikes?brand=${bike.brand}`} className="cta-primary px-6 py-3 font-bold rounded-lg text-center" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
-                  See available {bike.brand} e-bikes →
+                <Link href={`/bikes?brand=${bike.brand}`} className="cta-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--cta)] px-6 font-bold text-[var(--cta-ink)]">
+                  See available {bike.brand} e-bikes
+                  <Icon name="arrow-right" size={18} />
                 </Link>
+                <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="official_site" source="bike_page" className="press inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-6 font-semibold hover:bg-[var(--surface)]">
+                  Check availability at {bike.brand}
+                  <Icon name="external" size={18} />
+                </AffiliateLink>
               </div>
             )}
           </div>
@@ -209,11 +223,11 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
         <ProfileChecks bike={bike} states={stateRules} />
 
         {/* Scores */}
-        <div className="bg-[var(--card-bg)] rounded-xl border border-[var(--border)] p-6 mb-8">
+        <div className="mb-8 rounded-[18px] bg-[var(--card-bg)] p-6">
           <div className="flex items-baseline justify-between mb-6">
-            <h2 className="text-xl font-bold text-[var(--foreground)]">Scores</h2>
-            <Link href="/how-we-check" className="text-xs text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
-              How we score →
+            <h2 className="font-display text-[34px] text-[var(--foreground)]">Scores from the spec sheet</h2>
+            <Link href="/how-we-check" className="link-signal text-sm">
+              How we score
             </Link>
           </div>
           <div className="space-y-4 max-w-lg">
@@ -228,8 +242,8 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
         </div>
 
         {/* Specs table */}
-        <div className="bg-[var(--card-bg)] rounded-xl border border-[var(--border)] p-6 mb-8">
-          <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">Specifications</h2>
+        <div className="mb-8 rounded-[18px] bg-[var(--card-bg)] p-6">
+          <h2 className="font-display mb-6 text-[34px] text-[var(--foreground)]">Specifications</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <div>
               <h3 className="text-sm font-bold text-[var(--muted)] uppercase tracking-wide mb-4">Motor & Drivetrain</h3>
@@ -277,33 +291,33 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
         </div>
 
         {/* Who is this bike for? */}
-        <div className="bg-[var(--card-bg)] rounded-xl border border-[var(--border)] p-6 mb-8">
-          <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">Who is this bike for?</h2>
+        <div className="mb-8 rounded-[18px] bg-[var(--card-bg)] p-6">
+          <h2 className="font-display mb-6 text-[34px] text-[var(--foreground)]">Who is this bike for?</h2>
           <div className="grid sm:grid-cols-2 gap-6">
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wide mb-3" style={{ color: 'var(--accent)' }}>Best for</h3>
+              <h3 className="mb-3 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--foreground)]">Best for</h3>
               <ul className="space-y-2">
                 {bike.suitableFor.map(use => (
                   <li key={use} className="flex items-start gap-2 text-sm text-[var(--foreground)]">
-                    <span style={{ color: 'var(--accent)' }}>✓</span>
+                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-[var(--foreground)]" />
                     {usageLabels[use]} riders
                   </li>
                 ))}
                 {bike.maxWeight >= 300 && (
                   <li className="flex items-start gap-2 text-sm text-[var(--foreground)]">
-                    <span style={{ color: 'var(--accent)' }}>✓</span>
+                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-[var(--foreground)]" />
                     Heavier riders (supports up to {bike.maxWeight} lbs)
                   </li>
                 )}
                 {bike.rangePractical >= 50 && (
                   <li className="flex items-start gap-2 text-sm text-[var(--foreground)]">
-                    <span style={{ color: 'var(--accent)' }}>✓</span>
+                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-[var(--foreground)]" />
                     Long-distance rides (~{bike.rangePractical} mi real-world range)
                   </li>
                 )}
                 {bike.price <= 1000 && (
                   <li className="flex items-start gap-2 text-sm text-[var(--foreground)]">
-                    <span style={{ color: 'var(--accent)' }}>✓</span>
+                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-[var(--foreground)]" />
                     Budget-conscious buyers
                   </li>
                 )}
@@ -315,7 +329,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
                 <ul className="space-y-2">
                   {skipIfItems.map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[var(--muted)]">
-                      <span className="mt-0.5">○</span>
+                      <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full border border-[var(--muted)]" />
                       {item}
                     </li>
                   ))}
@@ -327,8 +341,8 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
 
         {/* All Specs (Dynamic) */}
         {bike.fullSpecs && Object.keys(bike.fullSpecs).length > 0 && (
-          <div className="bg-[var(--card-bg)] rounded-xl border border-[var(--border)] p-6 mb-8">
-            <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">All Technical Details</h2>
+          <div className="mb-8 rounded-[18px] bg-[var(--card-bg)] p-6">
+            <h2 className="font-display mb-6 text-[34px] text-[var(--foreground)]">All technical details</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-4">
               {Object.entries(bike.fullSpecs).map(([key, value]) => (
                 <div key={key} className="flex flex-col border-b border-[var(--surface)] pb-2">
@@ -341,11 +355,14 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
         )}
 
         {/* Compare CTA */}
-        <div className="rounded-xl p-6 mb-12 text-center border" style={{ backgroundColor: 'var(--accent-soft)', borderColor: 'var(--accent)' }}>
-            <h2 className="text-lg font-bold text-[var(--foreground)] mb-2">Want to compare this bike?</h2>
-            <p className="text-sm text-[var(--muted)] mb-4">Compare the {bike.model} against other e-bikes</p>
-          <Link href={`/compare?bikes=${bike.slug}`} className="inline-flex px-6 py-2 font-bold rounded-lg" style={{ backgroundColor: 'var(--cta)', color: 'var(--cta-ink)' }}>
+        <div className="mb-12 flex flex-wrap items-center justify-between gap-4 rounded-[18px] bg-[var(--surface)] p-6">
+          <div>
+            <h2 className="font-display text-[30px] text-[var(--foreground)]">Not sure yet?</h2>
+            <p className="text-[15px] text-[var(--muted)]">Put the {bike.model} next to up to 2 other bikes, with your checks on top.</p>
+          </div>
+          <Link href={`/compare?bikes=${bike.slug}`} className="press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]">
             Open comparison
+            <Icon name="arrow-right" size={18} />
           </Link>
         </div>
 
@@ -366,7 +383,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
         {/* Similar bikes */}
         {similar.length > 0 && (
           <div>
-            <h2 className="text-2xl font-bold text-[var(--foreground)] mb-6">Similar e-bikes</h2>
+            <h2 className="font-display mb-6 text-[40px] text-[var(--foreground)]">Similar e-bikes</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {similar.map(b => <BikeCard key={b.id} bike={b} compact />)}
             </div>

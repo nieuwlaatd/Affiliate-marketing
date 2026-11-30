@@ -3,6 +3,7 @@
 import { useSaved, type SavedBike } from '@/lib/saved';
 import { trackBikeSaved } from '@/lib/analytics';
 import { Icon } from '@/components/Icon';
+import { haptic } from '@/lib/haptics';
 
 /** "Save" toggle for a bike. Saved bikes show in the left rail and on /saved. */
 export default function SaveButton({ bike, source, className = '' }: { bike: SavedBike; source: string; className?: string }) {
@@ -13,7 +14,8 @@ export default function SaveButton({ bike, source, className = '' }: { bike: Sav
     <button
       type="button"
       aria-pressed={saved}
-      onClick={() => {
+      onClick={(e) => {
+        haptic('tap', e);
         const nowSaved = toggle({ ...bike, savedAt: new Date().toISOString() });
         trackBikeSaved({ slug: bike.slug, brand: bike.brand, saved: nowSaved, source });
       }}

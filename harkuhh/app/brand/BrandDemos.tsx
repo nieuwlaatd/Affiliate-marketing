@@ -5,6 +5,10 @@ import { useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import RouteProgress from '@/components/fitcheck/RouteProgress';
 import RollingNumber from '@/components/RollingNumber';
+import AsyncLabel from '@/components/AsyncLabel';
+import UndoToast from '@/components/UndoToast';
+import { useDelayedPending } from '@/lib/use-delayed-pending';
+import { haptic, hapticsSupport } from '@/lib/haptics';
 
 const secondary =
   'press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-5 text-[15px] font-semibold hover:bg-[var(--asphalt)] hover:text-[var(--on-asphalt)]';
@@ -234,5 +238,113 @@ export function CompareBarDemo() {
         )}
       </div>
     </div>
+  );
+}
+
+/* ── 8.5 Haptics, async en undo ── */
+
+export function HapticsDemo() {
+  const [support, setSupport] = useState<'vibrate' | 'ios-switch' | 'none' | null>(null);
+  const [last, setLast] = useState<string | null>(null);
+  const fire = (kind: 'tap' | 'success' | 'error', e: React.MouseEvent) => {
+    haptic(kind, e);
+    setSupport(hapticsSupport());
+    setLast(e.detail === 0 ? `${kind}: silent (keyboard)` : kind);
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        {(['tap', 'success', 'error'] as const).map((k) => (
+          <button key={k} type="button" onClick={(e) => fire(k, e)} className={secondary}>
+            {k === 'tap' ? 'Tap (answer, save)' : k === 'success' ? 'Success (your 3 bikes)' : 'Error (failed submit)'}
+          </button>
+        ))}
+      </div>
+      <p className="text-[14px] text-[var(--muted)]" aria-live="polite">
+        {support === null
+          ? 'Try it on a phone. With Enter or Space it stays silent.'
+          : `Last: ${last}. This device: ${support === 'vibrate' ? 'Vibration API' : support === 'ios-switch' ? 'iOS switch haptic' : 'no haptics (no-op)'}.`}
+      </p>
+    </div>
+  );
+}
+
+export function AsyncDemo() {
+  const [pending, setPending] = useState(false);
+  const [done, setDone] = useState<string | null>(null);
+  const busy = useDelayedPending(pending);
+  const run = (ms: number) => {
+    setDone(null);
+    setPending(true);
+    window.setTimeout(() => {
+      setPending(false);
+      setDone(ms < 300 ? `Answered in ${ms} ms: no spinner at all.` : `Answered in ${ms} ms: spinner after 300 ms, held at least 500 ms.`);
+    }, ms);
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={pending} onClick={() => run(200)} className="cta-primary inline-flex min-h-12 items-center rounded-full bg-[var(--cta)] px-5 font-bold text-[var(--cta-ink)] disabled:opacity-60">
+          <AsyncLabel busy={busy} busyText="Turning on...">Fast (200 ms)</AsyncLabel>
+        </button>
+        <button type="button" disabled={pending} onClick={() => run(1400)} className={`${secondary} disabled:opacity-60`}>
+          <AsyncLabel busy={busy} busyText="Turning on...">Slow (1.4 s)</AsyncLabel>
+        </button>
+      </div>
+      <p className="text-[14px] text-[var(--muted)]" aria-live="polite">{done ?? 'The button disables at once. Width never changes.'}</p>
+    </div>
+  );
+}
+
+export function UndoDemo() {
+  const [items, setItems] = useState(['ENGWE LE20', 'ENGWE EP-2 Pro', 'ENGWE L20']);
+  const [undo, setUndo] = useState<{ id: number; name: string; index: number } | null>(null);
+  return (
+    <div className="flex flex-col gap-2">
+      {items.map((name, i) => (
+        <div key={name} className="flex items-center justify-between gap-3 rounded-[12px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] py-1.5 pl-4 pr-1.5">
+          <span className="font-semibold">{name}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setItems((xs) => xs.filter((x) => x !== name));
+              setUndo({ id: Date.now(), name, index: i });
+            }}
+            className="press inline-flex min-h-10 items-center rounded-full border-2 border-[var(--asphalt)] px-4 text-sm font-semibold hover:bg-[var(--surface)]"
+          >
+            Remove
+          </button>
+        </div>
+      ))}
+      {items.length === 0 && <p className="text-[15px] text-[var(--muted)]">All removed. Use Undo, or reload.</p>}
+      {undo && (
+        <UndoToast
+          key={undo.id}
+          id={undo.id}
+          message={`Removed ${undo.name}.`}
+          onUndo={() => setItems((xs) => { const n = [...xs]; n.splice(undo.index, 0, undo.name); return n; })}
+          onDone={() => setUndo(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+/** Zelfde opmaak als CompareButton, met lokale state. */
+export function CompareToggleDemo() {
+  const [on, setOn] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={(e) => { haptic('tap', e); setOn((x) => !x); }}
+      className={`press inline-flex min-h-12 items-center gap-2 self-start rounded-full border-2 border-[var(--asphalt)] px-5 text-[15px] font-semibold ${on ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] hover:bg-[var(--surface)]'}`}
+    >
+      <span className="icon-swap" data-on={on || undefined}>
+        <Icon name="plus" size={16} className="swap-off" />
+        <Icon name="check" size={16} className="swap-on" />
+      </span>
+      {on ? 'In compare' : 'Compare'}
+    </button>
   );
 }

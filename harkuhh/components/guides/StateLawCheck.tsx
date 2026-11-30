@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { useRide } from '@/lib/ride-context';
+import { Icon } from '@/components/Icon';
 
 export interface StateLaw {
   abbr: string;
@@ -33,6 +35,8 @@ export default function StateLawCheck({ states }: { states: StateLaw[] }) {
         </select>
       </label>
 
+      {/* Kiezen gaat vaak met het toetsenbord: geen animatie, wel een live region zodat het resultaat wordt voorgelezen. */}
+      <div aria-live="polite" className="contents">
       {current ? (
         <div className="flex flex-col gap-4">
           <dl className="grid gap-3 sm:grid-cols-2">
@@ -61,6 +65,13 @@ export default function StateLawCheck({ states }: { states: StateLaw[] }) {
         </div>
       ) : (
         <p className="text-[15px] text-[var(--muted)]">Pick a state to see its classes, license rules, helmet rules and where you can ride.</p>
+      )}
+      </div>
+      {current && (
+        <Link href="/fit-check" className="cta-primary inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-[var(--cta)] px-5 font-bold text-[var(--cta-ink)]">
+          Find bikes that are legal in {current.name}
+          <Icon name="arrow-right" size={18} />
+        </Link>
       )}
     </section>
   );

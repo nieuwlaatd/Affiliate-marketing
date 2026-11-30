@@ -174,6 +174,18 @@ function withAffiliateTag(urlStr: string | null | undefined, brand?: string): st
   return urlStr;
 }
 
+/**
+ * Rider height is stored in inches, but some scraped rows (ENGWE, 2026-11)
+ * hold centimeters (152 to 198). No adult rider is over 96 inches tall, so a
+ * value above 96 is centimeters: convert it instead of telling a 5'10" rider
+ * the bike is "made for 12'8" to 15'9"".
+ */
+function riderHeightInches(v: unknown): number | undefined {
+  const n = Number(v);
+  if (!v || !Number.isFinite(n) || n <= 0) return undefined;
+  return n > 96 ? Math.round(n / 2.54) : n;
+}
+
 export function mapRowToEBike(row: Record<string, unknown>): EBike {
   const brand = row.brand as string;
   return {
@@ -237,8 +249,8 @@ export function mapRowToEBike(row: Record<string, unknown>): EBike {
     description: row.description as string,
     highlights: (row.highlights as string[]) || [],
     availableFrameSizes: (row.available_frame_sizes as number[]) || [],
-    minRiderHeight: row.min_rider_height as number,
-    maxRiderHeight: row.max_rider_height as number,
+    minRiderHeight: riderHeightInches(row.min_rider_height),
+    maxRiderHeight: riderHeightInches(row.max_rider_height),
     dimensions: row.dimensions as EBike['dimensions'],
     fullSpecs: row.full_specs as Record<string, string>,
   };
