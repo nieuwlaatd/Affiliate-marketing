@@ -1,14 +1,14 @@
 # BestBikeForMe (bestbikeforme.com)
 
-US e-bike affiliate site (filters, quiz, comparisons, blog; revenue from affiliate links). Code lives in `harkuhh/` (legacy folder name, ignore it). Next.js 16.2.1 (App Router), React 19, Tailwind CSS 4, Supabase, TypeScript. Dev: `cd harkuhh && npm run dev`. Path alias `@/` = `harkuhh/` root.
+US e-bike affiliate site (filters, quiz, comparisons, blog; revenue from affiliate links). Code lives in `harkuhh/` (legacy folder name, ignore it). Next.js 16.2.1 (App Router). Design: "Asphalt and Signal" (tokens in app/globals.css, see NIEUWE-SITE-STRUCTUUR.md). URLs in plain English: /bikes, /compare, /fit-check (old Dutch slugs redirect), React 19, Tailwind CSS 4, Supabase, TypeScript. Dev: `cd harkuhh && npm run dev`. Path alias `@/` = `harkuhh/` root.
 
 Next.js 16 has breaking changes vs 14/15. Check `harkuhh/node_modules/next/dist/docs/` before writing Next-specific code.
 
 ## File Map (don't re-explore)
 
-- `harkuhh/app/`: page.tsx (home), layout.tsx (root layout: metadata, fonts, Header/Footer), e-bikes/overzicht (listing: KeuzehulpBar + sidebar filters), e-bikes/quiz, e-bikes/vergelijk (side-by-side), e-bikes/[brand]/[model] (bike detail), blog + blog/[slug], best/[category], best-ebikes/[state] (US state pages), vs/[slug] (head-to-head), stores (locator, Leaflet)
-- `harkuhh/components/`: BikeCard, KeuzehulpBar (6 quick-filter blocks on overzicht), Header, Footer, StoreMap, ShortlistBar, Funnel/HomeFunnel
-- `harkuhh/lib/`: types.ts (EBike, FilterState, enums), ebike-data.ts (Supabase fetch + affiliate URL tagging; networks AvantLink/ShareASale/Impact/Rakuten/GoAffPro/direct, per-brand IDs via appendParam/deepLink), ebike-filters.ts, blog-data.ts (POSTS array: slug, title, description, category, publishedAt, readingTime, content markdown, relatedSlugs), store-data.ts (dealers), state-data.ts, supabase/server.ts, shortlist-context.tsx
+- `harkuhh/app/`: page.tsx (home), layout.tsx (root layout: fonts, RideProvider, left Rail + MobileNav, Footer), fit-check + fit-check/results (the 3-question Fit Check), bikes (Browse; filters portal into the rail), bikes/[brand]/[model] (bike profile, noindex), compare, saved (saved bikes + price alerts), how-we-check, blog + blog/[slug], best/[category], stores (noindex), api/price-alerts (+ unsubscribe), api/cron/price-alerts; vs/* and best-ebikes/* return 410
+- `harkuhh/components/`: shell/ (Rail, MobileNav, RideSummary, RailSaved, nav.ts), fitcheck/ (FitCheckClient, ResultsClient, ResultCard, RouteProgress, CheckIcon), browse/ (BrowseClient, BrowseFilters, BrowseCard), saved/SavedClient, SaveButton, ProfileChecks, BikeCard, Footer, ShortlistBar, StoreMap
+- `harkuhh/lib/`: ride.ts + ride-context.tsx ("Your ride" store), fit.ts (checks + scoring), browse.ts (URL filters), saved.ts (saved bikes), price-alerts.ts (server, service role), seo-index.ts (what may be indexed), types.ts (EBike, FilterState, enums), ebike-data.ts (Supabase fetch + affiliate URL tagging; networks AvantLink/ShareASale/Impact/Rakuten/GoAffPro/direct, per-brand IDs via appendParam/deepLink), ebike-filters.ts, blog-data.ts (POSTS array: slug, title, description, category, publishedAt, readingTime, content markdown, relatedSlugs), store-data.ts (dealers), state-data.ts, supabase/server.ts, shortlist-context.tsx
 - `harkuhh/data/`: us-ebikes.json (static catalog, 88+ bikes), curated-overrides.json
 
 EBike key fields: brand, model, slug, price, priceCategory, motorType, frameType, suitableFor[], bikeClass, batteryCapacity, rangeManufacturer, rangePractical, weight, scoreOverall, affiliateUrl, affiliateNetwork, description, highlights[]
