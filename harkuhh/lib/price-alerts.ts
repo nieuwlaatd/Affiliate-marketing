@@ -47,7 +47,7 @@ function shell(inner: string, unsubscribeUrl: string): string {
   return `<!doctype html><html><body style="margin:0;background:#EFEEEA;">
 <div style="font-family:Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#1D2125;">
   <div style="background:#1D2125;border-radius:14px 14px 0 0;padding:18px 24px;">
-    <span style="font-size:22px;font-weight:800;color:#FFC20E;letter-spacing:.5px;">BestBikeForMe</span>
+    <a href="${SITE_URL}" style="text-decoration:none;"><img src="${SITE_URL}/brand/bbfm-logo-email.png" width="176" height="60" alt="BestBikeForMe" style="display:block;border:0;color:#FFC20E;font:800 22px Helvetica,Arial,sans-serif;"></a>
   </div>
   <div style="height:6px;background:repeating-linear-gradient(90deg,#FFC20E 0 14px,#1D2125 14px 26px);"></div>
   <div style="background:#FFFFFF;border-radius:0 0 14px 14px;padding:28px 24px;">${inner}</div>

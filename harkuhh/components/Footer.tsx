@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import Logo from "./Logo";
+import Wordmark from "./shell/Wordmark";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -37,7 +37,9 @@ export default function Footer() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div>
-            <Logo className="h-12 w-auto text-[var(--foreground)]" />
+            <Link href="/" aria-label="BestBikeForMe home" className="inline-flex text-[var(--foreground)]">
+              <Wordmark size="lg" />
+            </Link>
             <p className="mt-2 text-sm text-[var(--muted)]">
               Unbiased, data-driven e-bike reviews and comparison tools to help you find the right electric bike.
             </p>
