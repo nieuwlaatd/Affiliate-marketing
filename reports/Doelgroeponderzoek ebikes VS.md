@@ -1,14 +1,36 @@
 # Bouw de pasvorm-check, geen prijstracker
 
+> **Update 2026-11-30:** met de zoekvolumes uit Keyword Planner en Google Trends is het advies bijgesteld. Budget blijkt de grootste ingang in zoekgedrag ("cheap electric bike": 100K tot 1M per maand), en de zware-rijders-wig vervalt (100 tot 1K). De herziene insteek en content-volgorde staan in de sectie "Validatie-update en herzien advies" direct hieronder; waar die afwijkt van de tekst verderop, geldt de update.
+
 **Prijs is bij Amerikaanse e-bikekopers een toegangspoort, geen doorslaggevende koopfactor, dus de prijs- en kostentracker moet geen hoofdrol worden.** In de enige recente landelijk gewogen Amerikaanse enquête met een criteria-ranking staat batterijbereik bovenaan (64%) en prijs er vlak achter (59%), gevolgd door comfort (48%) en gewicht (43%) ([YouGov, juli 2025](https://yougov.com/en-us/articles/52738-whats-driving-and-delaying-e-bike-use-in-the-us)). Het gebruik is vooral recreatief en fitness, niet "auto vervangen", en de grootste drempel voor niet-gebruikers is niet prijs maar nooit de kans hebben gehad het te proberen (41%). Het regretbewijs (te zwaar, bereik tegenvallend, te goedkoop gekocht en defect) wijst op passen en betrouwbaarheid als werkelijk beslismoment. Mijn aanbeveling is om de site op te bouwen rond **één belofte: "de e-bike die past bij jouw lichaam, jouw ritten en jouw staat, gecontroleerd op veiligheid, zodat je er geen spijt van krijgt"**, met heavy/big riders als eerste bewijsniche, en met prijsalerts als functie binnen de e-mailshortlist in plaats van als hoofdrol. Dit sluit aan bij het enige wat de eigen data laat zien: één data-onderbouwde pagina over zware rijders leverde 9 van de 15 zichtbare queryclicks op, terwijl templated commuter- en cargopagina's op positie 55 tot 75 bleven hangen. Belangrijke kanttekening: zoekvolumes per modifier ontbreken, Reddit-data ontbrak, en de eigen dataset is minuscuul (4 quizvoltooiingen, 25 affiliate-clicks). De hoofdkeuze is daarom een goed onderbouwde hypothese, geen bewezen feit; de laatste sectie noemt welke data de keuze in een middag kan valideren of weerleggen.
 
-## Validatie-update (2026-11-30, Google Trends VS)
+## Validatie-update en herzien advies (2026-11-30)
 
-Na het schrijven van dit rapport is Google Trends (VS) opgehaald; details in `research_notes/Doelgroeponderzoek ebikes VS/google_trends_validation.md`. Drie uitkomsten veranderen of verscherpen de aanbeveling hieronder:
+Na het schrijven van dit rapport zijn Google Trends (VS) en Google Keyword Planner (VS, nov 2025 t/m okt 2026, bandbreedtes) opgehaald; details in `research_notes/Doelgroeponderzoek ebikes VS/google_trends_validation.md` en `keyword_planner_volumes.md`. **Waar deze sectie afwijkt van de rest van het rapport, geldt deze sectie.**
 
-1. **De markt groeit hard.** De zoekinteresse in "ebike" ligt in 2025 ruim 7x boven 2019, en 2026 ligt ook buiten de voorjaarspiek 25 tot 55% boven 2025. Seizoen: dal in januari en februari, sterke stijging vanaf maart, top april tot juni.
-2. **De wig "zware rijders" is als zoekvraag te klein.** In een vergelijking over 12 maanden scoren "electric bike for adults" 22, "fat tire electric bike" 21 en "electric bike for kids" 16. "electric bike for seniors" haalt minder dan 1 en "electric bike for heavy riders" 0. De pasvorm- en vertrouwensbelofte blijft staan, maar de site moet niet als "zware-rijders-site" starten. Gewicht en lengte worden gewone invoervelden van de Fit Check, en de eerste content-wig moet een grotere vraag zijn (fat tire, of "welke e-bike past bij mij" in het algemeen). Absolute volumes uit Keyword Planner moeten dit nog bevestigen.
-3. **De grootste aangrenzende vraag is de e-moto.** "electric dirt bike" en "dirt bike" zijn de grootste gerelateerde zoekopdrachten bij "electric bike", en Surron, Talaria en Stark Varg zijn de snelste stijgers. De piek van april tot juni 2026 komt vrijwel zeker hieruit. Dat zijn juridisch meestal geen e-bikes en de kopers zijn vaak ouders van tieners. Een eerlijke check "is dit een e-bike of een motor, en mag mijn kind hierop rijden?" past bij de belofte (pasvorm, veiligheid, legaal in jouw staat) en dekt een grote, groeiende en verwarde vraag zonder dat de site e-moto's hoeft te promoten. Dit herziet het advies hieronder om het tienersegment te laten liggen: als informatie- en veiligheidsvraag is het juist kansrijk, als verkoopsegment nog steeds niet.
+| Zoekterm (VS, per maand) | Volume |
+|---|---|
+| electric bike / ebike | 1 mln. - 10 mln. |
+| **cheap electric bike**, electric bike for adults | **100K - 1 mln.** |
+| electric dirt bike, surron, talaria, electric scooter | 100K - 1 mln. |
+| best electric bike, fat tire, folding, mountain, cargo, commuter, electric trike, near me, used | 10K - 100K |
+| for seniors, electric tricycle for adults, step through, for women, for teens, for hunting | 1K - 10K |
+| under 1000, under 500, electric bike laws (+900% j-o-j), license, classes, rebate | 1K - 10K |
+| **for heavy riders**, for big guys, battery fire, worth it, tax credit | **100 - 1K** |
+
+Vier uitkomsten veranderen de aanbeveling:
+
+1. **De markt groeit hard.** De Trends-interesse in "ebike" ligt in 2025 ruim 7x boven 2019, en 2026 ligt ook buiten de voorjaarspiek 25 tot 55% boven 2025. Seizoen: dal in januari en februari, stijging vanaf maart, top april tot juni.
+2. **Budget is de grootste ingang, al is het niet de beslisser.** "cheap electric bike" zit in dezelfde hoogste bucket als "for adults", boven elke gebruiks- of stijlcategorie, en "under 1000" groeit hard. De enquêtes blijven staan: binnen het budget beslissen range, comfort, gewicht en vertrouwen. Samen betekent dat: **mensen beginnen bij hun budget en kiezen daarna op pasvorm en vertrouwen.** Je instinct om prijs centraal te zetten klopt dus voor de ingang, niet voor de propositie. Een prijstracker als hoofdrol blijft het verkeerde product, maar budget hoort de eerste vraag en de eerste content-ingang te zijn.
+3. **De wig "zware rijders" vervalt.** Met 100 tot 1K zoekopdrachten per maand (Trends: onder de meetdrempel) is het te klein om de site op te bouwen. Gewicht en lengte worden gewone invoervelden van de Fit Check, en de bestaande heavy-riders-pagina blijft gewoon staan. Oudere rijders zijn groter dan gedacht, maar via een ander woord: "electric trike" (10K-100K) en "electric tricycle for adults" (1K-10K, +900% jaar op jaar).
+4. **De grootste aangrenzende vraag is de e-moto.** "electric dirt bike", Surron en Talaria zitten elk in 100K-1M, en "electric bike laws" groeit +900%. Juridisch zijn dat meestal geen e-bikes, en de kopers zijn vaak ouders van tieners. Een eerlijke check "is dit een e-bike of een motor, en mag mijn kind hierop rijden?" past bij de belofte en dekt een grote, verwarde, groeiende vraag, zonder dat de site e-moto's hoeft te verkopen. Dit herziet het advies verderop om het tienersegment te laten liggen: als informatie- en veiligheidsvraag is het kansrijk, als verkoopsegment niet.
+
+**Herziene hoofdinsteek:** *"De beste e-bike voor jouw budget, die past bij jouw lichaam en jouw ritten, en die veilig en legaal is waar jij woont."* De Fit Check begint met budget en gebruik, daarna lichaam en staat. Elke kaart toont dezelfde checks: payloadmarge, UL-status, merkrisico, legaal in jouw staat, totale kosten. Prijsalerts blijven de reden om je e-mailadres achter te laten.
+
+**Herziene content-wiggen, in volgorde:**
+1. **"Goedkoop zonder spijt":** welke budget-e-bikes (onder $500 / $1.000 / $1.500) je wél kunt vertrouwen, met per model gecontroleerde UL-status, garantie, service en merkrisico. Dit is de grootste vraag, het past bij de huidige catalogus (budget-DTC-merken) en het is eigen data die een catalogus niet kan genereren. Dit lost ook het risico hieronder op: het verifiëren van de budgetmerken wordt het product.
+2. **"E-bike of e-moto, en is het legaal?":** één goede gids plus een check in de tool, gericht op ouders. Geen pagina per staat.
+3. **Oudere en minder stabiele rijders:** trikes, step-through, laag gewicht. Dit komt na de eerste twee.
 
 ## Wat stevig is en wat hypothese blijft
 
