@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/lib/og';
 import BikeCard from '@/components/BikeCard';
 import ProfileChecks from '@/components/ProfileChecks';
 import { STATES } from '@/lib/state-data';
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
     description,
     robots: { index: false, follow: true },
     alternates: { canonical: `/bikes/${brandSlug}/${bike.slug}` },
-    openGraph: { title, description, images: bike.images?.[0] ? [bike.images[0]] : [], type: 'website' },
+    openGraph: { title, description, images: bike.images?.[0] ? [bike.images[0]] : [DEFAULT_OG_IMAGE], type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
   };
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/lib/og';
 import Link from 'next/link';
 import { SITE } from '@/lib/editorial';
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description:
       'Independent, data-driven electric bike rankings and comparison tools for US riders.',
     type: 'website',
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

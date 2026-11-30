@@ -23,7 +23,7 @@ export default function Rail() {
       className="hidden lg:flex sticky top-0 h-screen w-[284px] shrink-0 flex-col gap-7 overflow-y-auto bg-[var(--asphalt)] px-[18px] py-6 text-[var(--on-asphalt)]"
     >
       <Link href="/" aria-label="BestBikeForMe home" className="px-2 text-[var(--on-asphalt)]">
-        <Wordmark />
+        <Wordmark size="lg" />
       </Link>
 
       <nav aria-label="Primary" className="flex flex-col gap-1">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/lib/og';
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/blog-data';
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description:
       'Expert guides, buying advice and maintenance tips for electric bikes.',
     type: 'website',
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

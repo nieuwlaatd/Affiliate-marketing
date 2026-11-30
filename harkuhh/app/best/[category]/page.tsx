@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from '@/lib/og';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import BikeCard from '@/components/BikeCard';
@@ -529,7 +530,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     description: def.metaDescription,
     ...(INDEXABLE_BEST.includes(def.slug) ? {} : { robots: { index: false, follow: true } }),
     alternates: { canonical: `/best/${def.slug}` },
-    openGraph: { title: def.title, description: def.metaDescription, type: 'website' },
+    openGraph: { title: def.title, description: def.metaDescription, type: 'website', images: [DEFAULT_OG_IMAGE] },
   };
 }
 
