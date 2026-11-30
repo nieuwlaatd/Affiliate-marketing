@@ -297,3 +297,68 @@ Ontwerpcanvas met home, Fit Check (klikbaar), resultaten, mobiel, stijlbord en d
 - Hernoemen van `/e-bikes/overzicht` naar `/bikes` en `/e-bikes/vergelijk` naar `/compare`: uitgesteld, omdat dat veel links raakt en op een onderdrukt domein niets oplevert.
 - `/stores` noindex.
 - Supabase-kolommen voor de checks aanmaken.
+
+---
+
+## 13. De rest van de site: indeling en hergebruik van oude content (2026-11-30)
+
+Uitgangspunt: niets weggooien wat bruikbaar is, maar ook niets terugzetten als losse geïndexeerde pagina zonder eigen controle erin. Veel oude tekst is goed **bouwmateriaal** voor de nieuwe gidsen; de structuur eromheen (een pagina per categorie, staat of vergelijking) is wat Google afstrafte.
+
+### 13.1 Navigatie na fase 1-3
+
+```
+Linkerbalk
+├─ Find my e-bike      /fit-check  (+ /fit-check/results, noindex)
+├─ Browse bikes        /e-bikes/overzicht  -> later /bikes
+├─ Compare             /e-bikes/vergelijk  -> later /compare
+├─ Guides              /blog
+│   ├─ Cheap e-bikes you can trust     (hub 1, fase 1-2)
+│   ├─ E-bike or e-moto? + e-bike laws (hub 2, fase 2)
+│   ├─ Trikes and easy-mount e-bikes   (hub 3, fase 3)
+│   └─ How to choose · Payload for heavy riders · Real range · Hills
+├─ How we check        /how-we-check
+├─ Your ride           (antwoorden = filters)
+└─ Saved bikes · Price-drop alerts   /saved
+Footer: About · Affiliate disclosure · Privacy · Terms · Disclaimer · Find a dealer (/stores)
+```
+
+### 13.2 Per pagina
+
+| Pagina | Huidige inhoud | Oordeel | Wat ermee gebeurt |
+|---|---|---|---|
+| **Fietsprofielen** `/e-bikes/[brand]/[model]` (109) | Specs, afbeeldingen, korte beschrijving, highlights, 6-assen-score, "skip if", vergelijkbare fietsen | **Hergebruiken als tool, noindex houden** | Bovenaan dezelfde checks als op de resultaatkaart (met "Your ride" erin), dan de bronnen, dan de specs. De 6-assen-score wordt secundair. Pas indexeerbaar per fiets als de checks handmatig zijn nagelopen (fase 3). |
+| **Browse** `/e-bikes/overzicht` | Catalogus met KeuzehulpBar (6 snelle filters, de oude quiz-volgorde) en een eigen filterzijbalk | **Ombouwen** | De KeuzehulpBar vervalt: "Your ride" is nu de basisfilter. De extra filters (merk, motor, klasse, wielmaat...) verhuizen naar de linkerbalk zodra je op deze pagina bent, zodat menu en filters altijd links staan. De kaarten tonen de check-iconen. |
+| **Vergelijken** `/e-bikes/vergelijk` + `/compare` | Twee pagina's met dezelfde tool; `/compare` is onbereikbaar door een redirect | **Eén houden** | `app/compare/page.tsx` verwijderen (dode code). Later de URL omdraaien naar `/compare`. De checks als extra rijen in de vergelijkingstabel. |
+| `/best/ebikes-under-1000` (699 woorden) en `/best/ebikes-under-2000` (1.482 woorden plus gids) | Koopgids-tekst en een catalogus-lijst | **Tekst hergebruiken** | Wordt de basis van hub 1 "Cheap e-bikes you can trust". De lijst wordt vervangen door handmatig gecontroleerde picks per prijsband. Daarna 301 naar de hub. |
+| `/best/ebikes-under-1500` (65 woorden) | Vrijwel alleen een lijst | **Niet hergebruiken** | 301 naar hub 1 (sectie $1.500). |
+| `/best/fat-tire`, `folding`, `cargo`, `off-road`, `step-through`, `long-range`, `commuter` (826-1.249 woorden elk) | Goede koopgids-tekst rond een catalogus-lijst | **Tekst hergebruiken, lijst niet** | Noindex sinds fase 1. Fat tire, folding en cargo (elk 10K-100K zoekopdrachten) worden in fase 3 echte gidsen: de bestaande tekst plus gecontroleerde picks. Step-through gaat op in hub 3, long-range in de range-gids, off-road in hills/trails, commuter in "How to choose". |
+| `/best/class-3-ebikes` (59), `/best/ebikes-for-seniors` (68) | Alleen een lijst | **Niet hergebruiken** | 301 naar de wetgids (class 3) en hub 3 (seniors) zodra die bestaan. |
+| **Blog** `best-ebikes-for-heavy-riders` (2.640 woorden, eigen merkdata) | Payload-vergelijking over merken heen | **Houden, het sterkste stuk** | Blijft staan. Links naar de Fit Check toevoegen en de payloadbronnen per merk vermelden. |
+| `step-through-vs-step-over-ebike` (1.080) | Frame-uitleg met eigen data-signaal | **Houden** | Wordt de kern van hub 3 (trikes en easy-mount); daarna 301. |
+| `best-ebikes-for-hills` (1.473) | Motor, koppel en heuvels | **Houden** | Sluit aan op de Fit Check-keuze "Hills". Kan de AWD-post opnemen. |
+| `how-to-choose-an-electric-bike` (607) | Algemene koopgids | **Herschrijven, URL houden** | Wordt de hoeksteen in de volgorde van de Fit Check: budget, gebruik, lichaam, dan de checks. Neemt de commuter-post op. |
+| `ebike-battery-range-guide` (501) | Range-uitleg | **Uitbreiden** | Range is het belangrijkste koopcriterium (64%). Uitleggen hoe wij de real-world range schatten. |
+| `ebike-classes-explained` (449) + `how-fast-do-ebikes-go` (556) | Klassen en snelheid | **Samenvoegen** | Gaan op in hub 2 "E-bike or e-moto? + e-bike laws", met de staatcheck als widget. Daarna 301. |
+| `are-ebikes-worth-it` (608) | Kosten-baten | **Houden** | Past bij "waarom een e-bike en geen auto of scooter". Later aanvullen met totale kosten. |
+| `ebike-maintenance-tips` (790) | Onderhoud voor eigenaren | **Houden, lage prioriteit** | Goed voor de nieuwsbrief en bestaande eigenaren. |
+| `awd-ebikes-explained` (1.281), `best-ebikes-for-commuting-2026` (416) | Niche of gedateerd | **Noindex (al gedaan)** | AWD gaat op in hills/trails, commuting in "How to choose", daarna 301. |
+| `/stores` (25 dealers en showrooms) | Kaart met winkels | **Data hergebruiken, pagina noindex** | Op de resultaatkaart: "Test ride or service near you" als een merk een winkel in jouw staat heeft. Dat werkt meteen tegen "nooit kunnen proberen" (41%). |
+| `/about` | Zegt "built entirely by AI" | **Herschrijven** | Wacht op beslissing 1 (§10): naam en gezicht. |
+| `/affiliate-disclosure` | Noemt de knop "Visit official site", die niet meer bestaat | **Kleine tekstfix** | Tekst bijwerken naar "Check price" en "Save". |
+| Legal (privacy, terms, disclaimer) | In orde | **Houden** | Privacy aanvullen met de e-mailadressen voor prijsalerts (opslag, doel, afmelden). |
+| `/e-bikes` | Redirect naar overzicht, maar staat in de sitemap | **Uit de sitemap** | Kleine fix. |
+
+### 13.3 Databronnen die blijven
+
+- `lib/state-data.ts` (50 staten, juridisch nagekeken in juli): de bron voor de staatcheck en de wetgids. Geen staatpagina's.
+- `lib/store-data.ts` (25 locaties): de bron voor "test ride near you".
+- `data/us-ebikes.json` en Supabase `ebikes` (109 fietsen): de catalogus. Nieuwe kolommen voor de checks (§5.4).
+- `lib/editorial.ts` `SCORING_AXES`: blijft voor de 6-assen-score op profielen.
+- De heavy-riders-payloaddata: de basis voor het controleren van payload per merk.
+
+### 13.4 Kleine fixes die meteen kunnen
+
+1. `app/compare/page.tsx` verwijderen (onbereikbaar door de redirect).
+2. `/e-bikes` uit de sitemap halen (het is een redirect).
+3. `/stores` op noindex zetten.
+4. De tekst op `/affiliate-disclosure` en de privacypagina bijwerken (prijsalerts).
