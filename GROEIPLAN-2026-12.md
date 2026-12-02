@@ -46,7 +46,8 @@ Er staat dus al veel klaar. Week 1 gaat over live zetten en meten, niet over bou
 
 **Bijgewerkt 2026-12-02** (gecontroleerd, niet aangenomen):
 
-- **Geen van de drie tabellen bestaat** in het Supabase-project uit `.env.local`: `price_alerts`, `owner_reports` en `affiliate_clicks`. Prijsalerts en de shortlist-mail zijn dus nog niet echt live: aanmelden geeft "not ready" (503). 👤 De drie SQL-bestanden in `harkuhh/supabase/` uitvoeren.
+- **De drie tabellen bestaan sinds 2026-12-02** (`price_alerts`, `owner_reports`, `affiliate_clicks`; ze ontbraken alle drie, dus prijsalerts gaven tot dan "not ready"). Getest op de live site: een klik via `/go/` wordt gelogd, een owner report en een prijsalert kunnen worden opgeslagen, de publieke sleutel kan er niet bij.
+- **Er wordt nog geen enkele mail verstuurd.** In Vercel ontbreken `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `CRON_SECRET` en `ADMIN_EMAIL` (gecontroleerd 2026-12-02). Zonder die vier: geen bevestigings- of shortlistmail, geen dagelijkse prijscheck (de cron geeft 401) en geen seintje bij een nieuw owner report. 👤 Toevoegen in Vercel en opnieuw deployen.
 - **Echte betaalde dekking is 51 van 381 (13,4%)**, niet 16,5%: de codes van SAMEBIKE en DYU worden door hun VS-winkel niet herkend (`research/affiliate-funnel-audit.md` §2.4). Die staan nu op `pending` in `lib/ebike-data.ts`.
 - **Stap 2.3 gebouwd:** los vinkje (standaard uit) op het owner-reportformulier, kolommen `notify_results` en `notify_token` in `owner_reports.sql`, afmelden via de bestaande afmeldlink.
 - **Stap 2.2 opzet gebouwd:** `lib/owner-notes.ts` (template) en `npm run owner-notes` (voorbeeld, `--test`, `--send`); tekst per editie in `data/owner-notes-issue.json`. Ontvangers zijn alleen mensen met het vinkje. De bevestigingsmail van prijsalerts belooft "Nothing else", dus die lijst krijgt geen Owner Notes zonder eigen vinkje (besluit 👤).
