@@ -46,13 +46,13 @@ function appendParams(urlStr: string, params: Record<string, string>): string {
 // Direct codes from approved programs are real values.
 // `YOUR_..._ID` placeholders are filled in after each network approves you.
 const AFFILIATE_IDS = {
-  engweRef: 'uzjsbqmm', // active
-  walfiskeRef: 'n2s1jiavyb', // active
-  eunorauRef: 'mtilusfn', // active (GoAffPro)
-  duottsRef: 'bestbikeforme', // active
-  samebikeRef: 'ylbjvzes', // active
-  dyuRef: 'n2s1jiavyb', // active
-  vtuviaRef: 'n2s1jiavyb', // active
+  engweRef: 'uzjsbqmm', // herkend door us.engwe.com en engwe-bikes.com (2026-12-02)
+  walfiskeRef: 'n2s1jiavyb', // herkend door walfiskebike.com (2026-12-02), cookie 3 dagen
+  eunorauRef: 'mtilusfn', // herkend door eunorau-ebike.com (2026-12-02), cookie 7 dagen
+  duottsRef: 'bestbikeforme', // niet getest: geen leverbare fietsen
+  samebikeRef: 'ylbjvzes', // NIET herkend door us.samebike.com (2026-12-02): pending
+  dyuRef: 'n2s1jiavyb', // NIET herkend door us.dyucycle.com (2026-12-02): pending
+  vtuviaRef: 'n2s1jiavyb', // herkend door vtuviaebike.com (2026-12-02), cookie 30 dagen
   // Awin publisher ID (awinaffid), from the Awin dashboard after approval.
   awinPublisherId: 'YOUR_AWIN_PUBLISHER_ID',
 } as const;
@@ -131,13 +131,21 @@ const AFFILIATE_TAGS: { match: string[]; tag: Tagger; pending?: boolean }[] = [
     match: ['duotts'],
     tag: (url) => appendParam(url, 'ref', AFFILIATE_IDS.duottsRef),
   },
+  // Getest op 2026-12-02 via de openbare GoAffPro-lookup (api2.goaffpro.com/shop):
+  // ENGWE, VTUVIA, Walfisk en Eunorau herkennen onze code. SAMEBIKE en DYU niet,
+  // dus die links blijven schoon en tellen niet als betaald tot er een code is
+  // voor de VS-winkel (research/affiliate-funnel-audit.md, paragraaf 2.4).
   {
+    // us.samebike.com draait geen GoAffPro; de code hoort bij de EU-winkel.
     match: ['samebike', 'same-bike', 'same bikes'],
     tag: (url) => appendParam(url, 'ref', AFFILIATE_IDS.samebikeRef),
+    pending: true,
   },
   {
+    // us.dyucycle.com: "Affiliate not found" voor deze code.
     match: ['dyu', 'dyucycle'],
     tag: (url) => appendParam(url, 'ref', AFFILIATE_IDS.dyuRef),
+    pending: true,
   },
   {
     match: ['vtuvia', 'vtuviaebike'],
@@ -164,6 +172,34 @@ function withAffiliateTag(urlStr: string | null | undefined, brand?: string): st
 }
 
 /**
+ * SubID per click, so a sale in a network dashboard can be traced back to the
+ * channel and the button (GROEIPLAN-2026-12.md, Spoor 0). Each network has its
+ * own parameter; it is chosen from the tracking link's host, never from the
+ * `affiliate_network` column (that column says what we applied for, not what is
+ * live). Direct ref codes (GoAffPro) get no subID: not verified that it works.
+ * Max 50 characters (Awin's documented clickref length).
+ */
+const SUBID_PARAMS: { host: RegExp; param: string }[] = [
+  { host: /(^|\.)awin1\.com$/, param: 'clickref' },
+  // Impact tracking domains (vanity hosts on sjv.io, pxf.io and friends).
+  { host: /(^|\.)(sjv\.io|pxf\.io|7eer\.net|ojrq\.net|evyy\.net|i\d+\.net|r3vg\.net|impactradius\.com)$/, param: 'subId1' },
+  { host: /(^|\.)avantlink\.com$/, param: 'ctc' },
+  { host: /(^|\.)linksynergy\.com$/, param: 'u1' },
+];
+
+export function withSubId(trackingUrl: string, subId: string): string {
+  try {
+    const url = new URL(trackingUrl);
+    const hit = SUBID_PARAMS.find((p) => p.host.test(url.hostname));
+    if (!hit) return trackingUrl;
+    url.searchParams.set(hit.param, subId.slice(0, 50));
+    return url.toString();
+  } catch {
+    return trackingUrl;
+  }
+}
+
+/**
  * Rider height is stored in inches, but some scraped rows (ENGWE, 2026-11)
  * hold centimeters (152 to 198). No adult rider is over 96 inches tall, so a
  * value above 96 is centimeters: convert it instead of telling a 5'10" rider
@@ -177,6 +213,8 @@ function riderHeightInches(v: unknown): number | undefined {
 
 export function mapRowToEBike(row: Record<string, unknown>): EBike {
   const brand = row.brand as string;
+  const rawUrl = (row.affiliate_url as string) || '';
+  const affiliateUrl = withAffiliateTag(rawUrl, brand);
   return {
     id: row.id as string,
     slug: row.slug as string,
@@ -217,7 +255,10 @@ export function mapRowToEBike(row: Record<string, unknown>): EBike {
     scoreComfort: Number(row.score_comfort ?? 0),
     scoreBuildQuality: Number(row.score_build_quality ?? 0),
     scoreVersatility: Number(row.score_versatility ?? 0),
-    affiliateUrl: withAffiliateTag(row.affiliate_url as string, brand),
+    affiliateUrl,
+    // True only when a live code or tracking link was added: the honest answer
+    // to "can this click earn money", unlike affiliateNetwork.
+    affiliateTagged: !!rawUrl && affiliateUrl !== rawUrl,
     testRideUrl: withAffiliateTag(row.test_ride_url as string, brand),
     bikeClass: row.bike_class as EBike['bikeClass'],
     hasThrottle: row.has_throttle as boolean,

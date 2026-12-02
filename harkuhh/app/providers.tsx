@@ -3,6 +3,7 @@
 import posthog from "posthog-js";
 import { PostHogProvider as PHProvider } from "posthog-js/react";
 import { useEffect } from "react";
+import { rememberChannel } from "@/lib/channel";
 
 /**
  * PostHog analytics provider (EU region).
@@ -15,6 +16,8 @@ import { useEffect } from "react";
  */
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    // Remember where this visit came from (mail, video, search) for /go/ subIDs.
+    rememberChannel();
     // Only track in production, so local dev / localhost visits never pollute
     // the analytics data.
     if (process.env.NODE_ENV !== "production") return;

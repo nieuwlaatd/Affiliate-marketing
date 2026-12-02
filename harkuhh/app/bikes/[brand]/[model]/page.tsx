@@ -8,6 +8,7 @@ import ProfileChecks from '@/components/ProfileChecks';
 import { STATES } from '@/lib/state-data';
 import type { StateRule } from '@/lib/ride';
 import AffiliateLink from '@/components/AffiliateLink';
+import DealerLink from '@/components/DealerLink';
 import SaveButton from '@/components/SaveButton';
 import { Icon, RouteBike } from '@/components/Icon';
 import CompareButton from '@/components/CompareButton';
@@ -226,7 +227,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
             {available ? (
               <div className="mt-8 flex flex-col gap-3">
                 <div className="flex flex-wrap gap-2.5">
-                  <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="check_price" source="bike_page" className="cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--cta)] px-6 font-bold text-[var(--cta-ink)]">
+                  <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} tagged={bike.affiliateTagged} cta="check_price" source="bike_page" className="cta-primary inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--cta)] px-6 font-bold text-[var(--cta-ink)]">
                     Check price at {bike.brand}
                     <Icon name="external" size={18} />
                   </AffiliateLink>
@@ -246,7 +247,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
                   See available {bike.brand} e-bikes
                   <Icon name="arrow-right" size={18} />
                 </Link>
-                <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} cta="official_site" source="bike_page" className="press inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-6 font-semibold hover:bg-[var(--surface)]">
+                <AffiliateLink href={bike.affiliateUrl} brand={bike.brand} model={bike.model} slug={bike.slug} price={bike.price} network={bike.affiliateNetwork} tagged={bike.affiliateTagged} cta="official_site" source="bike_page" className="press inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] px-6 font-semibold hover:bg-[var(--surface)]">
                   Check availability at {bike.brand}
                   <Icon name="external" size={18} />
                 </AffiliateLink>
@@ -265,7 +266,7 @@ export default async function ProductPage({ params }: { params: Promise<{ brand:
                         {line.href && (
                           <>
                             {' '}
-                            <a href={line.href} target="_blank" rel="noopener nofollow" className="link-signal font-semibold">Find a shop</a>
+                            <DealerLink href={line.href} brand={bike.brand} slug={bike.slug} source="bike_page_where_to_buy" className="link-signal font-semibold">Find a shop</DealerLink>
                           </>
                         )}
                       </span>

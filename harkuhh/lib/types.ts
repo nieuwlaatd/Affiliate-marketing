@@ -121,6 +121,8 @@ export interface EBike {
   scoreVersatility: number;
 
   affiliateUrl: string;
+  /** True when affiliateUrl carries a live code or tracking link (see ebike-data.ts). */
+  affiliateTagged?: boolean;
   testRideUrl: string;
 
   // US-specific fields

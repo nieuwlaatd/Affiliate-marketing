@@ -2,6 +2,8 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { Store, STORES, getUniqueCountries, getUniqueBrands } from '@/lib/store-data';
+import { trackDealerClick } from '@/lib/analytics';
+import { currentChannel } from '@/lib/channel';
 
 const TYPE_LABELS: Record<string, string> = {
   sales: 'Sales',
@@ -96,6 +98,7 @@ function StoreDetail({ store, onClose }: { store: Store; onClose: () => void }) 
             href={store.website}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackDealerClick({ brand: store.brands[0], source: 'store_map', channel: currentChannel() })}
             className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-bold border transition-all"
             style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
           >
