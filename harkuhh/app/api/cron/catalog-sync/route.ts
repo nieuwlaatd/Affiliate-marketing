@@ -28,6 +28,14 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: 'server' }, { status: 500 });
   }
 
+  // Eén regel per run in de Vercel-logs, zodat de uitkomst ook zonder mail na te kijken is.
+  console.log(
+    `catalog-sync: ${dry ? 'dry run' : report.blocked ? `blocked (${report.blocked})` : 'applied'}, checked ${report.checked} of ${report.bikes} bikes, ` +
+      `${report.changes.length} changes, ${report.flagged.length} flagged, ${report.skipped.length} stores skipped` +
+      (report.skipped.length ? `: ${report.skipped.map((s) => `${s.host} (${s.bikes}, ${s.why})`).join('; ')}` : ''),
+  );
+  for (const c of [...report.changes, ...report.flagged]) console.log(`catalog-sync: ${describeChange(c)}`);
+
   // Seintje naar de beheerder als er iets veranderd of gemeld is (no-op zonder Brevo of ADMIN_EMAIL).
   const admin = process.env.ADMIN_EMAIL;
   if (admin && !dry && (report.changes.length || report.flagged.length || report.blocked)) {
