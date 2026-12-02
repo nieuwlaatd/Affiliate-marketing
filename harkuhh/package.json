@@ -11,6 +11,7 @@
     "gsc:index": "tsx scripts/gsc-index-check.ts",
     "posthog": "tsx scripts/posthog-insights.ts",
     "catalog:snapshot": "tsx scripts/catalog-snapshot.ts",
+    "catalog:sync": "tsx scripts/catalog-sync.ts",
     "indexnow": "tsx scripts/indexnow.ts",
     "owner-notes": "tsx scripts/owner-notes.ts"
   },

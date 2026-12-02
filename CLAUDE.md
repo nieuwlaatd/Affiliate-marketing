@@ -17,6 +17,7 @@ EBike key fields: brand, model, slug, price, priceCategory, motorType, frameType
 
 - Blog post -> `lib/blog-data.ts` POSTS array
 - Add/edit bike -> Supabase `ebikes`, then `npm run catalog:snapshot` (refreshes `data/catalog-snapshot.json`, the build fallback)
+- Stock and price -> automatic since 2026-12-02: `lib/catalog-sync.ts`, daily Vercel cron `app/api/cron/catalog-sync` (13:00 UTC, needs `CRON_SECRET`), by hand `npm run catalog:sync` (dry run) or `-- --apply`. Shopify stores only, always with `?country=US`; every change is logged in the table `catalog_sync_log`. It only re-enables bikes it switched off itself. It changes `available` and `price`, nothing else: no new bikes, no pages. Owner reports, price alerts and click logging: `lib/owner-reports.ts`, `lib/owner-notes.ts`, `lib/price-alerts.ts`, `app/go/[slug]`
 - Styling -> Tailwind classes in the component TSX, built from the blocks in `harkuhh/DESIGN.md` section 7
 - New block, icon or motion -> add it to `DESIGN.md`, `app/brand/` and (motion) `globals.css` in the same change
 - New page -> `app/` per App Router conventions (Next 16 docs)
