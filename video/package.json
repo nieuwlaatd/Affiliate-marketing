@@ -1,0 +1,21 @@
+{
+  "name": "bbfm-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BestBikeForMe data-motion video's in de stijl The Inspection (Remotion).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:demo": "remotion render src/index.ts ClaimVsChecked out/claim-demo.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.529",
+    "@remotion/google-fonts": "4.0.529",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.529"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

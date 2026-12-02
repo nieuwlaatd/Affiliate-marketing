@@ -1,0 +1,863 @@
+[
+ {
+  "slug": "samebike-cy20-pro",
+  "brand": "SAMEBIKE",
+  "model": "CY20 Pro",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "cy20-pro-portable-commuter-electric-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 679,
+  "currency": "EUR",
+  "catalogPrice": 759,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/cy20-pro-portable-commuter-electric-bike"
+ },
+ {
+  "slug": "samebike-20lvxd30-ii",
+  "brand": "SAMEBIKE",
+  "model": "20LVXD30-II",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "samebike-20lvxd30-ii-electric-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 649,
+  "currency": "EUR",
+  "catalogPrice": 699,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/samebike-20lvxd30-ii-electric-bike"
+ },
+ {
+  "slug": "samebike-cy20",
+  "brand": "SAMEBIKE",
+  "model": "CY20",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "cy20-portable-commuter-electric-bike",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 559,
+  "currency": "USD",
+  "catalogPrice": 699,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://us.samebike.com/products/cy20-portable-commuter-electric-bike"
+ },
+ {
+  "slug": "engwe-y400",
+  "brand": "ENGWE",
+  "model": "Y400",
+  "link": {
+   "host": "www.engwe-bikes.com",
+   "handle": "engwe-y400",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 599,
+  "currency": "USD",
+  "catalogPrice": 599,
+  "payloadOnPageLb": 264,
+  "catalogPayloadLb": 265,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://us.engwe.com/products/engwe-y400"
+ },
+ {
+  "slug": "engwe-y600",
+  "brand": "ENGWE",
+  "model": "Y600",
+  "link": {
+   "host": "www.engwe-bikes.com",
+   "handle": "engwe-y600",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 699,
+  "currency": "USD",
+  "catalogPrice": 699,
+  "payloadOnPageLb": 264,
+  "catalogPayloadLb": 265,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://us.engwe.com/products/engwe-y600"
+ },
+ {
+  "slug": "engwe-ease-2-pro",
+  "brand": "ENGWE",
+  "model": "EASE 2 PRO",
+  "link": {
+   "host": "www.engwe-bikes.com",
+   "handle": "engwe-ease-2-pro",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 999,
+  "currency": "USD",
+  "catalogPrice": 999,
+  "payloadOnPageLb": 264,
+  "catalogPayloadLb": 265,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://us.engwe.com/products/engwe-ease-2-pro"
+ },
+ {
+  "slug": "engwe-l16",
+  "brand": "ENGWE",
+  "model": "L16",
+  "link": {
+   "host": "www.engwe-bikes.com",
+   "handle": "engwe-l16",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 649,
+  "currency": "USD",
+  "catalogPrice": 849,
+  "payloadOnPageLb": 264,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://us.engwe.com/products/engwe-l16"
+ },
+ {
+  "slug": "samebike-lo26-plus",
+  "brand": "SAMEBIKE",
+  "model": "LO26 Plus",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "lo26-plus",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 1029,
+  "currency": "EUR",
+  "catalogPrice": 999,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/lo26-plus"
+ },
+ {
+  "slug": "heybike-mars-2-5",
+  "brand": "Heybike",
+  "model": "Mars 2.5",
+  "link": {
+   "host": "www.heybike.com",
+   "handle": "mars-2-5",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 899,
+  "currency": "USD",
+  "catalogPrice": 899,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "ul2849-claimed",
+  "ulEvidence": "hip Within 2 business days TUV Certified In accordance with UL 2849 14-Day Free Trial Buy with confidence 2-Year Warranty Learn More About W",
+  "otherMarks": null,
+  "sourceUrl": "https://www.heybike.com/products/mars-2-5"
+ },
+ {
+  "slug": "duotts-c29",
+  "brand": "DUOTTS",
+  "model": "C29",
+  "link": {
+   "host": "duotts.com",
+   "handle": "c29",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 789,
+  "currency": "EUR",
+  "catalogPrice": 799,
+  "payloadOnPageLb": 331,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://duotts.com/products/c29"
+ },
+ {
+  "slug": "duotts-duotts-c29lite-electric-bike",
+  "brand": "DUOTTS",
+  "model": "C29 Lite",
+  "link": {
+   "host": "duotts.com",
+   "handle": "duotts-c29lite-electric-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 629,
+  "currency": "EUR",
+  "catalogPrice": 729,
+  "payloadOnPageLb": 331,
+  "catalogPayloadLb": 286,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://duotts.com/products/duotts-c29lite-electric-bike"
+ },
+ {
+  "slug": "dyu-a5",
+  "brand": "DYU",
+  "model": "A5",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "dyu-a5-14inch-folding-electric-bike",
+   "status": "dead-404"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": null,
+  "currency": null,
+  "catalogPrice": 519,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": null
+ },
+ {
+  "slug": "samebike-c05-pro",
+  "brand": "SAMEBIKE",
+  "model": "C05 Pro",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "c05-pro-foldable-fat-tire-ebike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 879,
+  "currency": "EUR",
+  "catalogPrice": 859,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/c05-pro-foldable-fat-tire-ebike"
+ },
+ {
+  "slug": "dyu-a1f-pro",
+  "brand": "DYU",
+  "model": "A1F Pro",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "a1f-ebike",
+   "status": "dead-404"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": null,
+  "currency": null,
+  "catalogPrice": 429,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": null
+ },
+ {
+  "slug": "dyu-m20",
+  "brand": "DYU",
+  "model": "M20",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "dyu-m20-all-terrain-long-range-electric-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 899,
+  "currency": "EUR",
+  "catalogPrice": 899,
+  "payloadOnPageLb": 265,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://dyucycle.com/products/dyu-m20-all-terrain-long-range-electric-bike"
+ },
+ {
+  "slug": "dyu-d3f",
+  "brand": "DYU",
+  "model": "D3F",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "dyu-small-electric-bike-d3f",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 479,
+  "currency": "USD",
+  "catalogPrice": 499,
+  "payloadOnPageLb": 265,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://us.dyucycle.com/products/dyu-small-electric-bike-d3f"
+ },
+ {
+  "slug": "ride1up-portola-02",
+  "brand": "Ride1Up",
+  "model": "Portola 02",
+  "link": {
+   "host": "ride1up.com",
+   "handle": "product/portola-02",
+   "status": "ok-not-shopify"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": null,
+  "currency": null,
+  "catalogPrice": 795,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 342,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": null,
+  "note": "Not a dead link: WooCommerce store uses /product/. Not part of the Shopify checks."
+ },
+ {
+  "slug": "dyu-c9",
+  "brand": "DYU",
+  "model": "C9",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "dyu-c9-20-inch-long-range-ebike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 899,
+  "currency": "EUR",
+  "catalogPrice": 899,
+  "payloadOnPageLb": 265,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://dyucycle.com/products/dyu-c9-20-inch-long-range-ebike"
+ },
+ {
+  "slug": "samebike-lotdm200-ii",
+  "brand": "SAMEBIKE",
+  "model": "LOTDM200-II",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "lotdm200-ii-step-through-ebike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 909,
+  "currency": "EUR",
+  "catalogPrice": 899,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/lotdm200-ii-step-through-ebike"
+ },
+ {
+  "slug": "samebike-rs-a02-pro",
+  "brand": "SAMEBIKE",
+  "model": "RS-A02 Pro",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "rs-a02-pro-fat-tire-off-road-e-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 979,
+  "currency": "EUR",
+  "catalogPrice": 959,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/rs-a02-pro-fat-tire-off-road-e-bike"
+ },
+ {
+  "slug": "dyu-c2-16-inch-full-folding-electric-bike",
+  "brand": "DYU",
+  "model": "C2",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "dyu-c2-16-inch-full-folding-electric-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 549,
+  "currency": "EUR",
+  "catalogPrice": 549,
+  "payloadOnPageLb": 265,
+  "catalogPayloadLb": 265,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://dyucycle.com/products/dyu-c2-16-inch-full-folding-electric-bike"
+ },
+ {
+  "slug": "dyu-c5-27-5-inch-city-electric-bike",
+  "brand": "DYU",
+  "model": "C5",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "dyu-c5-27-5-inch-city-electric-bike",
+   "status": "dead-404"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": null,
+  "currency": null,
+  "catalogPrice": 799,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 265,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": null
+ },
+ {
+  "slug": "dyu-t1",
+  "brand": "DYU",
+  "model": "T1",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "dyu-t1-pedal-assist-torque-sensor-electric-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 699,
+  "currency": "EUR",
+  "catalogPrice": 699,
+  "payloadOnPageLb": 265,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://dyucycle.com/products/dyu-t1-pedal-assist-torque-sensor-electric-bike"
+ },
+ {
+  "slug": "samebike-lo26-ii-yd",
+  "brand": "SAMEBIKE",
+  "model": "LO26-II-YD",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "samebike-lo26-ii-electric-mountain-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 919,
+  "currency": "EUR",
+  "catalogPrice": 899,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/samebike-lo26-ii-electric-mountain-bike"
+ },
+ {
+  "slug": "dyu-c6-26-inch-city-electric-bike",
+  "brand": "DYU",
+  "model": "C6",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "c6-26-inch-city-electric-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 629,
+  "currency": "EUR",
+  "catalogPrice": 819,
+  "payloadOnPageLb": 265,
+  "catalogPayloadLb": 265,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://dyucycle.com/products/c6-26-inch-city-electric-bike"
+ },
+ {
+  "slug": "dyu-stroll-1",
+  "brand": "DYU",
+  "model": "Stroll 1",
+  "link": {
+   "host": "dyucycle.com",
+   "handle": "dyu-stroll-1-700c-city-electric-bike",
+   "status": "dead-404"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": null,
+  "currency": null,
+  "catalogPrice": 999,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 264,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": null
+ },
+ {
+  "slug": "fiido-d3-pro",
+  "brand": "Fiido",
+  "model": "D3 Pro",
+  "link": {
+   "host": "fiido.com",
+   "handle": "fiido-d3-pro-mini-electric-bike",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 549,
+  "currency": "USD",
+  "catalogPrice": 549,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 265,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://fiido.com/products/fiido-d3-pro-mini-electric-bike"
+ },
+ {
+  "slug": "samebike-sy26-ii",
+  "brand": "SAMEBIKE",
+  "model": "SY26-II",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "sy26-ii-commuter-electric-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 639,
+  "currency": "EUR",
+  "catalogPrice": 699,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/sy26-ii-commuter-electric-bike"
+ },
+ {
+  "slug": "samebike-xd26-ii",
+  "brand": "SAMEBIKE",
+  "model": "XD26-II",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "samebike-xd26-urban-electric-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 879,
+  "currency": "EUR",
+  "catalogPrice": 859,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/samebike-xd26-urban-electric-bike"
+ },
+ {
+  "slug": "samebike-rs-a07",
+  "brand": "SAMEBIKE",
+  "model": "RS-A07",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "rs-a07-powerful-city-leisure-ebike",
+   "status": "dead-404"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": null,
+  "currency": null,
+  "catalogPrice": 899,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": null
+ },
+ {
+  "slug": "samebike-ebe2",
+  "brand": "SAMEBIKE",
+  "model": "EBE2",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "ebe2-mountain-ebike-with-torque-sensor",
+   "status": "dead-404"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": null,
+  "currency": null,
+  "catalogPrice": 619,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": null
+ },
+ {
+  "slug": "samebike-rs-a01-pro",
+  "brand": "SAMEBIKE",
+  "model": "RS-A01 Pro",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "rs-a01-pro-t-urban-ebike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 679,
+  "currency": "EUR",
+  "catalogPrice": 759,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/rs-a01-pro-t-urban-ebike"
+ },
+ {
+  "slug": "samebike-rs-a01-men",
+  "brand": "SAMEBIKE",
+  "model": "RS-A01 MEN",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "rsa01-men-electric-commuter-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 679,
+  "currency": "EUR",
+  "catalogPrice": 759,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/rsa01-men-electric-commuter-bike"
+ },
+ {
+  "slug": "samebike-rs-a01-plus",
+  "brand": "SAMEBIKE",
+  "model": "RS-A01 Plus",
+  "link": {
+   "host": "www.samebike.com",
+   "handle": "rs-a01-plus-electric-city-bike",
+   "status": "eu-store"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 999,
+  "currency": "EUR",
+  "catalogPrice": 999,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.samebike.com/products/rs-a01-plus-electric-city-bike"
+ },
+ {
+  "slug": "walfisk-walfisk-26-fat-tire-bafang-750w-powerful-brushless-motor-22-5ah-large-ca",
+  "brand": "Walfisk",
+  "model": "WF26",
+  "link": {
+   "host": "walfiskebike.com",
+   "handle": "walfisk-26-fat-tire-bafang-750w-powerful-brushless-motor-22-5ah-large-capacity-battery-wf26",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 999,
+  "currency": "USD",
+  "catalogPrice": 999,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 330,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://walfiskebike.com/products/walfisk-26-fat-tire-bafang-750w-powerful-brushless-motor-22-5ah-large-capacity-battery-wf26"
+ },
+ {
+  "slug": "engwe-t14",
+  "brand": "ENGWE",
+  "model": "T14",
+  "link": {
+   "host": "www.engwe.com",
+   "handle": "engwe-t14",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 599,
+  "currency": "USD",
+  "catalogPrice": 650,
+  "payloadOnPageLb": 220,
+  "catalogPayloadLb": 220,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": null,
+  "sourceUrl": "https://www.engwe.com/products/engwe-t14"
+ },
+ {
+  "slug": "engwe-ep-2-3-0-boost",
+  "brand": "ENGWE",
+  "model": "EP-2 3.0 Boost",
+  "link": {
+   "host": "www.engwe.com",
+   "handle": "engwe-ep-2-3-0-boost",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 1299,
+  "currency": "USD",
+  "catalogPrice": 999,
+  "payloadOnPageLb": 330,
+  "catalogPayloadLb": 331,
+  "ulClaim": "none-on-page",
+  "ulEvidence": null,
+  "otherMarks": "PAS 1) 100 km(PAS 3) 80 km(PAS 5) Fold Yes Certification CE EN15194 by TUV certification Frameset Frame Style Foldable Frame Frame Material",
+  "sourceUrl": "https://www.engwe.com/products/engwe-ep-2-3-0-boost"
+ },
+ {
+  "slug": "lectric-xp4-500",
+  "brand": "Lectric",
+  "model": "XP4 500",
+  "link": {
+   "host": "lectricebikes.com",
+   "handle": "xp-black",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 999,
+  "currency": "USD",
+  "catalogPrice": 999,
+  "payloadOnPageLb": 330,
+  "catalogPayloadLb": 330,
+  "ulClaim": "ul2849-claimed",
+  "ulEvidence": "uantity for XP4 Tempest Grey eBike Add to cart Certified to UL 2849 One-year warranty Free Shipping Questions? Give us a call at (602) 715-0",
+  "otherMarks": null,
+  "sourceUrl": "https://lectricebikes.com/products/xp-black"
+ },
+ {
+  "slug": "lectric-xp4-500-step-thru",
+  "brand": "Lectric",
+  "model": "XP4 500 Step-Thru",
+  "link": {
+   "host": "lectricebikes.com",
+   "handle": "xp-step-thru-white",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 999,
+  "currency": "USD",
+  "catalogPrice": 999,
+  "payloadOnPageLb": 330,
+  "catalogPayloadLb": 330,
+  "ulClaim": "ul2849-claimed",
+  "ulEvidence": "XP4 Step-Thru Stratus White eBike Add to cart Certified to UL 2849 One-year warranty Free Shipping Questions? Give us a call at (602) 715-0",
+  "otherMarks": null,
+  "sourceUrl": "https://lectricebikes.com/products/xp-step-thru-white"
+ },
+ {
+  "slug": "lectric-xp-lite3",
+  "brand": "Lectric",
+  "model": "XP Lite3",
+  "link": {
+   "host": "lectricebikes.com",
+   "handle": "xp-lite-white-ebike",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 799,
+  "currency": "USD",
+  "catalogPrice": 799,
+  "payloadOnPageLb": 275,
+  "catalogPayloadLb": 275,
+  "ulClaim": "ul2849-claimed",
+  "ulEvidence": "ty for XP Lite3 Arctic White eBike Add to cart Certified to UL 2849 One-year warranty Free Shipping Questions? Give us a call at (602) 715-0",
+  "otherMarks": null,
+  "sourceUrl": "https://lectricebikes.com/products/xp-lite-white-ebike"
+ },
+ {
+  "slug": "lectric-xp-lite2",
+  "brand": "Lectric",
+  "model": "XP Lite2",
+  "link": {
+   "host": "lectricebikes.com",
+   "handle": "xp-lite-arctic-white",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 749,
+  "currency": "USD",
+  "catalogPrice": 749,
+  "payloadOnPageLb": 275,
+  "catalogPayloadLb": 275,
+  "ulClaim": "ul2849-claimed",
+  "ulEvidence": "ntity for XP Lite2 Arctic White eBike Sold out Certified to UL 2849 One-year warranty Free Shipping Questions? Give us a call at (602) 715-0",
+  "otherMarks": null,
+  "sourceUrl": "https://lectricebikes.com/products/xp-lite-arctic-white"
+ },
+ {
+  "slug": "heybike-ranger-s-2-0",
+  "brand": "Heybike",
+  "model": "Ranger S 2.0",
+  "link": {
+   "host": "www.heybike.com",
+   "handle": "ranger-s-2-0",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 899,
+  "currency": "USD",
+  "catalogPrice": 899,
+  "payloadOnPageLb": null,
+  "catalogPayloadLb": 400,
+  "ulClaim": "ul2849-claimed",
+  "ulEvidence": "hip Within 2 business days TUV Certified In accordance with UL 2849 14-Day Free Trial Buy with confidence 2-Year Warranty Learn More About W",
+  "otherMarks": null,
+  "sourceUrl": "https://www.heybike.com/products/ranger-s-2-0"
+ },
+ {
+  "slug": "heybike-mars-3-0",
+  "brand": "Heybike",
+  "model": "Mars 3.0",
+  "link": {
+   "host": "www.heybike.com",
+   "handle": "mars-3-0",
+   "status": "ok"
+  },
+  "checkedAt": "2026-11-30",
+  "livePrice": 999,
+  "currency": "USD",
+  "catalogPrice": 999,
+  "payloadOnPageLb": 440,
+  "catalogPayloadLb": 440,
+  "ulClaim": "ul2849-claimed",
+  "ulEvidence": "hip Within 2 business days TUV Certified In accordance with UL 2849 14-Day Free Trial Buy with confidence 2-Year Warranty Learn More About W",
+  "otherMarks": null,
+  "sourceUrl": "https://www.heybike.com/products/mars-3-0"
+ }
+]

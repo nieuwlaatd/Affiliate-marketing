@@ -1,0 +1,21 @@
+{
+  "sample": true,
+  "topic": "Range",
+  "hook": "The box says 60 miles.",
+  "hookSub": "Read the fine print first.",
+  "claimLabel": "THE BOX SAYS",
+  "claimValue": 60,
+  "claimSource": "brand spec page (placeholder)",
+  "claimFinePrint": "Tested with a 165 lb rider on flat ground at the lowest assist level. (placeholder)",
+  "checkedLabel": "OWNERS GET",
+  "checkedValue": 31,
+  "checkedSource": "[X] Owner Reports, average rider [Y] lb (placeholder)",
+  "unit": "mi",
+  "verdict": "worth-knowing",
+  "verdictLine": "Fine for short rides. Plan on about half the claim.",
+  "reward": "Heavier rider or hills? Plan on far less than the box.",
+  "cta": "Get your 3-bike shortlist in 60 seconds",
+  "url": "bestbikeforme.com/fit-check",
+  "voiceover": "",
+  "seconds": { "hook": 5, "data": 9, "reward": 4, "cta": 4 }
+}
