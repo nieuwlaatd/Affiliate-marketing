@@ -1,16 +1,17 @@
 import { NextResponse } from 'next/server';
 import { sendEmail } from '@/lib/brevo';
-import { adminDb, confirmationEmail, fetchPrices, isMissingTable, SITE_URL } from '@/lib/price-alerts';
+import { adminDb, confirmationEmail, fetchPrices, isMissingTable, shortlistEmail, SITE_URL } from '@/lib/price-alerts';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
  * Turn on (or update) price-drop alerts for the visitor's saved bikes.
- * Body: { email, slugs[] }. Prices are taken from the catalog, never from the
- * browser. Returns 503 until supabase/price_alerts.sql has been run.
+ * Body: { email, slugs[], source? }. Prices are taken from the catalog, never
+ * from the browser. source "fitcheck" sends the shortlist email instead of the
+ * plain confirmation. Returns 503 until supabase/price_alerts.sql has been run.
  */
 export async function POST(req: Request) {
-  let body: { email?: unknown; slugs?: unknown };
+  let body: { email?: unknown; slugs?: unknown; source?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -46,7 +47,9 @@ export async function POST(req: Request) {
   if (error) return NextResponse.json({ error: 'server' }, { status: 500 });
 
   const unsubscribeUrl = `${SITE_URL}/api/price-alerts/unsubscribe?token=${token}`;
-  const mail = confirmationEmail([...prices.values()], unsubscribeUrl);
+  // Keep the shortlist in Fit Check order (best fit first), not database order.
+  const bikes = slugs.map((s) => prices.get(s)).filter((p): p is NonNullable<typeof p> => !!p);
+  const mail = body.source === 'fitcheck' ? shortlistEmail(bikes, unsubscribeUrl) : confirmationEmail(bikes, unsubscribeUrl);
   try {
     await sendEmail({ to: [{ email }], subject: mail.subject, htmlContent: mail.html });
   } catch {

@@ -10,7 +10,9 @@
     "gsc": "tsx scripts/gsc-insights.ts",
     "gsc:index": "tsx scripts/gsc-index-check.ts",
     "posthog": "tsx scripts/posthog-insights.ts",
-    "catalog:snapshot": "tsx scripts/catalog-snapshot.ts"
+    "catalog:snapshot": "tsx scripts/catalog-snapshot.ts",
+    "indexnow": "tsx scripts/indexnow.ts",
+    "owner-notes": "tsx scripts/owner-notes.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.9.0",

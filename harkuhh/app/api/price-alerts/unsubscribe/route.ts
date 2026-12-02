@@ -1,4 +1,4 @@
-import { adminDb } from '@/lib/price-alerts';
+import { adminDb, isMissingTable } from '@/lib/price-alerts';
 
 function page(title: string, body: string, status = 200) {
   return new Response(
@@ -16,6 +16,10 @@ export async function GET(req: Request) {
   const db = adminDb();
   if (!db) return page('Please try again', 'We could not reach our database. Please try the link again in a few minutes.', 503);
   const { error } = await db.from('price_alerts').delete().eq('token', token);
-  if (error) return page('Please try again', 'Something went wrong on our side. Please try the link again in a few minutes.', 500);
-  return page("You're unsubscribed", 'You will not get any more price-drop alerts from us. Your saved bikes stay saved in your browser.');
+  // Dezelfde link staat in Owner Notes: daar is het token de notify_token van een Owner Report.
+  const notes = await db.from('owner_reports').update({ notify_results: false }).eq('notify_token', token);
+  if (error || (notes.error && !isMissingTable(notes.error))) {
+    return page('Please try again', 'Something went wrong on our side. Please try the link again in a few minutes.', 500);
+  }
+  return page("You're unsubscribed", 'You will not get any more price-drop alerts or Owner Notes from us. Your saved bikes stay saved in your browser.');
 }
