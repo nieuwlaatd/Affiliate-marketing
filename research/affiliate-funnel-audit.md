@@ -107,7 +107,7 @@ Methode: elke GoAffPro-winkel vraagt bij een bezoek met `?ref=` de code op via `
 
 Gevolg: van de 63 "betaalde" fietsen betalen er **51** aantoonbaar een herkende klik (ENGWE 12, Eunorau 25, VTUVIA 11, Walfisk 3). De 12 van SAMEBIKE en DYU niet. Echte dekking: **51 van 381 = 13,4%**, niet 16,5%. In de code staan SAMEBIKE en DYU sinds 2026-12-02 op `pending` (`lib/ebike-data.ts`), zodat `affiliateTagged` in PostHog klopt. "Herkend" bewijst dat de klik wordt geteld, niet dat het account uitbetaalt: dat blijft actie 6.1.1.
 
-Bijvangst: 10 van de 12 ENGWE-fietsen staan op 2026-12-02 in de winkel op "Out of stock" (LE20, E26, Engine Pro 2.0, X26, M20, EP-2 Pro, L20, T14, Y600, Y400 gemeten; alleen L16 en Ease 2 Pro zijn te koop). Dat zijn dus kliks naar een pagina waar niets te kopen valt.
+Bijvangst: 10 van de 12 ENGWE-fietsen staan op 2026-12-02 in de winkel op "Out of stock" (LE20, E26, Engine Pro 2.0, X26, M20, EP-2 Pro, L20, T14, Y600, Y400 gemeten; alleen L16 en Ease 2 Pro zijn te koop). Dat zijn dus kliks naar een pagina waar niets te kopen valt. Die 10 en de SAMEBIKE M20 (404) staan sinds 2026-12-02 op `available = false`. Daarmee is de stand: **41 van 370 leverbare fietsen (11,1%)** met een herkende code (ENGWE 2, Eunorau 25, VTUVIA 11, Walfisk 3).
 
 ---
 
