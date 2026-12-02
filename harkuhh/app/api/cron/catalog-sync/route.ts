@@ -30,7 +30,7 @@ export async function GET(req: Request) {
 
   // Eén regel per run in de Vercel-logs, zodat de uitkomst ook zonder mail na te kijken is.
   console.log(
-    `catalog-sync: ${dry ? 'dry run' : report.blocked ? `blocked (${report.blocked})` : 'applied'}, checked ${report.checked} of ${report.bikes} bikes, ` +
+    `catalog-sync: ${dry ? 'dry run' : report.blocked ? `blocked (${report.blocked})` : 'live run'}, checked ${report.checked} of ${report.bikes} bikes, ` +
       `${report.changes.length} changes, ${report.flagged.length} flagged, ${report.skipped.length} stores skipped` +
       (report.skipped.length ? `: ${report.skipped.map((s) => `${s.host} (${s.bikes}, ${s.why})`).join('; ')}` : ''),
   );
