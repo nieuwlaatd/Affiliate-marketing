@@ -4,8 +4,8 @@
  * the base filter unless the visitor switches it off (ride=off).
  */
 import type { EBike } from './types';
-import { budgetOf, type RideProfile, type StateRule } from './ride';
-import { scoreBike, type Check } from './fit';
+import type { RideProfile, StateRule } from './ride';
+import { passesRide, rankByFit, scoreBike, type Check } from './fit';
 import { BUY_CHANNELS, matchesChannel, reachableIn, type BuyChannel, type BuyInfo } from './buy';
 
 export type SortKey = 'fit' | 'price-asc' | 'price-desc' | 'range' | 'weight';
@@ -86,21 +86,20 @@ export function applyBrowse(
   const state = ride.state ? states.find((s) => s.abbr === ride.state) : undefined;
   // Waar de bezoeker woont, telt voor levering naar huis (Alaska en Hawaii).
   const homeState = f.useRide ? ride.state : undefined;
-  const band = f.useRide ? budgetOf(ride.budget) : undefined;
-  const maxPrice = f.maxPrice ?? (band && band.id !== 'unsure' ? band.max : undefined);
-  const needPayload = f.useRide && ride.weightLb ? ride.weightLb * 1.1 : undefined;
-  const frame = f.frame ?? (f.useRide && ride.frame && ride.frame !== 'any' ? ride.frame : undefined);
+  // Dezelfde harde regels als de Fit Check (lib/fit.ts passesRide): budget met ondergrens,
+  // payload met SAFETY_MARGIN, onbekend draagvermogen valt af als het gewicht bekend is.
+  // De eigen Browse-filters (frame, throttle, maxPrice) gaan voor de antwoorden uit de Fit Check.
   const throttle = f.throttle || (f.useRide && ride.throttle === 'yes');
+  const gateRide: RideProfile = {
+    ...(f.useRide ? { budget: ride.budget, weightLb: ride.weightLb } : {}),
+    frame: f.frame ?? (f.useRide ? ride.frame : undefined),
+    throttle: throttle ? 'yes' : undefined,
+  };
 
   const list = bikes.filter((b) => {
-    if (b.available === false || !b.price) return false;
-    if (maxPrice && b.price > maxPrice) return false;
-    if (needPayload && b.maxWeight && b.maxWeight < needPayload) return false;
+    if (!passesRide(b, gateRide, { maxPrice: f.maxPrice }).pass) return false;
     if (f.brands.length && !f.brands.includes(b.brand)) return false;
-    if (frame === 'step-through' && b.frameType !== 'step-through') return false;
-    if (frame === 'step-over' && b.frameType === 'step-through') return false;
     if (f.classes.length && (!b.bikeClass || !f.classes.includes(b.bikeClass))) return false;
-    if (throttle && !b.hasThrottle) return false;
     if (f.motor === 'mid-drive' && b.motorType !== 'mid-drive') return false;
     if (f.motor === 'hub' && b.motorType === 'mid-drive') return false;
     if (f.minRange && (b.rangePractical || 0) < f.minRange) return false;
@@ -113,8 +112,8 @@ export function applyBrowse(
 
   const rideForScore = f.useRide ? ride : {};
   const items = list.map((bike) => ({ bike, buy: buyMap[bike.brand], ...scoreBike(bike, rideForScore, f.useRide ? state : undefined) }));
-  const by: Record<SortKey, (a: BrowseItem, b: BrowseItem) => number> = {
-    fit: (a, b) => b.score - a.score,
+  if (f.sort === 'fit') return rankByFit(items); // zelfde volgorde als de Fit Check
+  const by: Record<Exclude<SortKey, 'fit'>, (a: BrowseItem, b: BrowseItem) => number> = {
     'price-asc': (a, b) => a.bike.price - b.bike.price,
     'price-desc': (a, b) => b.bike.price - a.bike.price,
     range: (a, b) => (b.bike.rangePractical || 0) - (a.bike.rangePractical || 0),

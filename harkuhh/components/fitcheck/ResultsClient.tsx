@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { EBike } from '@/lib/types';
+import type { BuyInfo } from '@/lib/buy';
 import { useRide } from '@/lib/ride-context';
 import { DISTANCES, isComplete, type RideProfile, type StateRule } from '@/lib/ride';
 import { matchBikes } from '@/lib/fit';
@@ -10,13 +11,15 @@ import { trackFitCheckRefined, trackFitCheckResults } from '@/lib/analytics';
 import RouteProgress from './RouteProgress';
 import ResultCard from './ResultCard';
 import CheckIcon from './CheckIcon';
+import ShortlistOptIn from './ShortlistOptIn';
+import RankedList from './RankedList';
 
 const selectClass =
   'min-h-11 rounded-[10px] border-2 border-[var(--border)] bg-[var(--card-bg)] px-3 text-[15px] text-[var(--foreground)]';
 
-export default function ResultsClient({ bikes, states }: { bikes: EBike[]; states: StateRule[] }) {
+export default function ResultsClient({ bikes, states, buyMap }: { bikes: EBike[]; states: StateRule[]; buyMap?: Record<string, BuyInfo> }) {
   const { ride, ready, setRide } = useRide();
-  const result = useMemo(() => matchBikes(bikes, ride, states), [bikes, ride, states]);
+  const result = useMemo(() => matchBikes(bikes, ride, states, 3, buyMap), [bikes, ride, states, buyMap]);
   const lastTracked = useRef('');
   // Komt de bezoeker net uit de Fit Check? Dan rijdt het fietsje van halte 3 naar de finish (peak-end).
   const [arriveFrom] = useState<number | undefined>(() => {
@@ -66,11 +69,20 @@ export default function ResultsClient({ bikes, states }: { bikes: EBike[]; state
 
       <div className="flex flex-col gap-2.5">
         <h1 className="font-display text-[clamp(48px,6vw,80px)]">
-          {result.matches.length === 3 ? '3 bikes that fit your ride' : result.matches.length > 0 ? 'Bikes that fit your ride' : 'No bike passed for these answers'}
+          {result.passed > 3
+            ? 'Your 3 best fits'
+            : result.matches.length === 3
+              ? '3 bikes that fit your ride'
+              : result.matches.length > 0
+                ? 'Bikes that fit your ride'
+                : 'No bike passed for these answers'}
         </h1>
         <p className="max-w-[680px] text-[17px] leading-relaxed">
           We checked {result.inBudget} bikes in your budget against your size and how you ride.{' '}
-          {result.passed} can carry you safely. Change anything below or in the left menu and this list updates.
+          {result.passed > result.matches.length
+            ? `${result.passed} passed. These ${result.matches.length} fit you best, and the other ${result.passed - result.matches.length} are ranked below them.`
+            : `${result.passed} passed.`}{' '}
+          Change anything below or in the left menu and this list updates.
         </p>
       </div>
 
@@ -138,6 +150,24 @@ export default function ResultsClient({ bikes, states }: { bikes: EBike[]; state
             <ResultCard key={m.bike.slug} match={m} rank={i + 1} distance={ride.distance} stateName={states.find((s) => s.abbr === ride.state)?.name} />
           ))}
         </div>
+      )}
+
+      {result.matches.length > 0 && (
+        <ShortlistOptIn key={result.matches.map((m) => m.bike.slug).join('|')} bikes={result.matches.map((m) => m.bike)} />
+      )}
+
+      <RankedList
+        key={JSON.stringify(ride)}
+        rest={result.ranked.slice(result.matches.length)}
+        total={result.passed}
+        start={result.matches.length + 1}
+      />
+
+      {result.inBudget > 0 && (
+        <p className="text-base leading-relaxed">
+          Want to filter further, by brand, motor or range?{' '}
+          <Link href="/bikes" className="link-signal font-semibold">See all bikes with your filters</Link>.
+        </p>
       )}
 
       {result.cheapestNote && (

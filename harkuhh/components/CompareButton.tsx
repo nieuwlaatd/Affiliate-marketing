@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useShortlist } from '@/lib/shortlist-context';
 import { trackBikeAddedToComparison } from '@/lib/analytics';
 import { haptic } from '@/lib/haptics';
@@ -17,19 +18,31 @@ export default function CompareButton({
   const inCompare = isInShortlist(bike.slug);
   const full = !inCompare && shortlist.length >= 3;
 
+  // Vol: geen grijze knop met alleen een tooltip (onzichtbaar op telefoons), maar zeggen
+  // waarom en waar je kunt wisselen.
+  if (full) {
+    return (
+      <Link
+        href="/compare"
+        className={`press inline-flex items-center gap-2 rounded-full border-2 border-[var(--asphalt)] bg-[var(--card-bg)] font-semibold text-[var(--foreground)] hover:bg-[var(--surface)] ${className}`}
+      >
+        Compare is full (3)
+        <Icon name="arrow-right" size={16} />
+      </Link>
+    );
+  }
+
   return (
     <button
       type="button"
       aria-pressed={inCompare}
-      disabled={full}
-      title={full ? 'You can compare up to 3 bikes' : undefined}
       onClick={(e) => {
         haptic('tap', e);
         if (inCompare) return removeFromShortlist(bike.slug);
         addToShortlist(bike);
         trackBikeAddedToComparison({ brand: bike.brand, model: bike.model, slug: bike.slug });
       }}
-      className={`press inline-flex items-center gap-2 rounded-full border-2 border-[var(--asphalt)] font-semibold disabled:opacity-40 ${
+      className={`press inline-flex items-center gap-2 rounded-full border-2 border-[var(--asphalt)] font-semibold ${
         inCompare ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] text-[var(--foreground)] hover:bg-[var(--surface)]'
       } ${className}`}
     >

@@ -88,7 +88,7 @@ export default function ResultCard({ match, rank, distance, stateName }: { match
             model={bike.model}
             slug={bike.slug}
             price={bike.price}
-            network={bike.affiliateNetwork}
+            network={bike.affiliateNetwork} tagged={bike.affiliateTagged}
             cta="check_price"
             source={`fitcheck_rank_${rank}`}
             // DESIGN.md 4A: alleen #1 krijgt de gele CTA; #2 en #3 dezelfde actie op niveau 2.

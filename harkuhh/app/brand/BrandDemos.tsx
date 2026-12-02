@@ -7,6 +7,7 @@ import RouteProgress from '@/components/fitcheck/RouteProgress';
 import RollingNumber from '@/components/RollingNumber';
 import AsyncLabel from '@/components/AsyncLabel';
 import UndoToast from '@/components/UndoToast';
+import ActionToast from '@/components/ActionToast';
 import { useDelayedPending } from '@/lib/use-delayed-pending';
 import { haptic, hapticsSupport } from '@/lib/haptics';
 import CheckIcon from '@/components/fitcheck/CheckIcon';
@@ -331,6 +332,61 @@ export function UndoDemo() {
   );
 }
 
+/** Save toast: zelfde ActionToast als SaveToast, maar met lokale state (raakt je echte lijst niet). */
+export function SaveToastDemo() {
+  const [saved, setSaved] = useState(false);
+  const [count, setCount] = useState(2);
+  const [toast, setToast] = useState<{ id: number; saved: boolean } | null>(null);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        aria-pressed={saved}
+        title={saved ? 'In your saved bikes. Click to remove.' : 'Save to your saved bikes'}
+        onClick={(e) => {
+          haptic('tap', e);
+          const next = !saved;
+          setSaved(next);
+          setCount((c) => c + (next ? 1 : -1));
+          setToast({ id: Date.now(), saved: next });
+        }}
+        className={`press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] px-5 text-[15px] font-semibold ${
+          saved ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] text-[var(--foreground)] hover:bg-[var(--surface)]'
+        }`}
+      >
+        <span className="icon-swap" data-on={saved || undefined}>
+          <Icon name="bookmark" size={18} className="swap-off" />
+          <Icon name="bookmark" size={18} className="swap-on" fill="currentColor" />
+        </span>
+        {saved ? 'Saved' : 'Save'}
+      </button>
+      {/* Saved count zoals in de telefoonheader (op asfalt). */}
+      <span className="inline-flex items-center rounded-full bg-[var(--asphalt)] p-1.5">
+        <span
+          aria-label={`Saved bikes: ${count}`}
+          className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full bg-[var(--asphalt-raised)] px-3 text-[15px] font-bold text-[var(--on-asphalt)]"
+        >
+          <Icon name="bookmark" size={18} fill={count ? 'currentColor' : 'none'} />
+          {count > 0 && <RollingNumber value={count} />}
+        </span>
+      </span>
+      {toast && (
+        <ActionToast
+          key={toast.id}
+          id={toast.id}
+          message={toast.saved ? 'Saved.' : 'Removed from saved bikes.'}
+          action={
+            toast.saved
+              ? { href: '/brand#blocks', label: `View saved bikes (${count})`, icon: 'bookmark' }
+              : { onClick: () => { setSaved(true); setCount((c) => c + 1); }, label: 'Undo', icon: 'undo' }
+          }
+          onDone={() => setToast(null)}
+        />
+      )}
+    </div>
+  );
+}
+
 /** Zelfde opmaak als CompareButton, met lokale state. */
 export function CompareToggleDemo() {
   const [on, setOn] = useState(false);
@@ -349,6 +405,42 @@ export function CompareToggleDemo() {
     </button>
   );
 }
+/* Ranked row (resultaten #4+): zelfde opbouw als RankedRow, met demo-knoppen die niets opslaan. */
+export function RankedRowDemo() {
+  const [saved, setSaved] = useState(false);
+  const [inCompare, setInCompare] = useState(false);
+  const pill = 'press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] px-4 text-[15px] font-semibold';
+  return (
+    <div className="grid grid-cols-[auto_auto_minmax(0,1fr)] gap-x-3 gap-y-2.5 rounded-[14px] border-2 border-[var(--border)] bg-[var(--card-bg)] p-3 sm:gap-x-4 sm:p-4">
+      <span className="font-display w-9 pt-0.5 text-[26px] leading-none sm:row-span-3 sm:w-12 sm:text-[32px]">#4</span>
+      <span className="h-[60px] w-[80px] rounded-[10px] bg-[var(--surface)] sm:row-span-3 sm:h-[84px] sm:w-[120px]" aria-hidden="true" />
+      <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3">
+        <div className="min-w-0">
+          <span className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Brand</span>
+          <p className="font-display text-[24px] leading-tight">Model name</p>
+        </div>
+        <span className="font-display text-[24px]">$1,499</span>
+      </div>
+      <ul className="col-span-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] sm:col-span-1 sm:col-start-3">
+        <li className="flex items-start gap-1.5"><CheckIcon status="ok" size={16} /><span><strong>Payload</strong> 300 lb</span></li>
+        <li className="flex items-start gap-1.5"><CheckIcon status="unknown" size={16} /><span><strong>Battery</strong> not verified</span></li>
+        <li className="text-[var(--muted)]">Real range about 40 mi</li>
+      </ul>
+      <div className="col-span-3 flex flex-wrap items-center gap-2 sm:col-span-1 sm:col-start-3">
+        <button type="button" aria-pressed={saved} onClick={(e) => { haptic('tap', e); setSaved((x) => !x); }} className={`${pill} ${saved ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] hover:bg-[var(--surface)]'}`}>
+          <Icon name="bookmark" size={18} fill={saved ? 'currentColor' : 'none'} />
+          {saved ? 'Saved' : 'Save'}
+        </button>
+        <button type="button" aria-pressed={inCompare} onClick={(e) => { haptic('tap', e); setInCompare((x) => !x); }} className={`${pill} ${inCompare ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] hover:bg-[var(--surface)]'}`}>
+          <Icon name={inCompare ? 'check' : 'plus'} size={16} />
+          {inCompare ? 'In compare' : 'Compare'}
+        </button>
+        <span className="link-signal inline-flex min-h-12 items-center px-1 text-[15px] font-semibold">Full profile</span>
+      </div>
+    </div>
+  );
+}
+
 /* Attention: dezelfde mini-view twee keer. Links geel overal (zo was het), rechts alleen de CTA.
    "Squint test" blurt beide, zodat je ziet waar het oog als eerste landt (DESIGN.md 4A.4). */
 function MiniView({ loud }: { loud: boolean }) {

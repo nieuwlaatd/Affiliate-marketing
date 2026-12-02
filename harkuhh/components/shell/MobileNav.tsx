@@ -1,8 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useRide } from '@/lib/ride-context';
+import { useSaved } from '@/lib/saved';
+import RollingNumber from '@/components/RollingNumber';
 import { budgetOf, formatHeight, useOf } from '@/lib/ride';
 import ThemeToggle from '@/components/ThemeToggle';
 import Wordmark from './Wordmark';
@@ -15,6 +18,9 @@ import { Icon } from '@/components/Icon';
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const { ride, ready } = useRide();
+  const saved = useSaved();
+  const savedCount = saved.ready ? saved.items.length : 0;
+  const onSaved = usePathname() === '/saved';
   const close = () => setOpen(false);
 
   // Esc sluit de bovenste laag.
@@ -38,6 +44,20 @@ export default function MobileNav() {
         <Link href="/" aria-label="BestBikeForMe home" onClick={close}>
           <Wordmark />
         </Link>
+        <div className="flex items-center gap-2">
+        {/* Saved-teller altijd zichtbaar (DESIGN.md 7: Saved count). Rail-chrome: raised vlak, nooit geel. */}
+        <Link
+          href="/saved"
+          onClick={close}
+          aria-label={savedCount ? `Saved bikes: ${savedCount}` : 'Saved bikes'}
+          aria-current={onSaved ? 'page' : undefined}
+          className={`press tap-target inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-[15px] font-bold ${
+            onSaved ? 'bg-[var(--asphalt-hover)]' : 'bg-[var(--asphalt-raised)]'
+          }`}
+        >
+          <Icon name="bookmark" size={18} fill={savedCount ? 'currentColor' : 'none'} />
+          {savedCount > 0 && <RollingNumber value={savedCount} />}
+        </Link>
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -51,6 +71,7 @@ export default function MobileNav() {
             <Icon name="close" className="swap-on" />
           </span>
         </button>
+        </div>
       </div>
 
       {ready && chips.length > 0 && !open && (

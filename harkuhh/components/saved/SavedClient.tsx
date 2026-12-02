@@ -16,6 +16,48 @@ import UndoToast from '@/components/UndoToast';
 import { useDelayedPending } from '@/lib/use-delayed-pending';
 import { haptic } from '@/lib/haptics';
 import type { SavedBike } from '@/lib/saved';
+import { Icon } from '@/components/Icon';
+import { ShortlistProvider, useShortlist } from '@/lib/shortlist-context';
+
+const MAX_COMPARE = 3;
+
+/**
+ * "Compare these": zet de gekozen bewaarde fietsen in de compare-lijst en opent /compare.
+ * /saved heeft geen eigen ShortlistProvider, dus deze knop krijgt er een (zelfde localStorage).
+ */
+function CompareSavedAction({ picked }: { picked: SavedBike[] }) {
+  return (
+    <ShortlistProvider>
+      <CompareSavedLink picked={picked} />
+    </ShortlistProvider>
+  );
+}
+
+function CompareSavedLink({ picked }: { picked: SavedBike[] }) {
+  const { restoreShortlist } = useShortlist();
+  // Niveau 2 (solid): de gele CTA op deze pagina is Check price bij de eerste fiets.
+  const cls =
+    'press inline-flex min-h-12 flex-none items-center gap-2 rounded-full border-2 border-[var(--foreground)] bg-[var(--foreground)] px-5 text-[15px] font-bold text-[var(--background)]';
+  const label = `Compare these (${picked.length})`;
+  if (picked.length < 2) {
+    return (
+      <button type="button" disabled className={`${cls} disabled:opacity-50`}>
+        <Icon name="compare" size={18} />
+        {label}
+      </button>
+    );
+  }
+  return (
+    <Link
+      href={`/compare?bikes=${picked.map((b) => b.slug).join(',')}`}
+      onClick={() => restoreShortlist(picked.map(({ slug, brand, model, image }) => ({ slug, brand, model, image })))}
+      className={cls}
+    >
+      <Icon name="compare" size={18} />
+      {label}
+    </Link>
+  );
+}
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 
@@ -39,6 +81,20 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
   const emailInput = useRef<HTMLInputElement>(null);
   // Optimistisch verwijderen met Undo, geen confirm.
   const [undo, setUndo] = useState<{ id: number; bike: SavedBike; index: number } | null>(null);
+
+  // Compare-keuze: standaard de nieuwste 3 die nog in de catalogus staan (compare kan alleen die tonen).
+  const [picked, setPicked] = useState<string[] | null>(null);
+  const comparable = items.filter((i) => bikes.some((b) => b.slug === i.slug));
+  const pickedSlugs = (picked ?? comparable.slice(0, MAX_COMPARE).map((i) => i.slug)).filter((s) => comparable.some((i) => i.slug === s));
+  const pickedBikes = comparable.filter((i) => pickedSlugs.includes(i.slug));
+  const togglePick = (slug: string) =>
+    setPicked(
+      pickedSlugs.includes(slug)
+        ? pickedSlugs.filter((s) => s !== slug)
+        : pickedSlugs.length < MAX_COMPARE
+          ? [...pickedSlugs, slug]
+          : pickedSlugs,
+    );
 
   const undoSeq = useRef(0);
   const removeWithUndo = (bike: SavedBike, index: number) => {
@@ -70,7 +126,7 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
         body: JSON.stringify({ email: address, slugs: items.map((i) => i.slug) }),
       });
       const ok = res.ok;
-      trackPriceAlertsSignup({ n_bikes: items.length, ok });
+      trackPriceAlertsSignup({ n_bikes: items.length, ok, source: 'saved' });
       if (ok) {
         setAlertsEmail(address);
         setStatus('ok');
@@ -103,10 +159,19 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
           </Link>
         </div>
       ) : (
+        <>
+        {comparable.length >= 2 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-[var(--card-bg)] p-4 sm:px-5">
+            <p className="text-[15px]">Pick up to {MAX_COMPARE} and see them side by side, with your checks.</p>
+            <CompareSavedAction picked={pickedBikes} />
+          </div>
+        )}
         <ul className="flex flex-col gap-4">
           {items.map((item, index) => {
             const current = bikes.find((b) => b.slug === item.slug);
             const checks = current ? computeChecks(current, ride, state) : [];
+            const inCompare = pickedSlugs.includes(item.slug);
+            const compareFull = !inCompare && pickedSlugs.length >= MAX_COMPARE;
             const brandSlug = item.brand.toLowerCase().replace(/\s+/g, '-');
             return (
               <li key={item.slug} className="flex flex-wrap items-center gap-5 rounded-[18px] border-2 border-[var(--asphalt)] bg-[var(--card-bg)] p-4 sm:p-5">
@@ -140,7 +205,7 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
                       model={current.model}
                       slug={current.slug}
                       price={current.price}
-                      network={current.affiliateNetwork}
+                      network={current.affiliateNetwork} tagged={current.affiliateTagged}
                       cta="check_price"
                       source="saved"
                       // DESIGN.md 4A: één gele CTA per view; de rest dezelfde actie op niveau 2.
@@ -152,6 +217,29 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
                     >
                       Check price
                     </AffiliateLink>
+                  )}
+                  {current && comparable.length >= 2 && (
+                    // Compare-toggle (DESIGN.md 7): niveau 3, gekozen = asfalt. Max 3, dan aria-disabled.
+                    <button
+                      type="button"
+                      aria-pressed={inCompare}
+                      aria-disabled={compareFull || undefined}
+                      title={compareFull ? `Compare holds ${MAX_COMPARE} bikes. Unpick one first.` : undefined}
+                      onClick={(e) => {
+                        if (compareFull) return;
+                        haptic('tap', e);
+                        togglePick(item.slug);
+                      }}
+                      className={`press inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[var(--asphalt)] px-5 text-[15px] font-semibold aria-disabled:opacity-50 ${
+                        inCompare ? 'bg-[var(--asphalt)] text-[var(--on-asphalt)]' : 'bg-[var(--card-bg)] hover:bg-[var(--surface)]'
+                      }`}
+                    >
+                      <span className="icon-swap" data-on={inCompare || undefined}>
+                        <Icon name="plus" size={16} className="swap-off" />
+                        <Icon name="check" size={16} className="swap-on" />
+                      </span>
+                      {inCompare ? 'In compare' : 'Compare'}
+                    </button>
                   )}
                   <button
                     type="button"
@@ -166,6 +254,7 @@ export default function SavedClient({ bikes, states }: { bikes: EBike[]; states:
             );
           })}
         </ul>
+        </>
       )}
 
       <section id="alerts" aria-labelledby="alerts-title" className="flex scroll-mt-24 flex-col gap-4 rounded-[20px] bg-[var(--asphalt)] p-7 text-[var(--on-asphalt)] sm:p-9">

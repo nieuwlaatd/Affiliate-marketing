@@ -5,11 +5,15 @@
  *
  * Ranking rules (also published on /how-we-check):
  *  1. Hard filters: still sold, inside the budget, rated for the rider + 10%,
- *     frame/throttle preferences when set.
- *  2. Score: fit to the use, range against the ride, then the checks.
+ *     frame/throttle preferences when set (`passesRide`).
+ *  2. Score: fit to the use, range against the ride, then the checks
+ *     (`scoreBike`), with a verified battery winning the top spot (`rankByFit`).
  *  3. Commission never counts.
+ * The Fit Check results and Browse "Match my ride" both use these functions,
+ * so the same answers give the same bikes in the same order.
  */
 import type { EBike } from './types';
+import { reachableIn, type BuyInfo } from './buy';
 import { budgetOf, type RideProfile, type StateRule } from './ride';
 
 export type CheckStatus = 'ok' | 'warn' | 'unknown';
@@ -31,13 +35,16 @@ export interface Match {
 }
 
 export interface MatchResult {
+  /** The top `take` (3) bikes, shown as big result cards. */
   matches: Match[];
+  /** Every bike that passed, in rank order (starts with `matches`). */
+  ranked: Match[];
   inBudget: number;
   passed: number;
   cheapestNote?: string;
 }
 
-const SAFETY_MARGIN = 1.1;
+export const SAFETY_MARGIN = 1.1;
 
 function payloadCheck(bike: EBike, ride: RideProfile): Check {
   const label = 'Payload';
@@ -168,47 +175,95 @@ function whyLine(bike: EBike, ride: RideProfile, checks: Check[], state?: StateR
   return (parts.length ? parts.join(', ') + ' and ' : '') + last + '.';
 }
 
-export function matchBikes(bikes: EBike[], ride: RideProfile, states: StateRule[], take = 3): MatchResult {
-  const band = budgetOf(ride.budget);
-  const state = ride.state ? states.find((s) => s.abbr === ride.state) : undefined;
-  const live = bikes.filter((b) => b.available !== false && b.price > 0);
-  const inBudget = live.filter((b) => !band || (b.price >= band.min && b.price <= band.max));
+export type RideGate = 'unavailable' | 'budget' | 'payload' | 'frame' | 'throttle';
 
-  const rejected: { bike: EBike; reason: string }[] = [];
-  const passed = inBudget.filter((b) => {
-    if (ride.weightLb) {
-      if (!b.maxWeight) { rejected.push({ bike: b, reason: 'we have not verified how much weight it can carry yet' }); return false; }
-      if (b.maxWeight < ride.weightLb * SAFETY_MARGIN) { rejected.push({ bike: b, reason: `it is rated for ${b.maxWeight} lb, below the ${Math.round(ride.weightLb * SAFETY_MARGIN)} lb you need with a safety margin` }); return false; }
+export interface RideVerdict {
+  pass: boolean;
+  /** The first rule the bike failed. 'unavailable' and 'budget' mean it was never "in your budget". */
+  gate?: RideGate;
+  /** Plain-English reason, only for the payload gate (used in "Why not the cheapest one?"). */
+  reason?: string;
+}
+
+/**
+ * De harde filters van de Fit Check, gedeeld met Browse "Match my ride".
+ * `maxPrice` (het eigen prijsfilter van Browse) vervangt de budgetband als die gezet is.
+ */
+export function passesRide(bike: EBike, ride: RideProfile, opts: { maxPrice?: number } = {}): RideVerdict {
+  if (bike.available === false || !(bike.price > 0)) return { pass: false, gate: 'unavailable' };
+  if (opts.maxPrice) {
+    if (bike.price > opts.maxPrice) return { pass: false, gate: 'budget' };
+  } else {
+    const band = budgetOf(ride.budget);
+    if (band && (bike.price < band.min || bike.price > band.max)) return { pass: false, gate: 'budget' };
+  }
+  if (ride.weightLb) {
+    if (!bike.maxWeight) return { pass: false, gate: 'payload', reason: 'we have not verified how much weight it can carry yet' };
+    if (bike.maxWeight < ride.weightLb * SAFETY_MARGIN) {
+      return { pass: false, gate: 'payload', reason: `it is rated for ${bike.maxWeight} lb, below the ${Math.round(ride.weightLb * SAFETY_MARGIN)} lb you need with a safety margin` };
     }
-    if (ride.frame === 'step-through' && b.frameType !== 'step-through') return false;
-    if (ride.frame === 'step-over' && b.frameType === 'step-through') return false;
-    if (ride.throttle === 'yes' && !b.hasThrottle) return false;
-    return true;
-  });
+  }
+  if (ride.frame === 'step-through' && bike.frameType !== 'step-through') return { pass: false, gate: 'frame' };
+  if (ride.frame === 'step-over' && bike.frameType === 'step-through') return { pass: false, gate: 'frame' };
+  if (ride.throttle === 'yes' && !bike.hasThrottle) return { pass: false, gate: 'throttle' };
+  return { pass: true };
+}
 
-  const scored: Match[] = passed.map((bike) => {
-    const { score, checks } = scoreBike(bike, ride, state);
-    return { bike, score, checks, why: whyLine(bike, ride, checks, state) };
-  });
-  scored.sort((a, b) => b.score - a.score);
+const batteryOk = (m: { checks: Check[] }) => m.checks.find((c) => c.key === 'battery')?.status === 'ok';
 
-  // A bike whose battery has been verified beats an unverified one for the top spot.
-  const verified = scored.findIndex((m) => m.checks.find((c) => c.key === 'battery')?.status === 'ok');
-  if (verified > 0 && scored[0].checks.find((c) => c.key === 'battery')?.status !== 'ok') {
-    const [v] = scored.splice(verified, 1);
-    scored.unshift(v);
+/** Sorteert op fit-score (hoog eerst); een fiets met geverifieerde accu wint de bovenste plek van een ongeverifieerde. Sorteert in place. */
+export function rankByFit<T extends { score: number; checks: Check[] }>(list: T[]): T[] {
+  list.sort((a, b) => b.score - a.score);
+  const verified = list.findIndex(batteryOk);
+  if (verified > 0 && !batteryOk(list[0])) {
+    const [v] = list.splice(verified, 1);
+    list.unshift(v);
+  }
+  return list;
+}
+
+export function matchBikes(
+  bikes: EBike[],
+  ride: RideProfile,
+  states: StateRule[],
+  take = 3,
+  buyMap?: Record<string, BuyInfo>,
+): MatchResult {
+  const state = ride.state ? states.find((s) => s.abbr === ride.state) : undefined;
+
+  const inBudget: EBike[] = [];
+  const passed: EBike[] = [];
+  const rejected: { bike: EBike; reason: string }[] = [];
+  for (const b of bikes) {
+    // Zelfde regel als Browse: merken die niet naar Alaska of Hawaii leveren tellen daar niet mee.
+    if (buyMap && !reachableIn(buyMap[b.brand], ride.state)) continue;
+    const v = passesRide(b, ride);
+    if (v.gate === 'unavailable' || v.gate === 'budget') continue;
+    inBudget.push(b);
+    if (v.pass) passed.push(b);
+    else if (v.reason) rejected.push({ bike: b, reason: v.reason });
   }
 
-  const matches = scored.slice(0, take);
+  const ranked = rankByFit(
+    passed.map((bike): Match => {
+      const { score, checks } = scoreBike(bike, ride, state);
+      return { bike, score, checks, why: whyLine(bike, ride, checks, state) };
+    }),
+  );
+
+  const matches = ranked.slice(0, take);
   let cheapestNote: string | undefined;
   const cheapest = [...inBudget].sort((a, b) => a.price - b.price)[0];
   if (cheapest && !matches.some((m) => m.bike.slug === cheapest.slug)) {
     const rej = rejected.find((r) => r.bike.slug === cheapest.slug);
+    const rank = ranked.findIndex((m) => m.bike.slug === cheapest.slug) + 1;
     const name = `${cheapest.brand} ${cheapest.model} ($${cheapest.price.toLocaleString('en-US')})`;
     cheapestNote = rej
       ? `${name} is the cheapest bike in your budget. It is not in your top 3 because ${rej.reason}.`
-      : `${name} is the cheapest bike in your budget. It is not in your top 3 because other bikes fit your answers and passed more checks.`;
+      : rank > 0
+        ? `${name} is the cheapest bike in your budget. It passed, but other bikes fit your answers better and passed more checks. It is #${rank} in the full list.`
+        : `${name} is the cheapest bike in your budget. It is not in your list because it does not match your frame or throttle choice.`;
   }
 
-  return { matches, inBudget: inBudget.length, passed: passed.length, cheapestNote };
+  return { matches, ranked, inBudget: inBudget.length, passed: passed.length, cheapestNote };
 }

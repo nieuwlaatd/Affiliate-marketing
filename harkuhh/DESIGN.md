@@ -224,7 +224,9 @@ into a component (illustrations like the home hero bike are the exception).
 **Layout**
 - Desktop: the asphalt left rail (`components/shell/Rail.tsx`) is always in view,
   with the menu, "Your ride" (Fit Check answers acting as filters), saved bikes
-  and alerts. Phone: a top bar, a ride strip with chips and a menu panel
+  and alerts (pinned to the rail's bottom edge, so they stay in view when the
+  Browse filters make the rail scroll). Phone: a top bar with the saved count
+  and the menu button, a ride strip with chips and a menu panel
   (`MobileNav.tsx`).
 - Bento grid of rounded blocks, corners 10 to 20 px: inputs 10, small cards 12
   to 14, cards 16 to 18, hero blocks 20. Pills are `rounded-full`.
@@ -247,12 +249,16 @@ Every block states its emphasis level from 4A.2 (1 Signal, 2 Solid,
 | **Option card** (Fit Check answer) | 3, selected 2 | `option rounded-[14px] border-2 border-[var(--asphalt)] px-5 py-4`, selected = asphalt fill, `aria-pressed` | Lifts 2 px on hover, steel fill on press (wide surface, no scale). |
 | **Route progress** | content, road line | `<RouteProgress step arriveFrom?>`: asphalt road with yellow dashes that grows, `RouteBike` riding to the next stop. Stops are circles: done = asphalt, current = asphalt with a ring, ahead = gravel outline | Road revealed by clip-path, bike moves by translate, 400 ms ease-in-out. |
 | **Result card** | content | `<ResultCard>`: 2 px asphalt border, rank plate on steel, badge (#1 solid asphalt, heads-up as orange outline), "Why it fits you" box, check list, range road. #1: yellow CTA; #2 and #3: solid CTA. Then Save + Full profile (outline) | The 3 arrive 70 ms apart after the Fit Check. |
+| **Ranked row** | content | `<RankedRow match rank>` in `<RankedList>` (results #4 onward, same order as Browse "Match my ride"): `rounded-[14px] border-2 border-[var(--border)]` (lighter than the result card), rank in display type, thumb on steel, brand + model + price, payload / battery / legal checks + real range, then Save + Compare (outline) + "Full profile" text link. No price CTA and never yellow: the #1 card owns it. 10 rows, then "Show more (N left)" | Buttons press. No entrance. |
 | **Check list** | 5 (icons carry status) | `<CheckIcon>` + bold label + value + source line in gravel | None. |
 | **Range road** | road line | `road` strip on steel, your ride as an orange marker | None. |
 | **Browse card** | content | `<BrowseCard>`: 2 px asphalt border, image on steel, display model + price, 4 checks, Save + Compare (outline) | Buttons press. |
-| **Save toggle** | 3, saved 2 | `<SaveButton>`: secondary pill; saved = asphalt fill, bookmark filled in the text color | Icon swap, 0.97 press, haptic tap. |
+| **Save toggle** | 3, saved 2 | `<SaveButton>`: secondary pill "Save" / "Saved"; saved = asphalt fill, bookmark filled in the text color; `title` says where it goes ("Save to your saved bikes"). Every save or unsave fires the save toast | Icon swap, 0.97 press, haptic tap. |
+| **Save toast** | 2 | One `<SaveToastHost>` for the whole site (in the Rail, portalled to `<body>`); `SaveButton` calls `announceSave()`. Saved: "Saved." + "View saved bikes (N)" link to `/saved`; unsaved: "Removed from saved bikes." + Undo (puts back the old price and place). Built on `<ActionToast id message action onDone bottom>` (asphalt pill, action = pill on asphalt, never yellow). When the compare bar is in view, the toast sits 12 px above it, so both stay visible | `toast-in` / `toast-out`, 6 s, pauses on hover, focus and hidden tab. |
+| **Saved count** (phone header) | 3, current page 2 | Link to `/saved` beside the menu button: `press tap-target h-11 min-w-11 rounded-full bg-[var(--asphalt-raised)]`, bookmark (filled when N > 0) + count, `aria-label="Saved bikes: N"`; on `/saved` = `--asphalt-hover`. Never yellow, no badge dot | Count rolls (`RollingNumber`), 0.97 press. |
+| **Compare from Saved** | 2 button, toggles 3 | `/saved`: a card above the list, "Pick up to 3" + solid pill "Compare these (N)" (needs 2). Each listed bike gets a compare toggle (as Compare toggle, newest 3 picked by default, the rest `aria-disabled` at 3). The button fills the compare list with the picked bikes and opens `/compare?bikes=a,b,c` | Icon swap, 0.97 press, haptic tap. |
 | **Rail nav item** | 3, current 2 | `rounded-full px-3.5 py-2.5`; current page = `bg-[var(--asphalt-hover)] font-bold`; "Find my e-bike" = pill on asphalt (outline) | Color on hover. |
-| **Rail row** | 3 | `rounded-[12px] bg-[var(--asphalt-raised)] px-3 py-2.5`, value bold in `--on-asphalt` | Color on hover. Counts roll. |
+| **Rail row** | 3 | `rounded-[12px] bg-[var(--asphalt-raised)] px-3 py-2.5`, value bold in `--on-asphalt`. The Saved + alerts rows sit in a `sticky bottom-0` asphalt block at the rail's foot | Color on hover. Counts roll. No flash or pulse on change: the save toast is the one lead motion. |
 | **Ride chips** (phone) | 5 | `rounded-full bg-[var(--asphalt-raised)]`, all the same | None. |
 | **Ticker** | 5 | `<Ticker items label>`: asphalt pill, display type in `--on-asphalt`, gravel dots, drifts like scenery | Linear loop, pauses off screen and under the cursor, stops for reduced motion. |
 | **Heads-up box** | content | `rounded-[14px] border-2 border-[var(--heads-up)] bg-[var(--card-bg)] p-4` | None. |
@@ -262,7 +268,7 @@ Every block states its emphasis level from 4A.2 (1 Signal, 2 Solid,
 | **Expander** | 3 | Trigger with `aria-expanded`; panel `expander` + `data-open` + `inert` when closed | Grid rows, 250 ms open / 190 ms close. |
 | **Form field** | content | 2 px steel border, `rounded-[10px]`, min height 44 to 52 px; error: `aria-invalid`, orange border, `role="alert"` message beside it | Error on submit: `shake`. |
 | **Floating compare bar** | 2 bar, 1 its button | Fixed bottom; 2 px asphalt border, no glass; the inner layer gets `toast-in`. Clear empties at once with an Undo toast | Rises 16 px, 240 ms. |
-| **Compare toggle** | 3, selected 2 | `<CompareButton bike>`: secondary pill, plus swaps to a check, selected = asphalt fill, max 3 | Icon swap, 0.97 press, haptic tap. |
+| **Compare toggle** | 3, selected 2 | `<CompareButton bike>`: secondary pill, plus swaps to a check, selected = asphalt fill, max 3. When 3 other bikes are in compare it becomes a secondary-pill link "Compare is full (3)" + arrow to `/compare` (never a greyed-out button with only a tooltip) | Icon swap, 0.97 press, haptic tap. |
 | **Async button** | as its pill | Disable at once; label in `<AsyncLabel busy busyText>` with `busy = useDelayedPending(pending)` | Busy label only after 300 ms, then at least 500 ms; label and spinner share one grid cell (no width jump). |
 | **Undo toast** | 2 | `<UndoToast id message onUndo onDone>`: asphalt pill at the bottom, Undo as pill on asphalt. Remove first, offer Undo; never a confirm dialog for something you can undo | `toast-in` / `toast-out`, at least 5 s (6 s default), pauses on hover, focus and hidden tab. |
 | **Example result** (home) | content | `components/home/ExampleResult.tsx`: a real catalog bike (highest-payload ENGWE with an affiliate link), real checks from `lib/fit.ts`, unknown shown as "Not verified yet", links to its profile | None. |
@@ -389,6 +395,11 @@ swap back to the label and put the message beside the field, in `aria-live`.
 **Undo, not confirm.** Removing a saved bike or clearing compare happens at once,
 with an Undo toast for at least 5 s. Confirm dialogs are only for things that
 cannot be undone, and then the button names the action.
+
+**Say where it went.** An action that puts something in a list somewhere else
+(Save) answers with a toast that names the list and links to it ("Saved. View
+saved bikes (N)"). Unsave answers with Undo. One toast host, so rapid taps
+replace the toast instead of stacking toasts.
 
 ## 9. UX laws (every page)
 

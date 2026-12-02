@@ -3,10 +3,11 @@ import { getAllBikes } from '@/lib/ebike-data';
 import { STATES } from '@/lib/state-data';
 import type { StateRule } from '@/lib/ride';
 import ResultsClient from '@/components/fitcheck/ResultsClient';
+import { buyInfoMap } from '@/lib/availability';
 
 // Personal results: useful for the visitor, not a page for Google.
 export const metadata: Metadata = {
-  title: 'Your 3 Bikes',
+  title: 'Your Best-Fit Bikes',
   robots: { index: false, follow: true },
 };
 
@@ -20,5 +21,6 @@ export default async function ResultsPage() {
     classSystem: s.classSystem,
     licenseRequired: s.licenseRequired,
   })).sort((a, b) => a.name.localeCompare(b.name));
-  return <ResultsClient bikes={bikes} states={states} />;
+  const buyMap = buyInfoMap([...new Set(bikes.map((b) => b.brand))]);
+  return <ResultsClient bikes={bikes} states={states} buyMap={buyMap} />;
 }

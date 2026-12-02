@@ -6,6 +6,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 import Wordmark from './Wordmark';
 import RideSummary from './RideSummary';
 import RailSaved from './RailSaved';
+import SaveToastHost from '@/components/SaveToast';
 import { GUIDE_LINKS, PRIMARY_NAV } from './nav';
 
 function isActive(pathname: string, href: string) {
@@ -64,7 +65,8 @@ export default function Rail() {
 
       <RideSummary />
 
-      <div className="mt-auto flex flex-col gap-4">
+      {/* Saved en alerts blijven in beeld, ook als de Browse-filters de rail laten scrollen. */}
+      <div className="sticky bottom-0 -mx-[18px] -mb-6 mt-auto flex flex-col gap-4 bg-[var(--asphalt)] px-[18px] pb-6 pt-3">
         <RailSaved />
         <div className="flex items-center justify-between gap-2 px-1 text-sm text-[var(--on-asphalt-muted)]">
         <div className="flex gap-4">
@@ -74,6 +76,8 @@ export default function Rail() {
         <ThemeToggle />
         </div>
       </div>
+      {/* Eén save-toast voor de hele site (portal naar <body>), dus ook op de telefoon. */}
+      <SaveToastHost />
     </aside>
   );
 }

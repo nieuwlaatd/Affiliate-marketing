@@ -16,7 +16,9 @@ import {
   HapticsDemo,
   AsyncDemo,
   UndoDemo,
+  SaveToastDemo,
   CompareToggleDemo,
+  RankedRowDemo,
   AttentionDemo,
 } from './BrandDemos';
 
@@ -309,14 +311,22 @@ export default function BrandPage() {
           <Spec title="Save toggle" recipe="<SaveButton>: press + icon-swap, saved = asphalt, bookmark fills in the text color, haptic tap">
             <SaveDemo />
           </Spec>
-          <Spec title="Compare toggle" recipe="<CompareButton bike>: press + icon-swap plus → check, asphalt when on, haptic tap">
+          <Spec title="Compare toggle" recipe="<CompareButton bike>: press + icon-swap plus → check, asphalt when on, haptic tap · full (3 others) = link 'Compare is full (3)' to /compare">
             <CompareToggleDemo />
           </Spec>
+          <div className="lg:col-span-2">
+            <Spec title="Ranked row (results #4 and on)" recipe="<RankedList> of <RankedRow match rank>: steel border, rank + thumb, 3 checks + range, Save + Compare + Full profile link · no price CTA, never yellow · 10 rows, then Show more">
+              <RankedRowDemo />
+            </Spec>
+          </div>
           <Spec title="Async button" recipe="disable at once · <AsyncLabel busy={useDelayedPending(pending)} busyText> · 300 ms delay, 500 ms minimum">
             <AsyncDemo />
           </Spec>
           <Spec title="Undo toast" recipe="remove at once · <UndoToast id message onUndo onDone> · toast-in / toast-out, 6 s, pauses on hover">
             <UndoDemo />
+          </Spec>
+          <Spec title="Save toast and saved count" recipe="announceSave() · one <SaveToastHost> · <ActionToast action={href | onClick}> · sits above the compare bar · phone header count = tap-target, rolls">
+            <SaveToastDemo />
           </Spec>
           <Spec title="Expander" recipe="aria-expanded + chevron · expander[data-open] + inert">
             <ExpanderDemo />

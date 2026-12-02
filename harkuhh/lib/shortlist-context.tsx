@@ -1,8 +1,14 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { useCallback, useSyncExternalStore } from 'react';
 
-interface ShortlistBike {
+/**
+ * Compare shortlist (max 3): one store in localStorage, shared by the floating
+ * compare bar, every CompareButton and /compare. Same pattern as lib/saved.ts,
+ * so a change on one page shows everywhere at once, also across providers.
+ */
+
+export interface ShortlistBike {
   slug: string;
   brand: string;
   model: string;
@@ -16,62 +22,78 @@ interface ShortlistContextType {
   removeFromShortlist: (slug: string) => void;
   isInShortlist: (slug: string) => boolean;
   clearShortlist: () => void;
-  /** Undo for clear: put the earlier list back. */
+  /** Undo for clear/remove, or a shared /compare link: set the list as given. */
   restoreShortlist: (list: ShortlistBike[]) => void;
 }
 
-const ShortlistContext = createContext<ShortlistContextType | undefined>(undefined);
+const KEY = 'harkuhh_shortlist';
+const MAX = 3;
+const EMPTY: ShortlistBike[] = [];
+let cache: ShortlistBike[] | undefined;
+const listeners = new Set<() => void>();
 
-export function ShortlistProvider({ children }: { children: React.ReactNode }) {
-  const [shortlist, setShortlist] = useState<ShortlistBike[]>([]);
-  const [isInitialized, setIsInitialized] = useState(false);
-
-  // Load from LocalStorage on mount
-  useEffect(() => {
-    const saved = localStorage.getItem('harkuhh_shortlist');
-    if (saved) {
-      try {
-        setShortlist(JSON.parse(saved));
-      } catch (e) {
-        console.error('Failed to parse shortlist:', e);
-      }
+function read(): ShortlistBike[] {
+  if (cache === undefined) {
+    try {
+      const raw = localStorage.getItem(KEY);
+      const parsed: unknown = raw ? JSON.parse(raw) : [];
+      cache = Array.isArray(parsed) ? (parsed as ShortlistBike[]).filter((b) => b && typeof b.slug === 'string').slice(-MAX) : EMPTY;
+    } catch {
+      cache = EMPTY;
     }
-    setIsInitialized(true);
-  }, []);
-
-  // Save to LocalStorage on change
-  useEffect(() => {
-    if (isInitialized) {
-      localStorage.setItem('harkuhh_shortlist', JSON.stringify(shortlist));
-    }
-  }, [shortlist, isInitialized]);
-
-  const addToShortlist = (bike: ShortlistBike) => {
-    if (!shortlist.find(s => s.slug === bike.slug)) {
-      setShortlist(prev => [...prev.slice(-2), bike]); // Max 3 items
-    }
-  };
-
-  const removeFromShortlist = (slug: string) => {
-    setShortlist(prev => prev.filter(s => s.slug !== slug));
-  };
-
-  const isInShortlist = (slug: string) => !!shortlist.find(s => s.slug === slug);
-
-  const clearShortlist = () => setShortlist([]);
-  const restoreShortlist = (list: ShortlistBike[]) => setShortlist(list.slice(-3));
-
-  return (
-    <ShortlistContext.Provider value={{ shortlist, isReady: isInitialized, addToShortlist, removeFromShortlist, isInShortlist, clearShortlist, restoreShortlist }}>
-      {children}
-    </ShortlistContext.Provider>
-  );
+  }
+  return cache;
 }
 
-export function useShortlist() {
-  const context = useContext(ShortlistContext);
-  if (context === undefined) {
-    throw new Error('useShortlist must be used within a ShortlistProvider');
+function write(next: ShortlistBike[]) {
+  cache = next;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    // storage unavailable: the list still works for this visit
   }
-  return context;
+  listeners.forEach((l) => l());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  // Another tab changed the list.
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== KEY) return;
+    cache = undefined;
+    listener();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+const serverSnapshot = (): ShortlistBike[] | null => null;
+
+/** Kept for the existing layouts; the store itself is global. */
+export function ShortlistProvider({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
+
+export function useShortlist(): ShortlistContextType {
+  const snap = useSyncExternalStore<ShortlistBike[] | null>(subscribe, read, serverSnapshot);
+  const shortlist = snap ?? EMPTY;
+
+  const addToShortlist = useCallback((bike: ShortlistBike) => {
+    const cur = read();
+    if (cur.some((s) => s.slug === bike.slug)) return;
+    write([...cur.slice(-(MAX - 1)), bike]); // max 3: the oldest drops off
+  }, []);
+
+  const removeFromShortlist = useCallback((slug: string) => {
+    write(read().filter((s) => s.slug !== slug));
+  }, []);
+
+  const isInShortlist = useCallback((slug: string) => shortlist.some((s) => s.slug === slug), [shortlist]);
+  const clearShortlist = useCallback(() => write([]), []);
+  const restoreShortlist = useCallback((list: ShortlistBike[]) => write(list.slice(-MAX)), []);
+
+  return { shortlist, isReady: snap !== null, addToShortlist, removeFromShortlist, isInShortlist, clearShortlist, restoreShortlist };
 }
