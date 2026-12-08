@@ -15,7 +15,7 @@ create table if not exists public.affiliate_clicks (
   brand text,
   tagged boolean not null,           -- kon deze klik geld opleveren?
   dest_host text,                    -- host van de trackinglink of winkel
-  channel text not null,             -- email, youtube, organic, reddit, referral, direct, ...
+  channel text not null,             -- email, youtube, organic, reddit, referral, direct, ... of "crawler" (geen mens, telt niet mee)
   source text not null,              -- fitcheck_rank_1, compare, saved, bike_page, ...
   cta text,
   country text                       -- x-vercel-ip-country, alleen het land
@@ -30,5 +30,5 @@ alter table public.affiliate_clicks enable row level security;
 -- Handige query voor de maand-KPI's:
 -- select channel, source, count(*) as kliks, count(*) filter (where tagged) as betaald
 -- from public.affiliate_clicks
--- where created_at >= date_trunc('month', now())
+-- where created_at >= date_trunc('month', now()) and channel <> 'crawler'
 -- group by 1, 2 order by kliks desc;

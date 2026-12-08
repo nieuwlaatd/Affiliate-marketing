@@ -16,6 +16,13 @@ import { adminDb } from '@/lib/price-alerts';
  *
  * Query: ch (channel), src (button location), cta, cid (click id from the
  * browser, also in the PostHog event). All optional.
+ *
+ * Crawlers (2026-12-08): in the first five days every logged hit was a crawler
+ * following the plain href (203 of 203, robots.txt ignored). A hit only counts
+ * as a person when the click handler in AffiliateLink added a cid, or the
+ * browser says the navigation was started by a user (Sec-Fetch-User). Anything
+ * else is logged as channel "crawler" and goes to the store without our code,
+ * so the affiliate programs do not see junk traffic under our name.
  */
 
 const BOT = /bot|crawl|spider|slurp|preview|fetch|monitor|headless|lighthouse/i;
@@ -35,16 +42,19 @@ export async function GET(req: NextRequest, ctx: RouteContext<'/go/[slug]'>) {
   }
 
   const sp = req.nextUrl.searchParams;
-  const channel = clean(sp.get('ch'), 'unknown');
+  const ua = req.headers.get('user-agent') ?? '';
+  const knownBot = BOT.test(ua);
+  const person = !knownBot && (!!clean(sp.get('cid'), '') || req.headers.get('sec-fetch-user') === '?1');
+
+  const channel = person ? clean(sp.get('ch'), 'unknown') : 'crawler';
   const source = clean(sp.get('src'), 'other');
   const cta = clean(sp.get('cta'), '');
   const cid = clean(sp.get('cid'), '') || crypto.randomUUID().slice(0, 8);
   const subId = `${channel}_${source}_${cid}`;
-  const tagged = !!bike.affiliateTagged;
-  const dest = tagged ? withSubId(bike.affiliateUrl, subId) : bike.affiliateUrl;
+  const tagged = person && !!bike.affiliateTagged;
+  const dest = tagged ? withSubId(bike.affiliateUrl, subId) : person ? bike.affiliateUrl : bike.storeUrl || bike.affiliateUrl;
 
-  const ua = req.headers.get('user-agent') ?? '';
-  if (!BOT.test(ua)) {
+  if (!knownBot) {
     after(async () => {
       const db = adminDb();
       if (!db) return;

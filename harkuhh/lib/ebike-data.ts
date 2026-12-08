@@ -259,6 +259,7 @@ export function mapRowToEBike(row: Record<string, unknown>): EBike {
     // True only when a live code or tracking link was added: the honest answer
     // to "can this click earn money", unlike affiliateNetwork.
     affiliateTagged: !!rawUrl && affiliateUrl !== rawUrl,
+    storeUrl: rawUrl || undefined,
     testRideUrl: withAffiliateTag(row.test_ride_url as string, brand),
     bikeClass: row.bike_class as EBike['bikeClass'],
     hasThrottle: row.has_throttle as boolean,

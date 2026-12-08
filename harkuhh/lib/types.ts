@@ -123,6 +123,8 @@ export interface EBike {
   affiliateUrl: string;
   /** True when affiliateUrl carries a live code or tracking link (see ebike-data.ts). */
   affiliateTagged?: boolean;
+  /** The store's product URL without our code: where /go/ sends crawlers. */
+  storeUrl?: string;
   testRideUrl: string;
 
   // US-specific fields

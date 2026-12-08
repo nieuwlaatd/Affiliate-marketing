@@ -47,21 +47,34 @@ export default function AffiliateLink({
     ? `/go/${encodeURIComponent(slug)}?${new URLSearchParams({ src: source ?? "other", cta })}`
     : href;
 
-  function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
-    if (!href) return;
+  /** Puts channel and click id on the link. /go/ needs the cid to tell a person from a crawler. */
+  function stamp(a: HTMLAnchorElement) {
     const channel = currentChannel();
     const click_id = newClickId();
-    e.currentTarget.href = `${base}&${new URLSearchParams({ ch: channel, cid: click_id })}`;
+    a.href = `${base}&${new URLSearchParams({ ch: channel, cid: click_id })}`;
+    return { channel, click_id };
+  }
+
+  function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (!href) return;
+    const { channel, click_id } = stamp(e.currentTarget);
     trackAffiliateClick({ brand, model, slug, price, network, affiliateTagged: !!tagged, cta, source, channel, click_id });
+  }
+
+  // Right click, "Open in new tab": no click event follows, so stamp the link here.
+  // No PostHog event: we cannot know whether the menu item was chosen.
+  function onContextMenu(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (href) stamp(e.currentTarget);
   }
 
   return (
     <a
       href={base}
       target="_blank"
-      rel="noopener noreferrer sponsored"
+      rel="noopener noreferrer sponsored nofollow"
       onClick={onClick}
       onAuxClick={onClick}
+      onContextMenu={onContextMenu}
       className={className}
       style={style}
     >

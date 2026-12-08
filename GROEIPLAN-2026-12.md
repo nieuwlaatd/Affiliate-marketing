@@ -48,9 +48,15 @@ Er staat dus al veel klaar. Week 1 gaat over live zetten en meten, niet over bou
 
 - **De drie tabellen bestaan sinds 2026-12-02** (`price_alerts`, `owner_reports`, `affiliate_clicks`; ze ontbraken alle drie, dus prijsalerts gaven tot dan "not ready"). Getest op de live site: een klik via `/go/` wordt gelogd, een owner report en een prijsalert kunnen worden opgeslagen, de publieke sleutel kan er niet bij.
 - **Er wordt nog geen enkele mail verstuurd.** In Vercel ontbreken `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `CRON_SECRET` en `ADMIN_EMAIL` (gecontroleerd 2026-12-02). Zonder die vier: geen bevestigings- of shortlistmail, geen dagelijkse prijscheck (de cron geeft 401) en geen seintje bij een nieuw owner report. 👤 Toevoegen in Vercel en opnieuw deployen.
-- **Echte betaalde dekking is 51 van 381 (13,4%)**, niet 16,5%: de codes van SAMEBIKE en DYU worden door hun VS-winkel niet herkend (`research/affiliate-funnel-audit.md` §2.4). Die staan nu op `pending` in `lib/ebike-data.ts`. Na het op niet-leverbaar zetten van 10 uitverkochte ENGWE-fietsen en de SAMEBIKE M20 (2026-12-02) is het **41 van 370 (11,1%)**. De sommen in §9 rekenen nog met 16,5%.
+- **Echte betaalde dekking is 51 van 381 (13,4%)**, niet 16,5%: de codes van SAMEBIKE en DYU worden door hun VS-winkel niet herkend (`research/affiliate-funnel-audit.md` §2.4). Die staan nu op `pending` in `lib/ebike-data.ts`. Na het op niet-leverbaar zetten van 10 uitverkochte ENGWE-fietsen en de SAMEBIKE M20 (2026-12-02) is het **41 van 370 (11,1%)**. Sinds de eerste dagelijkse check is het **32 van 356 (9,0%)**; §9 rekent daar sinds 2026-12-08 mee.
 - **Stap 2.3 gebouwd:** los vinkje (standaard uit) op het owner-reportformulier, kolommen `notify_results` en `notify_token` in `owner_reports.sql`, afmelden via de bestaande afmeldlink.
 - **Stap 2.2 opzet gebouwd:** `lib/owner-notes.ts` (template) en `npm run owner-notes` (voorbeeld, `--test`, `--send`); tekst per editie in `data/owner-notes-issue.json`. Ontvangers zijn alleen mensen met het vinkje. De bevestigingsmail van prijsalerts belooft "Nothing else", dus die lijst krijgt geen Owner Notes zonder eigen vinkje (besluit 👤).
+
+**Bijgewerkt 2026-12-08** (gemeten in Supabase):
+
+- **De dagelijkse voorraad- en prijscheck draait** (`lib/catalog-sync.ts`, 13:00 UTC, `CRON_SECRET` staat in Vercel). Van 3 tot en met 8 december: 35 wijzigingen op vier dagen (1 fiets uit, 1 terug, 33 prijzen; onder andere Mokwheel en Velotric na het einde van hun actie). Leverbaar: 356 van 427. De snapshot is op 2026-12-08 ververst; dat gaat niet vanzelf.
+- **Het klikregister telde alleen crawlers.** Alle 203 regels in `affiliate_clicks` (2 tot 8 december) kwamen zonder klik-ID van de browser, uit 45 landen (Singapore 64, China 32), op de oude fietspagina's: crawlers die de kale `/go/`-link volgen en `robots.txt` negeren. 149 daarvan gingen met onze ref-code naar de winkel. **Echte kliks via `/go/` in die zes dagen: 0.** Aangepast op 2026-12-08: een hit zonder klik-ID en zonder `Sec-Fetch-User` krijgt kanaal `crawler`, telt niet mee en gaat zonder code naar de winkel (`app/go/[slug]/route.ts`); de links hebben nu ook `nofollow`. De 203 oude regels staan op `crawler`. Reken de KPI "aandeel getagde kliks" dus altijd met `channel <> 'crawler'`.
+- **Nog steeds 0 owner reports en 0 prijsalerts.** De mailvariabelen in Vercel (`BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `ADMIN_EMAIL`) zijn op 2026-12-08 niet opnieuw nagekeken (uitgelogd); op 2026-12-03 ontbraken ze nog. 👤
 
 ---
 
@@ -80,7 +86,7 @@ Volledige audit met bronnen: `research/affiliate-funnel-audit.md`. Kern:
 | | **0.8 en 0.9 gebouwd op 2026-12-01** (niet gecommit): `app/go/[slug]/route.ts`, `lib/channel.ts` (UTM-afspraak voor video en creators staat bovenin), `components/DealerLink.tsx`, mail-UTM's in `lib/price-alerts.ts`. 👤 Nog doen: `harkuhh/supabase/affiliate_clicks.sql` uitvoeren in Supabase; tot dan werkt de redirect, maar wordt er niets gelogd | | |
 | later | AvantLink (Tern, Bakcou, Trek) en Rakuten (Specialized, Cannondale) pas aanvragen met aantoonbaar verkeer en de datapagina: een afwijzing is daar per merk definitief | 👤 | +68 fietsen |
 
-Na 0.3, 0.4 en Ride1Up gaat de dekking van **16,5% naar ongeveer 58%** van de fietsen (met Aventon en Priority erbij ongeveer 64%). Dat is de goedkoopste groei in dit hele plan: een paar uur aanmelden levert per bezoeker 3,5 keer zoveel op.
+Na 0.3, 0.4 en Ride1Up gaat de dekking van **9,0% (gemeten 2026-12-08; op 2026-12-01 nog geschat op 16,5%) naar ongeveer 58%** van de fietsen (met Aventon en Priority erbij ongeveer 64%). Dat is de goedkoopste groei in dit hele plan: een paar uur aanmelden levert per bezoeker ruim 6 keer zoveel op.
 
 **Bij de aanmelding eerlijk zijn:** "small, growing site, under 1,000 monthly visitors", promotie via content, opt-in mail en YouTube; geen paid search op merknaam, geen couponsites. In mails altijd naar de eigen fietspagina linken, niet direct naar de winkel (Trek en Heybike beperken mail). De omschrijving staat klaar in de audit, §6.2.
 
@@ -261,30 +267,30 @@ Volledig model met bronnen en drie scenario's: `research/break-even-kpi.md`; nar
 | | Waarde | Bron |
 |---|---|---|
 | Affiliatekliks per bezoeker | 6,5% (via Fit Check en Browse samen) | aanname, benchmarks in het model |
-| Kliks die geld kunnen opleveren | **nu 16,5%**, na Spoor 0 **58%** | audit §2.3 en §5 |
+| Kliks die geld kunnen opleveren | **nu 9,0%** (32 van 356 leverbare fietsen, 2026-12-08; eerder geschat op 16,5%), na Spoor 0 **58%** | audit §2.3, §2.4 en §5 |
 | Commissiebare klik → verkoop | 1% (dure producten: 0,5% tot 2%) | benchmarks |
 | Netto commissie per verkoop | $75 ($85 gewogen gemiddelde, min ongeveer 12% retouren) | audit §5 |
 | Vaste kosten | $21 per maand (Vercel Pro $20, domein $1; Supabase, Brevo en PostHog gratis) | model §1a; 👤 facturen checken |
 | Je tijd | 5 uur per week à €25 = ongeveer $600 per maand | model §1c |
 
-**Opbrengst per 1.000 bezoekers: nu $8, na Spoor 0 $28.** Eén verkoop vraagt na Spoor 0 ongeveer 2.650 bezoekers.
+**Opbrengst per 1.000 bezoekers: nu $4,40, na Spoor 0 $28.** Eén verkoop vraagt nu ongeveer 17.100 bezoekers, na Spoor 0 ongeveer 2.650.
 
 ### Hoeveel bezoekers per maand heb je nodig?
 
 Terugverdienen over januari t/m maart (in december komt er nog niets binnen).
 
-| Wat moet terugkomen | Kosten | Bezoekers/mnd **nu** (16,5%) | Bezoekers/mnd **na Spoor 0** (58%) |
+| Wat moet terugkomen | Kosten | Bezoekers/mnd **nu** (9,0%) | Bezoekers/mnd **na Spoor 0** (58%) |
 |---|---|---|---|
-| (a) Alleen vaste kosten | $21/mnd | 2.600 | **750** |
-| (b1) + owner reports via de ladder (~$250) | $330 | 13.700 | **3.900** |
-| (b2) + owner reports à $20 vast (40 stuks) | $910 | 37.700 | **10.700** |
-| (c) + je eigen uren | $2.710 | 112.000 | **31.900** |
+| (a) Alleen vaste kosten | $21/mnd | 4.800 | **750** |
+| (b1) + owner reports via de ladder (~$250) | $330 | 25.100 | **3.900** |
+| (b2) + owner reports à $20 vast (40 stuks) | $910 | 69.100 | **10.700** |
+| (c) + je eigen uren | $2.710 | 205.900 | **31.900** |
 
 Ter vergelijking: oktober 786 en november 341 bezoekers.
 
 **Wat dit zegt:**
 
-1. **Spoor 0 is de grootste hefboom.** Het maakt elke bezoeker 3,5 keer zoveel waard, kost een paar uur en geen geld. Zonder Spoor 0 dekt zelfs 2.600 bezoekers per maand alleen de hosting.
+1. **Spoor 0 is de grootste hefboom.** Het maakt elke bezoeker ruim 6 keer zoveel waard, kost een paar uur en geen geld. Zonder Spoor 0 dekt zelfs 4.800 bezoekers per maand alleen de hosting.
 2. **Je reviewvergoeding bepaalt of het plan zich in vier maanden kan terugbetalen.** Met de ladder heb je ongeveer 3.900 bezoekers per maand nodig, met vast $20 ongeveer 10.700. Daarom de ladder.
 3. **Je uren verdienen zich in deze looptijd niet terug** (behalve in het optimistische scenario: ongeveer 3.700 bezoekers per maand). Zie ze als een investering met een harde stopdatum (§6), niet als iets wat in maart al rendeert.
 4. **Klik → verkoop is de gevoeligste knop** (+1 procentpunt = 2× omzet), maar die gebeurt in de checkout van het merk. Wat jij wel stuurt: het aandeel betaalde kliks (Spoor 0) en uitslag → klik (Fit Check-uitslag). Die twee samen leveren meer op dan 50% extra verkeer.
@@ -298,7 +304,7 @@ Ter vergelijking: oktober 786 en november 341 bezoekers.
 
 | Stap | KPI | Meetbron | Doel |
 |---|---|---|---|
-| Betaalde dekking | aandeel kliks met een echte affiliatetag | `affiliate_link_clicked.affiliateTagged` (na 0.8) | ≥ 50% eind dec, ≥ 58% eind jan, ≥ 70% eind mrt |
+| Betaalde dekking | aandeel kliks met een echte affiliatetag | `affiliate_link_clicked.affiliateTagged` in PostHog, of `affiliate_clicks` met `channel <> 'crawler'` | ≥ 50% eind dec, ≥ 58% eind jan, ≥ 70% eind mrt |
 | Bezoekers | unieke bezoekers per maand | PostHog | zie maandtabel |
 | Fit Check gestart | starts ÷ bezoekers | `fitcheck_started` | ≥ 25% |
 | Uitslag | uitslagen ÷ starts | `fitcheck_results_shown` | ≥ 70% |
